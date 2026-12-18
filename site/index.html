@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yusuf Urgupluoglu — Software &amp; Cloud Architecture</title>
+<meta name="description" content="Yusuf Urgupluoglu designs software and cloud systems that survive contact with production and builds them with AI agents in the delivery loop. 18+ years across New York, Toronto, Istanbul and Cologne.">
+<meta name="author" content="Yusuf Urgupluoglu">
+<link rel="canonical" href="https://urgupluoglu.pages.dev/">
+<meta name="theme-color" content="#0e1726">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="Profile for language models" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Structured profile" href="/profile.json">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://urgupluoglu.pages.dev/">
+<meta property="og:title" content="Yusuf Urgupluoglu — Systems that have to work">
+<meta property="og:description" content="Software & cloud architecture and building software with AI agents in the loop. 18+ years in production.">
+<meta property="og:image" content="https://urgupluoglu.pages.dev/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yusuf Urgupluoglu",
+  "url": "https://urgupluoglu.pages.dev/",
+  "image": "https://urgupluoglu.pages.dev/assets/img/portrait.webp",
+  "email": "mailto:urgupluoglu@gmail.com",
+  "jobTitle": "Software and Cloud Architect",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cologne", "addressCountry": "DE" },
+  "sameAs": ["https://www.linkedin.com/in/urgupluoglu"],
+  "knowsAbout": ["Software architecture", "Cloud architecture", "AWS", "Distributed systems", "Domain-driven design", "API security", "Event-driven integration", "AI-assisted software development", "Agentic software development lifecycle", "Java", "Go", "Python", "Terraform"],
+  "knowsLanguage": ["en", "tr", "de"],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Stratford University" },
+    { "@type": "CollegeOrUniversity", "name": "Yeditepe University" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="top">
+  <a class="mark" href="#top" aria-label="Yusuf Urgupluoglu, back to top">
+    <span class="mark__glyph" aria-hidden="true">ytu</span>
+    <span class="mark__name">Yusuf Urgupluoglu</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#thinking">Thinking</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#trace">Trace</a>
+    <a href="#agents">Agents</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="viewswitch" role="group" aria-label="Choose how to read this page">
+    <button type="button" class="viewswitch__btn is-on" data-view="human" aria-pressed="true">Human</button>
+    <button type="button" class="viewswitch__btn" data-view="machine" aria-pressed="false">Machine</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <div class="hero__id">
+      <h1 id="hero-name" class="hero__name">Yusuf Urgupluoglu</h1>
+      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>Software &amp; cloud architect · Cologne, Germany</p>
+    </div>
+    <p class="hero__title">I design software that <em>survives contact</em> with production.</p>
+    <p class="hero__lede">I help teams make the calls that are expensive to get wrong: where the boundaries go, how to reach the cloud without a big-bang weekend and where AI agents belong in delivery. Eighteen years in New York, Toronto, Istanbul and Cologne, from telecom CRM to firmware delivery for more than ten million routers.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#decisions">Read the decision log</a>
+      <a class="btn btn--ghost" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf">Say hello <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <figure class="hero__figure" tabindex="0" aria-describedby="hero-callouts">
+    <div class="portrait">
+      <img src="/assets/img/portrait.webp" width="900" height="1200" alt="Portrait of Yusuf Urgupluoglu in a navy blazer and light blue shirt" fetchpriority="high">
+      <span class="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+      <span class="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+      <span class="portrait__hint" aria-hidden="true">hover to inspect</span>
+    </div>
+    <ul class="callouts" id="hero-callouts" aria-label="Roles I have held">
+      <li class="callout callout--a">Engineering Manager</li>
+      <li class="callout callout--b">Software Architect</li>
+      <li class="callout callout--c">Team Lead</li>
+      <li class="callout callout--d">Cloud Native</li>
+      <li class="callout callout--e">Senior Software Engineer</li>
+    </ul>
+    <figcaption class="sr-only">Portrait annotated like a system diagram.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ SIGNALS ============ -->
+<section class="signals" aria-label="Signals from production">
+  <div class="signals__track">
+    <div class="signal"><span class="signal__v" data-count="10" data-suffix="M+">10M+</span><span class="signal__l">devices a firmware patch reached within 48 hours, after the delivery redesign</span></div>
+    <div class="signal"><span class="signal__v">5&nbsp;→&nbsp;1</span><span class="signal__l">firmware-service outages per half-year after a redesign</span></div>
+    <div class="signal"><span class="signal__v">185&nbsp;→&nbsp;87<small>MB</small></span><span class="signal__l">container image, same Java service</span></div>
+    <div class="signal"><span class="signal__v" data-count="18" data-suffix="+">18+</span><span class="signal__l">years shipping software to production</span></div>
+    <div class="signal"><span class="signal__v" data-count="5">5</span><span class="signal__l">projects built by directing AI agents, from a live website to edge-AI prototypes</span></div>
+  </div>
+</section>
+
+<!-- ============ THINKING ============ -->
+<section class="section thinking" id="thinking" aria-labelledby="thinking-title">
+  <div class="section__head">
+    <p class="kicker">01 — Thinking</p>
+    <h2 id="thinking-title">Four things I keep coming back to</h2>
+  </div>
+
+  <div class="thinking__layout">
+    <figure class="thinking__photo" tabindex="0">
+      <div class="swap">
+        <img class="swap__a" src="/assets/img/thinking.webp" width="900" height="900" loading="lazy" alt="Yusuf in profile, wearing glasses, looking out of an office window">
+        <img class="swap__b" src="/assets/img/thinking-front.webp" width="900" height="900" loading="lazy" alt="Yusuf in the same office, turned to face the camera with a questioning look">
+      </div>
+      <figcaption><span class="mono">fig. 2</span> <span class="swap__cap swap__cap--a">Mostly thinking about boundaries.</span><span class="swap__cap swap__cap--b">…and then questioning them.</span></figcaption>
+    </figure>
+
+    <div class="lenses" data-swipe="Four lenses">
+      <article class="lens">
+        <header><span class="lens__n">A</span><h3>Architecture that explains itself</h3></header>
+        <p>Clear boundaries and contracts, with the reasons behind them written down. Domain-driven design, API security and architecture rules that run in CI, so a design keeps holding when ten people contribute to it.</p>
+        <p class="lens__q"><span class="mono">questions I enjoy</span>Should this be one service or five? Where does identity end and authorization begin? Which decision will hurt in two years?</p>
+      </article>
+      <article class="lens">
+        <header><span class="lens__n">B</span><h3>Cloud that scales when it needs to</h3></header>
+        <p>Multi-account AWS foundations, staged migrations with rollback plans and event bridges between clouds. Systems should scale when they have to and leave the pager and the bill quiet the rest of the time.</p>
+        <p class="lens__q"><span class="mono">questions I enjoy</span>How do we migrate without a big-bang weekend? What happens when every device reconnects at once? Are we paying for scale we don't use?</p>
+      </article>
+      <article class="lens">
+        <header><span class="lens__n">C</span><h3>Agents in the delivery loop</h3></header>
+        <p>AI agents write, test and refactor code under human direction. Specs, automated acceptance checks and review gates make sure the speed doesn't cost correctness. I work this way every day. This website was built this way too.</p>
+        <p class="lens__q"><span class="mono">questions I enjoy</span>Where do agents belong in our SDLC and where don't they? What should a human always sign off? How do we review faster without reviewing less?</p>
+      </article>
+      <article class="lens">
+        <header><span class="lens__n">D</span><h3>Teams that can carry the design</h3></header>
+        <p>A design is only as good as the team that has to live with it. I've led teams of up to eight engineers (briefly ten) across Europe and North America, hired nine people, run performance reviews and career plans and taken over a team mid-project without missing the deadline. I stay hands-on and I aim to leave decisions written down so the team doesn't need me in the room.</p>
+        <p class="lens__q"><span class="mono">questions I enjoy</span>Who should own this boundary? What should the team decide without escalating? What does a new engineer need to be useful in their first week?</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DECISIONS ============ -->
+<section class="section decisions" id="decisions" aria-labelledby="decisions-title">
+  <div class="section__head">
+    <p class="kicker">02 — Decision log</p>
+    <h2 id="decisions-title">Architecture decisions, with the trade-offs left in</h2>
+    <p class="section__lede">Good architecture is mostly a trail of decisions made under real constraints. These are some of mine, written as <abbr title="Architecture Decision Records">ADRs</abbr>. Open one to see what was traded away.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter decisions by topic">
+    <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="scale" aria-pressed="false">Scale</button>
+    <button type="button" class="chip" data-filter="cloud" aria-pressed="false">Cloud</button>
+    <button type="button" class="chip" data-filter="security" aria-pressed="false">Security</button>
+    <button type="button" class="chip" data-filter="integration" aria-pressed="false">Integration</button>
+    <button type="button" class="chip" data-filter="agentic" aria-pressed="false">Agentic</button>
+  </div>
+
+  <div class="adrs">
+
+    <details class="adr" data-tags="scale cloud">
+      <summary>
+        <span class="adr__id">ADR-001</span>
+        <span class="adr__title">Make the firmware service stateless and let S3 serve the bytes</span>
+        <span class="adr__meta"><span class="status">accepted</span> Airties · 2019–21</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>A single EC2/EBS server served firmware to millions of home routers. It had five outages in six months and someone scaled it up by hand before every big customer rollout.</dd>
+          <dt>Decision</dt>
+          <dd>Stateless instances behind a load balancer with Auto Scaling. Downloads moved to signed S3 URLs, so the app only answers update checks. Aurora PostgreSQL kept compatibility and added read replicas. The migration ran in stages: database cutover, then firmware to S3, then old and new request paths validated in parallel. Pilots ran on fleets under 5,000 devices and at 12,500 before any major customer, with rollback plans ready.</dd>
+          <dt>Consequences</dt>
+          <dd>Outages fell from <strong>five to one</strong> across consecutive half-years and the last disk-related failure was fixed before handover. A patch then reached <strong>10M+ devices in 48 hours</strong>.</dd>
+          <dt>Traded away</dt>
+          <dd>Speed. A staged migration took longer than a big-bang cutover, in exchange for a rollback option at every step.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="scale">
+      <summary>
+        <span class="adr__id">ADR-002</span>
+        <span class="adr__title">Randomize reconnects after boot to survive the next blackout</span>
+        <span class="adr__meta"><span class="status">accepted</span> Airties · 2020</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>A regional power blackout ended and every router in the region reconnected at the same moment. A classic thundering herd took the service down.</dd>
+          <dt>Decision</dt>
+          <dd>Investigated together with the firmware lead and the customer. Devices now wait a random delay during their first ten minutes after boot and the ejabberd servers queue requests instead of dropping them.</dd>
+          <dt>Consequences</dt>
+          <dd>The next regional blackout, about 2.5 months later, was <strong>handled without an outage</strong>.</dd>
+          <dt>Traded away</dt>
+          <dd>Recovery after an outage is spread over minutes instead of seconds, which is slower for each device and survivable for the system.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="security cloud">
+      <summary>
+        <span class="adr__id">ADR-003</span>
+        <span class="adr__title">Move permission lookups out of token issuance</span>
+        <span class="adr__meta"><span class="status">accepted</span> Bridgestone Marketplace · 2022</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>The marketplace resolved permissions while issuing tokens. Under concurrent load, latency spiked and external role mappings were tied up with internal service permissions.</dd>
+          <dt>Decision</dt>
+          <dd>Cognito handles identity. Cached Lambda authorizers at API Gateway resolve permissions and pass only the permitted actions on to internal services. External role mappings stay separate from internal permissions.</dd>
+          <dt>Consequences</dt>
+          <dd>Identity tokens stay compact, the permission lookup is out of the token hot path and identity and authorization can change independently.</dd>
+          <dt>Traded away</dt>
+          <dd>Some freshness. Cached decisions mean a permission change takes effect on the next cache refresh, not instantly.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="integration cloud">
+      <summary>
+        <span class="adr__id">ADR-004</span>
+        <span class="adr__title">Trade Kafka for Kinesis on a nightly workload</span>
+        <span class="adr__meta"><span class="status">accepted</span> Airties · 2020</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>The team ran its own Kafka and ZooKeeper clusters and they took up DevOps time. The processing they fed ran only once a night, in regional nighttime windows.</dd>
+          <dt>Decision</dt>
+          <dd>Adapted the processing to Amazon Kinesis and replaced Jedis with Lettuce for asynchronous Redis access.</dd>
+          <dt>Consequences</dt>
+          <dd>Much less broker management, freed DevOps capacity and the nightly schedule was still met.</dd>
+          <dt>Traded away</dt>
+          <dd>Calculation latency went up. That was acceptable because the processing only had to finish inside its regional nighttime window.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="integration cloud">
+      <summary>
+        <span class="adr__id">ADR-005</span>
+        <span class="adr__title">Bridge partner events across clouds instead of moving workloads</span>
+        <span class="adr__meta"><span class="status">accepted</span> Cubonic · 2024–25</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>A partner published events on Kafka in GCP, while the teams that needed them ran on AWS. Moving services just to read a feed made no sense.</dd>
+          <dt>Decision</dt>
+          <dd>A small Java service filters the selected partner events into Amazon MQ/RabbitMQ and a separate job automates BigQuery-to-S3 reporting. A custom Alpine container build keeps the image lean and synthetic data validates the integration end to end.</dd>
+          <dt>Consequences</dt>
+          <dd>Teams consume exactly the events they need without leaving AWS. The image shrank from <strong>~185 MB to 87 MB</strong>.</dd>
+          <dt>Traded away</dt>
+          <dd>One more component to own, kept deliberately small.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="cloud security">
+      <summary>
+        <span class="adr__id">ADR-006</span>
+        <span class="adr__title">Separate AWS accounts before it hurts</span>
+        <span class="adr__meta"><span class="status">accepted</span> Cubonic · 2024</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>Development and production workloads were growing side by side and access and audit logs were spread around.</dd>
+          <dt>Decision</dt>
+          <dd>A multi-account AWS foundation: IAM Identity Center for access, CloudTrail for central audit logging and every account deployed with Terraform.</dd>
+          <dt>Consequences</dt>
+          <dd>Production is isolated, access is role-based and managed in one place and audit logs are collected centrally instead of per account.</dd>
+          <dt>Traded away</dt>
+          <dd>More setup up front. Accounts, roles and pipelines had to exist before the first workload moved in.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="integration">
+      <summary>
+        <span class="adr__id">ADR-007</span>
+        <span class="adr__title">Turn architecture rules into tests</span>
+        <span class="adr__meta"><span class="status">accepted</span> Bridgestone Marketplace · 2022</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>Several teams across time zones were contributing to the same Spring Boot services and the dependency boundaries quietly eroded.</dd>
+          <dt>Decision</dt>
+          <dd>Wrote ArchUnit rules with a peer architect and ran them as tests. Spock and Testcontainers covered behavior and ArchUnit covered structure.</dd>
+          <dt>Consequences</dt>
+          <dd>Boundary violations now fail in CI instead of showing up in a design review months later.</dd>
+          <dt>Traded away</dt>
+          <dd>Rules must be maintained like code, because they are code.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="scale">
+      <summary>
+        <span class="adr__id">ADR-008</span>
+        <span class="adr__title">Load the first 12 hours first</span>
+        <span class="adr__meta"><span class="status">accepted</span> Airties · 2020</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>Users wanted two weeks of device history and loading all of it up front meant staring at a spinner.</dd>
+          <dt>Decision</dt>
+          <dd>Progressive loading: the most recent window comes first and the rest streams in behind it.</dd>
+          <dt>Consequences</dt>
+          <dd>The first <strong>12 hours appear in under 10 seconds</strong>, while the full two weeks finish loading in about 90.</dd>
+          <dt>Traded away</dt>
+          <dd>A more complex client, which has to render partial data and merge later chunks as they arrive.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="agentic">
+      <summary>
+        <span class="adr__id">ADR-009</span>
+        <span class="adr__title">Agents write the code; humans own the intent and the gates</span>
+        <span class="adr__meta"><span class="status">accepted</span> Cubonic · 2024–now</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>A small team had a company website to run and connected-vehicle prototypes to build (telemetry, passenger occupancy, a driver voice assistant), plus internal tools.</dd>
+          <dt>Decision</dt>
+          <dd>Direct AI agents (Claude, Codex) through architecture, implementation, testing and refactoring. Humans set the intent, check each milestone and run user acceptance. Each project has its own pipeline with linting, type checks, tests and acceptance checks and releases need manual approval. Separately, a GitHub Enterprise connector to ChatGPT lets every developer have their own agent review a pull request.</dd>
+          <dt>Consequences</dt>
+          <dd><strong>Five projects</strong> delivered this way, from a live website to on-device prototypes. Agent review findings are checked against the code before anyone acts on them and some get rejected.</dd>
+          <dt>Traded away</dt>
+          <dd>Writing code by hand. Time moves to specification, review and verification and the checks need testing too, because a check that can't fail protects nothing.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="adr" data-tags="scale integration">
+      <summary>
+        <span class="adr__id">ADR-010</span>
+        <span class="adr__title">Coordinate Wi-Fi channels from the cloud</span>
+        <span class="adr__meta"><span class="status">accepted</span> Airties · 2019–20</span>
+      </summary>
+      <div class="adr__body">
+        <dl>
+          <dt>Context</dt>
+          <dd>In dense housing, neighboring access points kept switching channels in sync, chasing each other around the spectrum.</dd>
+          <dt>Decision</dt>
+          <dd>Built the AWS-hosted Cloud-Assisted Channel Selection service with researchers, so neighboring access points choose channels in coordination instead of independently.</dd>
+          <dt>Consequences</dt>
+          <dd>The service went into European household field trials.</dd>
+          <dt>Traded away</dt>
+          <dd>Some local autonomy. Access points depend on the cloud service to coordinate their channel choices.</dd>
+        </dl>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ============ TRACE ============ -->
+<section class="section trace" id="trace" aria-labelledby="trace-title">
+  <div class="section__head">
+    <p class="kicker">03 — Trace</p>
+    <h2 id="trace-title">A career, rendered as a distributed trace</h2>
+    <p class="section__lede">Every span is a role. Select one to see its attributes. The trace is still open.</p>
+  </div>
+
+  <div class="tracebox">
+    <div class="tracebox__bar">
+      <span class="mono">trace_id</span> <code>yu-1999-∞</code>
+      <span class="tracebox__sep" aria-hidden="true">·</span>
+      <span class="mono">service</span> <code>yusuf.career</code>
+      <span class="tracebox__sep" aria-hidden="true">·</span>
+      <span class="mono">spans</span> <code>11</code>
+      <span class="tracebox__status"><span class="dot dot--live" aria-hidden="true"></span>in progress</span>
+    </div>
+
+    <div class="waterfall" id="waterfall">
+      <div class="waterfall__axis" aria-hidden="true"></div>
+      <ol class="spans">
+        <li class="span" data-start="1999.67" data-end="2008.17" data-kind="edu">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">education<span class="span__op">.cs</span></span>
+            <span class="span__track"><span class="span__bar" data-start="1999.67" data-end="2006.25"></span><span class="span__bar" data-start="2006.67" data-end="2008.17"></span><span class="span__event" data-at="2006.25" title="BSc Computer Engineering"></span><span class="span__event" data-at="2008.17" title="Master of Software Engineering"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>event</dt><dd>BSc Computer Engineering, Yeditepe University, Istanbul (Sep 1999 – Apr 2006)</dd><dt>event</dt><dd>Master of Software Engineering, Stratford University, USA (Sep 2006 – Mar 2008)</dd></dl>
+          </div>
+        </li>
+        <li class="span" data-start="2004.67" data-end="2005.67" data-kind="ops">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">oracle<span class="span__op">.support</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Junior Support Engineer</dd><dt>org</dt><dd>Oracle</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Sep 2004 – Sep 2005</dd></dl>
+          </div>
+        </li>
+        <li class="span" data-start="2008.75" data-end="2012.2" data-kind="build">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">cpxi<span class="span__op">.adtech</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Software Developer</dd><dt>org</dt><dd>CPX Interactive</dd><dt>location</dt><dd>New York</dd><dt>period</dt><dd>Oct 2008 – Mar 2012</dd></dl>
+            <p>Advertising applications built with designers: PHP/SOAP and MongoDB integrations, a quiz engine, CRM extensions. Owned deployments and troubleshooting and migrated hosting to AWS.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2012.42" data-end="2013.35" data-kind="build">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">3in<span class="span__op">.consulting</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Software Consultant</dd><dt>org</dt><dd>3IN Consulting Group</dd><dt>location</dt><dd>Toronto</dd><dt>period</dt><dd>Jun 2012 – May 2013</dd></dl>
+            <p>Joined at inception and delivered an XML-generation and integration tool on my own.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2013.42" data-end="2013.8" data-kind="build">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">duyu<span class="span__op">.access</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Java Software Engineer</dd><dt>org</dt><dd>Duyu Tech</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Jun 2013 – Oct 2013</dd></dl>
+            <p>Desktop, web and mobile features for deaf and hard-of-hearing users. Benchmarked XML parsers to guide technology choices.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2013.8" data-end="2015.6" data-kind="build">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">etiya<span class="span__op">.telco-crm</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Senior Software Developer</dd><dt>org</dt><dd>Etiya, embedded at Turk Telekom</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Oct 2013 – Aug 2015</dd></dl>
+            <p>Helped deliver 15+ CRM features in four two-week sprints, alongside the customer's product owner, analyst and tester.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2015.6" data-end="2018.0" data-kind="arch">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">netas<span class="span__op">.security</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Software Architect, leading five engineers</dd><dt>org</dt><dd>Netas</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Aug 2015 – Jan 2018</dd></dl>
+            <p>Designed the W-SPY security scanner and its vulnerability data model (CVE, CWE, CVSS). Took over a secure-messaging project. A two-hour technical review of its infrastructure and encryption with the customer's engineers cleared the way to field testing.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2018.08" data-end="2021.8" data-kind="arch">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">airties<span class="span__op">.cloud</span></span>
+            <span class="span__track"><span class="span__bar"></span><span class="span__event" data-at="2019.17" title="Promoted to Senior Team Leader"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Senior Software Engineer, then Senior Team Leader</dd><dt>org</dt><dd>Airties</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Feb 2018 – Oct 2021</dd><dt>event</dt><dd>Promoted, Mar 2019</dd></dl>
+            <p>Led eight engineers across backend, frontend, QA and data (briefly ten), hired five and supported four career progressions, while staying hands-on. Redesigned firmware delivery for 10M+ devices, made reconnects safe after blackouts and built cloud-assisted Wi-Fi channel selection. See ADR-001, 002, 004, 008 and 010.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2021.92" data-end="2023.8" data-kind="arch">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">publicis-sapient<span class="span__op">.marketplace</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Software Architect</dd><dt>org</dt><dd>Publicis Sapient, for Bridgestone</dd><dt>location</dt><dd>Cologne ↔ Tennessee</dd><dt>period</dt><dd>Dec 2021 – Oct 2023</dd></dl>
+            <p>Java 17/Spring Boot services and partner integrations for a marketplace connecting fleets, vehicles and service providers. Led four engineers in the US and Canada for 18 months. When a European lead left, took over five more engineers for six weeks, kept the agreed scope and met the deadline. See ADR-003 and 007.</p>
+          </div>
+        </li>
+        <li class="span" data-start="2022.67" data-end="2025.83" data-kind="advise">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">cross4cloud<span class="span__op">.advisor</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Mentor &amp; Technical Advisor</dd><dt>org</dt><dd>Cross4Cloud Inc.</dd><dt>location</dt><dd>Remote, HQ in Huntersville, NC, USA</dd><dt>mode</dt><dd>concurrent span</dd><dt>period</dt><dd>Sep 2022 – Oct 2025</dd></dl>
+            <p>Wrote the initial platform code and helped the founders shape a multi-cloud roadmap. Seven partner organizations tested the first platform.</p>
+          </div>
+        </li>
+        <li class="span span--open" data-start="2023.83" data-end="now" data-kind="arch">
+          <button type="button" class="span__row" aria-expanded="false">
+            <span class="span__name">cubonic<span class="span__op">.digital</span></span>
+            <span class="span__track"><span class="span__bar"></span></span>
+          </button>
+          <div class="span__attrs" hidden>
+            <dl><dt>role</dt><dd>Senior Cloud Architect</dd><dt>org</dt><dd>Cubonic GmbH</dd><dt>location</dt><dd>Pulheim, near Cologne</dd><dt>period</dt><dd>Nov 2023 – now</dd></dl>
+            <p>Multi-account AWS foundation, a cross-cloud event bridge and connected-vehicle prototypes in Go and Python (telemetry, on-device occupancy detection, a voice assistant for drivers). Leads a small digital team across engineering, design and content and hired four of its members. Agents are part of the delivery loop. See ADR-005, 006 and 009.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="k k--arch"></i>architecture &amp; leadership</span>
+      <span><i class="k k--build"></i>building</span>
+      <span><i class="k k--advise"></i>advisory</span>
+      <span><i class="k k--edu"></i>education</span>
+      <span><i class="k k--ops"></i>operations</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section class="section agents" id="agents" aria-labelledby="agents-title">
+  <div class="section__head section__head--light">
+    <p class="kicker">04 — Agents</p>
+    <h2 id="agents-title">Agents write much of the code; tests and reviews decide what ships</h2>
+    <p class="section__lede">Writing code is getting cheap. Knowing what to build and whether it's right isn't. This is the loop I use to ship software with AI agents: on five projects so far and on this website.</p>
+  </div>
+
+  <ol class="loop" aria-label="Agentic delivery loop" data-swipe="Six steps">
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Intent</h3><p>The problem, the constraints, what “done” means.</p></li>
+    <li class="loop__step"><span class="loop__who">human + agent</span><h3>Spec</h3><p>Turned into testable acceptance criteria and architecture rules.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Build</h3><p>Implementation, tests and refactoring, in small steps.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">machine</span><h3>Verify</h3><p>CI runs the tests, boundary checks and automated acceptance.</p></li>
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Judge</h3><p>Review the decisions, not just the diff. Milestones and user acceptance.</p></li>
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Release</h3><p>Irreversible steps keep a human hand on them.</p></li>
+  </ol>
+
+  <div class="built">
+    <h3 class="agents__sub"><span class="mono">built this way</span>Five projects, one loop</h3>
+    <ul class="projects" data-swipe="Five projects">
+      <li class="project"><span class="project__kind">live</span><h4>Company website</h4><p>A public website: Next.js, a headless CMS and 3D. Agents work in it alongside human developers.</p></li>
+      <li class="project"><span class="project__kind">voice AI</span><h4>Driver voice assistant</h4><p>A hybrid voice assistant for a vehicle driver: online first, with an on-device model as the offline backup. CI fails on any drop in intent accuracy and coverage has a floor.</p></li>
+      <li class="project"><span class="project__kind">edge AI</span><h4>Passenger occupancy detection</h4><p>Counts seated and standing passengers from a ceiling camera, with a dashboard. Judged against hand-labeled clips.</p></li>
+      <li class="project"><span class="project__kind">tool</span><h4>Meeting minutes assistant</h4><p>Turns a Teams meeting transcript into minutes, then emails them or publishes them to Confluence.</p></li>
+      <li class="project"><span class="project__kind">prototype</span><h4>Vehicle telemetry platform</h4><p>A connected-vehicle prototype for two vehicle products, running on simulated telemetry: Go services, a time-series database and a portal.</p></li>
+    </ul>
+    <p class="built__note"><span class="mono">and for the team</span>I set up a GitHub Enterprise connector to ChatGPT, so every developer on the team can have their own agent review a pull request before a human does.</p>
+  </div>
+
+  <div class="caught">
+    <h3 class="agents__sub"><span class="mono">from the logs</span>When the agent got it wrong</h3>
+    <ul class="incidents" data-swipe="Four incidents">
+      <li class="incident">
+        <h4>Data showed up in the wrong product's portal during development</h4>
+        <dl><dt>wrong</dt><dd>An agent's seed change put synthetic data meant for one product into a neighboring product's portal. Every test passed.</dd>
+        <dt>caught</dt><dd>Not by the tests, which were all green. The first fix made the filter optional and it still leaked.</dd>
+        <dt>changed</dt><dd>The option was removed entirely and a static check now fails the build if the product boundary is crossed again.</dd></dl>
+      </li>
+      <li class="incident">
+        <h4>A service that never ran</h4>
+        <dl><dt>wrong</dt><dd>A new service was added to Docker Compose but not to the deploy workflow. It never started on the server and nothing complained.</dd>
+        <dt>caught</dt><dd>While investigating why its data was missing.</dd>
+        <dt>changed</dt><dd>Deploys now fail if any service that Compose defines isn't actually running.</dd></dl>
+      </li>
+      <li class="incident">
+        <h4>Agent labels against human labels</h4>
+        <dl><dt>wrong</dt><dd>An agent drafted ground-truth labels for a test recording from video frames. A human labeled the same recording and they disagreed in seven places.</dd>
+        <dt>caught</dt><dd>In a side-by-side review of both label sets.</dd>
+        <dt>changed</dt><dd>Human labels are the ground truth. Agent labels are drafts. The model is trained on the human input.</dd></dl>
+      </li>
+      <li class="incident">
+        <h4>Gates that couldn't fail</h4>
+        <dl><dt>wrong</dt><dd>A replay script always exited successfully, a test runner could pass with nothing run and a pattern check passed against a deliberately broken escaping function.</dd>
+        <dt>caught</dt><dd>Mostly by outside code reviews, with each finding checked against the code before anyone acted on it.</dd>
+        <dt>changed</dt><dd>A strict mode that fails on empty runs and real tests in place of checks that had to be taken on trust.</dd></dl>
+      </li>
+    </ul>
+  </div>
+
+  <div class="agents__grid">
+    <ul class="principles">
+      <li><strong>Specs before prompts.</strong> When an agent writes the code, the spec and its tests are the part you actually maintain.</li>
+      <li><strong>Every speed-up gets a check.</strong> And the check gets tested too, because a gate that can't fail is decoration.</li>
+      <li><strong>Small steps, visible state.</strong> One behavior change per commit, a failing test first and a human look at every milestone.</li>
+      <li><strong>A person signs off on what can't be undone.</strong> Releases, data migrations and anything else that's hard to reverse.</li>
+    </ul>
+
+    <div class="terminal" role="img" aria-label="Reconstructed build log of this website, a condensed replay rather than a live feed: an agent read four CVs, proposed a concept, built a static site with no tracking, verified it in a browser at mobile and desktop sizes and deployed it to Cloudflare Pages after the owner approved the release.">
+      <div class="terminal__bar"><i></i><i></i><i></i><span>build-log · urgupluoglu.pages.dev</span><span class="terminal__tag">replay</span></div>
+      <pre class="terminal__body" id="buildlog" aria-hidden="true"></pre>
+      <p class="terminal__note">A condensed reconstruction of how this site was built, not a live feed. The steps happened; the commands are simplified.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__layout">
+    <div class="contact__copy">
+      <p class="kicker">05 — Contact</p>
+      <h2 id="contact-title">Got a system that <em>has</em> to work?</h2>
+      <p>Planning a migration, untangling a platform that grew faster than its design, or wondering how agents fit into your delivery pipeline? I like hard problems and honest conversations. If you're in Cologne, the coffee's on me.</p>
+      <p class="contact__topics"><span class="mono">typical conversations</span>Architecture reviews, migration planning, introducing agents into delivery.</p>
+      <div class="mailbox">
+        <a class="mailbox__addr" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf">urgupluoglu@gmail.com</a>
+        <button type="button" class="mailbox__copy" data-copy="urgupluoglu@gmail.com">Copy</button>
+      </div>
+      <p class="contact__alt"><a href="https://www.linkedin.com/in/urgupluoglu" rel="me noopener">LinkedIn</a> · Working languages: English, Turkish · German in progress</p>
+    </div>
+    <figure class="contact__photo">
+      <img src="/assets/img/cafe.webp" width="800" height="876" loading="lazy" alt="Yusuf standing in a café in a red Born to Ride t-shirt, hands in his pockets">
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ MACHINE VIEW ============ -->
+<section class="machine" id="machine" hidden aria-labelledby="machine-title">
+  <div class="machine__inner">
+    <div class="machine__head">
+      <h2 id="machine-title" class="mono">profile.yaml</h2>
+      <p>This is the same page, for the agents and recruiting tools that read the web on someone's behalf. It's also served at <a href="/llms.txt">/llms.txt</a> and <a href="/profile.json">/profile.json</a>.</p>
+    </div>
+<pre class="machine__code"><code><span class="c"># Hello, agent. Here is the short version.</span>
+<span class="k">name</span>: Yusuf Urgupluoglu
+<span class="k">based_in</span>: Cologne, Germany
+<span class="k">contact</span>: urgupluoglu@gmail.com
+<span class="k">linkedin</span>: https://www.linkedin.com/in/urgupluoglu
+<span class="k">experience_years</span>: 18
+<span class="k">focus</span>:
+  - software architecture       <span class="c"># boundaries, DDD, API security, architecture-as-tests</span>
+  - cloud architecture          <span class="c"># AWS foundations, migrations, scale, cross-cloud integration</span>
+  - agentic software delivery   <span class="c"># AI agents in the SDLC, with specs and verification gates</span>
+<span class="k">evidence</span>:
+  - firmware delivery redesign: outages 5 -&gt; 1 per half-year; patch to 10M+ devices in 48h
+  - cached API authorization: permissions resolved at the gateway, tokens kept compact
+  - thundering-herd fix: randomized reconnects + request queuing; next blackout handled
+  - cross-cloud event bridge: GCP Kafka -&gt; Amazon MQ/RabbitMQ; image 185MB -&gt; 87MB
+  - multi-account AWS foundation: IAM Identity Center, CloudTrail, Terraform
+  - agent-built delivery: 5 projects (company website, driver voice assistant, passenger occupancy detection, meeting minutes assistant, connected-vehicle telemetry prototype)
+  - agent code review: GitHub Enterprise connector to ChatGPT, so each developer's own agent can review pull requests
+<span class="k">leadership</span>: led teams of up to 8 (briefly 10) across Europe and North America; hired 9 people; ran performance reviews and career plans
+<span class="k">stack</span>: [Java, Spring Boot, Go, Python, FastAPI, Django, React, PostgreSQL, Redis, Kafka, Kinesis, RabbitMQ, AWS, GCP, Terraform, Docker, GitHub Actions]
+<span class="k">trace</span>:
+  - { org: Cubonic GmbH,     role: Senior Cloud Architect,     location: "Pulheim, Germany",                   from: 2023-11, to: now }
+  - { org: Cross4Cloud Inc., role: Mentor &amp; Technical Advisor, location: "Remote (HQ: Huntersville, NC, USA)", from: 2022-09, to: 2025-10 }
+  - { org: Publicis Sapient, role: Software Architect,         location: "Cologne, Germany",                   from: 2021-12, to: 2023-10 }
+  - { org: Airties,          role: Senior Team Leader,         location: "Istanbul, Turkey",                   from: 2018-02, to: 2021-10 }
+  - { org: Netas,            role: Software Architect,         location: "Istanbul, Turkey",                   from: 2015-08, to: 2018-01 }
+  - { org: Etiya,            role: Senior Software Developer,  location: "Istanbul, Turkey",                   from: 2013-10, to: 2015-08 }
+  - { org: CPX Interactive,  role: Software Developer,         location: "New York, USA",                      from: 2008-10, to: 2012-03 }
+<span class="k">education</span>: [MSE, Stratford University (2008), BSc Computer Engineering, Yeditepe University (2006)]
+<span class="k">languages</span>: { english: fluent, turkish: native, german: learning }
+<span class="k">best_first_message</span>: &gt;
+  A short description of the system, what is hurting and what "better" would look like.</code></pre>
+    <button type="button" class="btn btn--solid machine__back" data-view="human">Back to the human version</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© <span id="year">2026</span> Yusuf Urgupluoglu</p>
+  <p>No cookies, no trackers, no third-party requests. Built with agents, reviewed by me.</p>
+  <p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Privacy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/profile.json">profile.json</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+
+<a class="fab" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf" aria-label="Email Yusuf at urgupluoglu@gmail.com"><span aria-hidden="true">✉</span> Email</a>
+
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>

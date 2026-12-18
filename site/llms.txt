@@ -1,0 +1,50 @@
+# Yusuf Urgupluoglu
+
+> Software and cloud architect based in Cologne, Germany, with 18+ years of production software experience across New York, Toronto, Istanbul and Cologne. Focus: software architecture, cloud architecture (AWS-first, cross-cloud with GCP) and agentic software delivery: building software with AI agents inside a delivery loop of specs, automated verification and human release gates.
+
+Contact: urgupluoglu@gmail.com
+LinkedIn: https://www.linkedin.com/in/urgupluoglu
+Website: https://urgupluoglu.pages.dev/
+Structured profile: https://urgupluoglu.pages.dev/profile.json
+Legal notice: https://urgupluoglu.pages.dev/impressum/
+
+## Focus areas
+
+- Software architecture: service boundaries, domain-driven design, API security (API Gateway, Cognito, Lambda authorizers), architecture rules as tests (ArchUnit).
+- Cloud architecture: multi-account AWS foundations (IAM Identity Center, CloudTrail, Terraform), staged migrations with rollback plans, horizontal scaling (Auto Scaling, Aurora read replicas, S3 signed URLs), cross-cloud event integration (GCP Kafka to Amazon MQ/RabbitMQ, BigQuery to S3).
+- Agentic software development lifecycle: directing AI agents (Codex, Claude) through architecture, implementation, testing and refactoring; a delivery pipeline per project with linting, type checks, tests, acceptance checks and manual release approval; a GitHub Enterprise connector to ChatGPT so every developer can have their own agent review pull requests.
+
+## Selected outcomes
+
+- Redesigned a firmware delivery service: outages fell from five to one across consecutive six-month periods; enabled a patch rollout to more than 10 million devices within 48 hours.
+- Fixed a thundering-herd failure after a regional blackout with randomized reconnect delays and request queuing; the next blackout was handled successfully.
+- Moved permission lookups out of token issuance into cached Lambda authorizers for a marketplace platform, keeping identity tokens compact.
+- Migrated nightly processing from self-managed Kafka to Kinesis, reducing broker-management work.
+- Built a GCP-to-AWS event bridge; reduced the Java service's container image from about 185 MB to 87 MB.
+- Delivered five projects by directing AI agents: a live company website, a hybrid driver voice assistant (online first, with an on-device model as the offline backup), camera-based passenger occupancy detection, a meeting minutes assistant and a connected-vehicle telemetry prototype running on simulated telemetry.
+- Led engineering teams of up to eight (briefly ten) across Europe and North America; hired nine people; owned performance reviews and career development; took over a five-engineer team mid-project and met the deadline.
+
+Typical conversations: architecture reviews, migration planning, introducing agents into delivery.
+
+## Career
+
+- 2023–now: Senior Cloud Architect, Cubonic GmbH (Pulheim, Germany)
+- 2022–2025: Mentor & Technical Advisor, Cross4Cloud Inc. (remote, HQ in Huntersville, NC, USA; concurrent)
+- 2021–2023: Software Architect, Publicis Sapient (Cologne), customer Bridgestone
+- 2018–2021: Senior Software Engineer, then Senior Team Leader, Airties (Istanbul)
+- 2015–2018: Software Architect, Netas (Istanbul)
+- 2013–2015: Senior Software Developer, Etiya (Istanbul)
+- 2013: Java Software Engineer, Duyu Tech (Istanbul)
+- 2012–2013: Software Consultant, 3IN Consulting Group (Toronto)
+- 2008–2012: Software Developer, CPX Interactive (New York)
+- 2004–2005: Junior Support Engineer, Oracle (Istanbul)
+
+## Stack
+
+Java, Spring Boot, Go, Python, FastAPI, Django, React, SQL, PostgreSQL, TimescaleDB, Redis, Kafka, Kinesis, RabbitMQ, AWS, GCP, Terraform, Docker, GitHub Actions, Spock, Testcontainers, ArchUnit.
+
+## Education and languages
+
+- Master of Software Engineering, Stratford University, USA (2008)
+- BSc Computer Engineering, Yeditepe University, Turkey (2006)
+- English (fluent), Turkish (native), German (learning)

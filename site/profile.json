@@ -1,0 +1,138 @@
+{
+  "@type": "Person",
+  "name": "Yusuf Urgupluoglu",
+  "url": "https://urgupluoglu.pages.dev/",
+  "email": "urgupluoglu@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/urgupluoglu",
+  "location": "Cologne, Germany",
+  "experienceYears": 18,
+  "focus": [
+    "software architecture",
+    "cloud architecture",
+    "agentic software development lifecycle"
+  ],
+  "outcomes": [
+    "Firmware delivery redesign: outages 5 -> 1 per half-year; patch to 10M+ devices in 48h",
+    "Thundering-herd fix: randomized reconnect delays + request queuing; next regional blackout handled",
+    "Cached API authorization: permission lookups moved out of token issuance into Lambda authorizers",
+    "Kafka -> Kinesis for nightly processing: less broker management, schedule met",
+    "GCP -> AWS event bridge; container image ~185MB -> 87MB",
+    "Multi-account AWS foundation with IAM Identity Center, CloudTrail and Terraform",
+    "Five projects delivered by directing AI agents: a company website, a driver voice assistant, passenger occupancy detection, a meeting minutes assistant and a connected-vehicle telemetry prototype",
+    "GitHub Enterprise connector to ChatGPT for per-developer agent code reviews",
+    "Led teams of up to 8 (briefly 10) across Europe and North America; hired 9 people"
+  ],
+  "career": [
+    {
+      "org": "Cubonic GmbH",
+      "role": "Senior Cloud Architect",
+      "from": "2023-11",
+      "to": null,
+      "location": "Pulheim, DE"
+    },
+    {
+      "org": "Cross4Cloud Inc.",
+      "role": "Mentor & Technical Advisor",
+      "from": "2022-09",
+      "to": "2025-10",
+      "location": "Remote (HQ: Huntersville, NC, US)"
+    },
+    {
+      "org": "Publicis Sapient",
+      "role": "Software Architect",
+      "customer": "Bridgestone",
+      "from": "2021-12",
+      "to": "2023-10",
+      "location": "Cologne, DE"
+    },
+    {
+      "org": "Airties",
+      "role": "Senior Team Leader (from Senior Software Engineer)",
+      "from": "2018-02",
+      "to": "2021-10",
+      "location": "Istanbul, TR"
+    },
+    {
+      "org": "Netas",
+      "role": "Software Architect",
+      "from": "2015-08",
+      "to": "2018-01",
+      "location": "Istanbul, TR"
+    },
+    {
+      "org": "Etiya",
+      "role": "Senior Software Developer",
+      "from": "2013-10",
+      "to": "2015-08",
+      "location": "Istanbul, TR"
+    },
+    {
+      "org": "Duyu Tech",
+      "role": "Java Software Engineer",
+      "from": "2013-06",
+      "to": "2013-10",
+      "location": "Istanbul, TR"
+    },
+    {
+      "org": "3IN Consulting Group",
+      "role": "Software Consultant",
+      "from": "2012-06",
+      "to": "2013-05",
+      "location": "Toronto, CA"
+    },
+    {
+      "org": "CPX Interactive",
+      "role": "Software Developer",
+      "from": "2008-10",
+      "to": "2012-03",
+      "location": "New York, US"
+    },
+    {
+      "org": "Oracle",
+      "role": "Junior Support Engineer",
+      "from": "2004-09",
+      "to": "2005-09",
+      "location": "Istanbul, TR"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Spring Boot",
+    "Go",
+    "Python",
+    "FastAPI",
+    "Django",
+    "React",
+    "PostgreSQL",
+    "TimescaleDB",
+    "Redis",
+    "Kafka",
+    "Kinesis",
+    "RabbitMQ",
+    "AWS",
+    "GCP",
+    "Terraform",
+    "Docker",
+    "GitHub Actions",
+    "Spock",
+    "Testcontainers",
+    "ArchUnit"
+  ],
+  "education": [
+    {
+      "degree": "Master of Software Engineering",
+      "school": "Stratford University",
+      "year": 2008
+    },
+    {
+      "degree": "BSc Computer Engineering",
+      "school": "Yeditepe University",
+      "year": 2006
+    }
+  ],
+  "languages": {
+    "english": "fluent",
+    "turkish": "native",
+    "german": "learning"
+  }
+}

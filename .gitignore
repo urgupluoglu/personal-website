@@ -1,0 +1,10 @@
+# Wrangler / local tooling
+.wrangler/
+node_modules/
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
