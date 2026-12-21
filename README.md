@@ -1,6 +1,13 @@
 # personal-website
 
-Source of [urgupluoglu.pages.dev](https://urgupluoglu.pages.dev): a static personal site (plain HTML, CSS and JavaScript, no build step) hosted on Cloudflare Pages.
+This portfolio uses plain HTML, CSS and JavaScript. Both deployments use the same `site/` directory and can run different revisions.
+
+| Site | Host | Deployment |
+| --- | --- | --- |
+| [urgupluoglu.com](https://urgupluoglu.com/) (primary) | GitHub Pages with Cloudflare DNS | GitHub Actions |
+| [urgupluoglu.pages.dev](https://urgupluoglu.pages.dev/) | Cloudflare Pages | Manual upload with Wrangler |
+
+The [original GitHub Pages URL](https://urgupluoglu.github.io/personal-website/) redirects to the custom domain. Both sites serve the portfolio at the domain root. Keep internal links and asset paths root-relative, without a `/personal-website/` prefix.
 
 ## Structure
 
@@ -22,7 +29,7 @@ site/
 
 ## Preview locally
 
-Any static file server works, for example:
+Serve `site/` as the web root. No compilation is required.
 
 ```sh
 npx serve site
@@ -30,15 +37,24 @@ npx serve site
 
 ## Deploy
 
-Requires Node.js 22.19+ and a Wrangler login (`npx wrangler login`).
+### GitHub Pages
+
+The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` that change `site/**` or the workflow itself. You can also run it manually from GitHub Actions. README-only changes do not trigger deployment.
+
+The workflow exports the committed `site/` directory to `_site/`, removes the Cloudflare-specific `_headers` file and replaces `https://urgupluoglu.pages.dev` with `https://urgupluoglu.com` in HTML, `profile.json`, `llms.txt`, `robots.txt` and `sitemap.xml`. These changes affect only the uploaded copy. The historical build replay still references Cloudflare.
+
+### Cloudflare Pages
+
+Pushing to GitHub leaves this deployment unchanged. To publish the same revision, check out the desired commit in a clean working tree. Wrangler uploads the local `site/` directory directly, including `_headers`. Keep the Cloudflare URLs in the source files.
+
+Use Node.js 22.19+ and an authenticated Wrangler session. From the repository root, run
 
 ```sh
 npx wrangler pages deploy site --project-name urgupluoglu --branch main
 ```
 
-The `urgupluoglu` Pages project already exists, so no `--force` flag is needed.
-
 ## Notes
 
-- No cookies, analytics or third-party requests; the CSP in `site/_headers` only allows same-origin resources, so avoid inline `style` attributes and inline scripts.
-- Changed CSS/JS files are cache-busted with a `?v=N` query string in the HTML; images and CSS/JS are cached for one hour, fonts for one year.
+- The site code sets no cookies and loads no analytics or third-party assets.
+- Cloudflare applies the security and caching rules in `site/_headers`. Its content security policy restricts inline scripts and styles. Images, CSS and JavaScript have a one-hour cache lifetime and fonts have a one-year lifetime. GitHub Pages manages its own response headers.
+- When changing CSS or JavaScript, bump the `?v=N` query string in the HTML references on all affected pages.
