@@ -1,0 +1,21 @@
+# Change #002 · Review record
+
+Disposition values: accepted, accepted with modification, rejected (needs a decision), deferred (needs a decision).
+
+The review gate reads this file. A round is a section with a `Reviewer` field. The last round with a `Reviewed commit` and a `Fingerprint` is the one that must cover the content being merged.
+
+## Plan review
+
+The migration plan was discussed with Yusuf and ChatGPT before implementation. Yusuf approved it on 2026-12-22 with five clarifications, recorded as decision C2-1 in [decisions.md](decisions.md).
+
+## Phase A implementation review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: commit `3204f52` of PR #8, identified by the manifest in [verification.md](verification.md), aggregate SHA-256 `45674b8827f28cd0b9e3ee3806f32497501caff71bca05d4802d39adc5775cf6`
+- Reviewed commit: `3204f526f47715d19d8ab709ce19647e323f6302`
+- Fingerprint: `6d6399a01576de5489b4beccad5dfda86a325bbe22e91e9f07307fdd04dd777c`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
+- Verdict: approved. Yusuf approved recording it in a documentation-only commit and merging PR #8 with a merge commit once CI passes and the previous deployment has completed
+
+Findings: none were reported.

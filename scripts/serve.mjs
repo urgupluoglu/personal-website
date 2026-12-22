@@ -37,16 +37,25 @@ export function parseHeadersFile(text) {
   return rules;
 }
 
+const escape = (s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+
+/**
+ * A rule is a path ("/assets/*") or an absolute URL ("https://:project.pages.dev/*").
+ * Pages ignores scheme and port. A path rule applies on every host. A URL rule
+ * applies only on matching hosts, and a placeholder in the host stands for one label.
+ */
 function patternToRegExp(pattern) {
-  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/:[a-zA-Z]\w*/g, "[^/]+");
-  return new RegExp("^" + escaped + "$");
+  const url = /^https?:\/\/([^/]+)(\/.*)?$/.exec(pattern);
+  const path = escape(url ? url[2] || "/" : pattern).replace(/:[a-zA-Z]\w*/g, "[^/]+");
+  const host = url ? escape(url[1]).replace(/:[a-zA-Z]\w*/g, "[^./]+") : "[^/]*";
+  return new RegExp("^" + host + path + "$");
 }
 
-/** Headers for a request path. Values of the same header from several rules are joined like Pages does. */
-export function headersFor(rules, pathname) {
+/** Headers for a request. Values of the same header from several rules are joined like Pages does. */
+export function headersFor(rules, pathname, host = "") {
   const out = new Map();
   for (const rule of rules) {
-    if (!patternToRegExp(rule.pattern).test(pathname)) continue;
+    if (!patternToRegExp(rule.pattern).test(host.toLowerCase() + pathname)) continue;
     for (const [name, value] of rule.headers) {
       if (name === "!") {
         out.delete(value.toLowerCase());
@@ -71,7 +80,7 @@ export function createServer({ root }) {
     const rules = readRules();
 
     const send = (status, file, extraHeaders = {}) => {
-      const headers = Object.fromEntries(headersFor(rules, pathname));
+      const headers = Object.fromEntries(headersFor(rules, pathname, (req.headers.host || "").split(":")[0]));
       headers["cache-control"] = "no-store";
       Object.assign(headers, extraHeaders);
       if (file) headers["content-type"] = TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";

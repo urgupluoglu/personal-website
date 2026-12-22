@@ -28,3 +28,11 @@
 /version.json
   ! Cache-Control
   Cache-Control: no-store
+
+# Only urgupluoglu.com should be indexed (change #002). Applies to the
+# pages.dev address and to the per-deployment preview addresses.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

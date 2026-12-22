@@ -8,7 +8,7 @@
     "node": ">=22.18"
   },
   "config": {
-    "canonicalOrigin": "https://urgupluoglu.pages.dev"
+    "canonicalOrigin": "https://urgupluoglu.com"
   },
   "scripts": {
     "serve": "node scripts/serve.mjs",

@@ -4,6 +4,7 @@
 
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer, parseHeadersFile, headersFor } from "../../scripts/serve.mjs";
@@ -56,4 +57,23 @@ test("serve: a detach line removes a header set by an earlier rule", () => {
   assert.equal(h.get("cache-control"), "no-store");
   assert.equal(h.get("x-frame-options"), "DENY");
   assert.equal(headersFor(rules, "/").get("cache-control"), "public");
+});
+
+test("serve: a host rule applies only on matching hosts", () => {
+  const rules = parseHeadersFile(
+    "/*\n  X-Frame-Options: DENY\n\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n",
+  );
+  assert.equal(headersFor(rules, "/", "urgupluoglu.pages.dev").get("x-robots-tag"), "noindex");
+  assert.equal(headersFor(rules, "/impressum/", "a1b2c3d4.urgupluoglu.pages.dev").get("x-robots-tag"), "noindex");
+  assert.equal(headersFor(rules, "/", "urgupluoglu.com").has("x-robots-tag"), false);
+  assert.equal(headersFor(rules, "/", "www.urgupluoglu.com").has("x-robots-tag"), false);
+  assert.equal(headersFor(rules, "/", "127.0.0.1").has("x-robots-tag"), false);
+  assert.equal(headersFor(rules, "/", "urgupluoglu.com").get("x-frame-options"), "DENY");
+});
+
+test("serve: the real _headers keeps urgupluoglu.com indexable and pages.dev out of the index", () => {
+  const rules = parseHeadersFile(fs.readFileSync(path.join(root, "site/_headers"), "utf8"));
+  assert.equal(headersFor(rules, "/", "urgupluoglu.com").has("x-robots-tag"), false);
+  assert.equal(headersFor(rules, "/", "urgupluoglu.pages.dev").get("x-robots-tag"), "noindex");
+  assert.match(headersFor(rules, "/", "urgupluoglu.com").get("content-security-policy"), /default-src 'self'/);
 });

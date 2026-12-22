@@ -1,0 +1,71 @@
+# Change #002 · Verification
+
+## Phase A · Completed checks (2026-12-22, by Claude, locally on Windows)
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Static checks | `npm run check` | 8 of 8 pass. The configuration check now requires `https://urgupluoglu.com` in canonical links, Open Graph, JSON-LD and the text files |
+| Unit and negative tests | `npm run test:unit` | 108 of 108 pass. New: 2 for host rules in `_headers`, 9 for the migration verification |
+| Browser tests | `npm run test:browser` | 38 pass, 0 fail, 12 skipped on purpose |
+| Browser smoke test against the local preview | `SMOKE_URL=http://127.0.0.1:8080 npx playwright test` | 8 of 8 pass |
+| Review gate | `npm run gate -- --worktree` | Fails, as it should, until the review is recorded |
+
+### Migration verification
+
+`scripts/verify-migration.mjs` checks the apex release from Cloudflare, the redirects from `http://urgupluoglu.com`, `https://www.urgupluoglu.com` and `http://www.urgupluoglu.com` with path and query, the canonical URLs of the three pages, indexing on both addresses and then the production smoke tests against the apex.
+
+| Test with a fake network | Result |
+| --- | --- |
+| Target state, using the real page files for the canonical check | Passes |
+| Apex still on GitHub Pages | Fails, names the server |
+| www redirect that drops the query or goes to the home page | Fails |
+| Temporary redirect (302) | Fails |
+| HTTP without redirect | Fails |
+| Canonical URL still on pages.dev | Fails, names the page |
+| noindex on the apex or missing on pages.dev | Fails |
+| Failing smoke test | Fails |
+
+Run against the real addresses today (2026-12-22), before any DNS change, it fails as expected: the apex answers from `GitHub.com` without `version.json` and pages.dev has no noindex yet. It also shows that GitHub Pages already redirects HTTP and www to the apex with path and query. The Redirect Rule must keep that behavior.
+
+### Privacy notice
+
+Section 2 now names Cloudflare Pages for urgupluoglu.pages.dev and, depending on the state of the switch, urgupluoglu.com. A separate paragraph says that GitHub Pages may still serve urgupluoglu.com until the switch is complete. Both statements stay true before, during and after the switch and after a rollback. The English summary says the same. Yusuf approved the German wording on 2026-12-22 (C2-4).
+
+## Rollback baseline (2026-12-22)
+
+Before phase A was merged, Yusuf asked to bring the live website up to date. Claude started the manual GitHub Pages workflow on `main` at `71dd78f` ([run 51048718919](https://github.com/urgupluoglu/personal-website/actions/runs/51048718919), passed). urgupluoglu.com now serves `71dd78f` from GitHub Pages. Home page, Impressum and privacy notice are byte-identical to `main` with the domain rewrite.
+
+So a rollback in phase B returns to `71dd78f`, not to `d674202` as the implementation plan and ADR 0002 still say. Both documents are covered by the review and stay unchanged. This entry records the current baseline. Its privacy notice describes GitHub Pages for urgupluoglu.com, which is correct after a rollback. It still has no security headers, because GitHub Pages can't apply them.
+
+## Phase B and C
+
+Pending. Results of the switch, timings and the verification output go here.
+
+## Phase A submitted revision
+
+- Commit `HEAD` of branch `change/002-hosting-migration` on top of `main` at `71dd78f5e77a27b8504df27f65fdd30b3c56fac7`. The commit hash is reported in the handoff, because this file can't name the commit that contains it
+- Aggregate SHA-256 of the manifest below: `45674b8827f28cd0b9e3ee3806f32497501caff71bca05d4802d39adc5775cf6`
+- Every file that differs from `71dd78f`, except this file. 20 files. Hashes with LF line endings.
+
+```
+9f3f03955168aaef7bc28db3320a570b2bf47f74ff8dc7261acff00846bf6906  README.md
+797402b86859fa5696f7b12bae33ed939c74be203eb6335883eb567503225461  docs/adr/0002-urgupluoglu-com-on-cloudflare-pages.md
+ca715b6b2a7b6b6527969328d659c46e6f09fa9e4f9ee5407c60110df3ba32e3  docs/changes/002-hosting-migration/acceptance.feature
+d43c7dc633cbb5f474b634ce1dce5c215dd7878778ef60640e3b2d1497f4f18c  docs/changes/002-hosting-migration/decisions.md
+d028b20252c0ff77c1b6c8f75d1fc2f093b155c591547ca645166b127327a7d6  docs/changes/002-hosting-migration/implementation-plan.md
+ca86e6f7a75e90507a12d83746bb2b6ab799e6d11952026545348635e982bbf4  docs/changes/002-hosting-migration/intent.md
+8419da6a6952af7a3c50ba5440e0cc64c1a1d74e54736b31522308aea521b9e6  docs/changes/002-hosting-migration/review.md
+5b76988edfa03eea2a4dcf6751922bbe7c17cae9f8f3e383f28514ed92c01911  package.json
+e9edcbfb63ab15733d945a33217946db47835354193861d76cb4fe8b6af6590c  scripts/serve.mjs
+46e5965ba81cff066bd8686ce362b3556f8b7544b462eb6ce66f44f2db9f1874  scripts/verify-migration.mjs
+815e0f4869bf52679ee73406eb2dff5c9e3972bc862214ff90b7d7f5f1ad99e3  site/_headers
+43c01af2fc79e0065961f81946da1e6e48d6e89f7ef5759145a205e7af2e4539  site/datenschutz/index.html
+ecf99b18d192a755c9330d8c0b45641bca05094b568bcdbc95e24fdfbfb1aff6  site/impressum/index.html
+cdef69ba9599204d407885918951ecf23ba24f26f0a335f4fc393e2e5e7f5303  site/index.html
+e5319b2546701a0f85c6204375e9dab474504fd86e79021e0ad26af3343d66cf  site/llms.txt
+d6c654053c4b355bedc02ada90a7394034a96a357a2bc8c9947550c046b86859  site/profile.json
+be2c5197ec8351a7e0e747f65d748428f187bcb4b00f6eb939f81b54e2563a44  site/robots.txt
+5c9311d0a782a901f89a9e237038d22bc9e274da3ec6e283c20c7cfe05188bfd  site/sitemap.xml
+d63d3e9e74f947cf33ca77aaf119f08a45414ede5248c813e7352b4a5c8df040  tests/unit/serve.test.mjs
+d3e283f9c4c723d06789e6ae4c1eb4baca86f01bdcdde5cf59eb8a7b955e2656  tests/unit/verify-migration.test.mjs
+```

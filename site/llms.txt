@@ -4,9 +4,9 @@
 
 Contact: urgupluoglu@gmail.com
 LinkedIn: https://www.linkedin.com/in/urgupluoglu
-Website: https://urgupluoglu.pages.dev/
-Structured profile: https://urgupluoglu.pages.dev/profile.json
-Legal notice: https://urgupluoglu.pages.dev/impressum/
+Website: https://urgupluoglu.com/
+Structured profile: https://urgupluoglu.com/profile.json
+Legal notice: https://urgupluoglu.com/impressum/
 
 ## Focus areas
 
