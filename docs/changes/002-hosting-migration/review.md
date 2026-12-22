@@ -19,3 +19,7 @@ The migration plan was discussed with Yusuf and ChatGPT before implementation. Y
 - Verdict: approved. Yusuf approved recording it in a documentation-only commit and merging PR #8 with a merge commit once CI passes and the previous deployment has completed
 
 Findings: none were reported.
+
+## Phase B verification
+
+ChatGPT independently verified the DNS switch on 2026-12-22 and reported that all 11 checks of `scripts/verify-migration.mjs` passed. Relayed by Yusuf. This is a verification of the live result, not a code review, so it names no commit. The record is in [verification.md](verification.md).
