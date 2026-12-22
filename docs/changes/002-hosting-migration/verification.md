@@ -101,6 +101,19 @@ ChatGPT verified the migration independently on 2026-12-22. All 11 checks passed
 
 The Email Address Obfuscation failure above is kept as written. It is the one problem the checks caught during the switch: a Cloudflare default that only takes effect once a hostname is proxied, invisible on pages.dev and caught by the internal link check of the smoke tests. Yusuf marked it as possible material for "Flow a Change". Nothing here is published beyond this record yet.
 
+## Phase B follow-up · Privacy notice and README (2026-12-22, by Claude, locally on Windows)
+
+| Check | Result |
+| --- | --- |
+| `https://urgupluoglu.com/` and `https://urgupluoglu.pages.dev/` | HTTP 200 from Cloudflare |
+| `https://urgupluoglu.github.io/personal-website/` | 301 from `GitHub.com` to the apex, so GitHub still processes these requests |
+| `npm run check` | 8 of 8 pass |
+| `npm run test:unit` | 111 of 111 pass |
+| `npm run test:browser` | 57 pass, 0 fail, 13 skipped on purpose |
+| `npm run gate -- --worktree` | Fails, as it should, until a review round covers the new content |
+
+Not deployed. Yusuf approved the new German wording on 2026-12-22 (C2-7).
+
 ## Phase C
 
 Yusuf accepted the proposed stable period of seven days on 2026-12-22 (pending decision P2-3). Phase C starts on 2026-12-29 at the earliest. Until then GitHub Pages stays available for a rollback. `decisions.md` is covered by the review and records the decision in the next reviewed change.

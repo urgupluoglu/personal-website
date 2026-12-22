@@ -1,11 +1,11 @@
 # personal-website
 
-This portfolio uses plain HTML, CSS and JavaScript. `https://urgupluoglu.com` is the canonical address. [Change #002](docs/changes/002-hosting-migration/intent.md) moves it from GitHub Pages to the existing Cloudflare Pages project.
+This portfolio uses plain HTML, CSS and JavaScript. `https://urgupluoglu.com` is the canonical address. Cloudflare Pages has served it since 2026-12-22, when [change #002](docs/changes/002-hosting-migration/intent.md) moved it from GitHub Pages.
 
 | Site | Host | Deployment |
 | --- | --- | --- |
-| [urgupluoglu.com](https://urgupluoglu.com/) (canonical) | GitHub Pages with Cloudflare DNS until the cutover in #002, then Cloudflare Pages | GitHub Pages workflow by hand until then |
-| [urgupluoglu.pages.dev](https://urgupluoglu.pages.dev/) | Cloudflare Pages, kept out of search indexes | Deploy workflow after CI and Yusuf's approval |
+| [urgupluoglu.com](https://urgupluoglu.com/) (canonical) | Cloudflare Pages | Deploy workflow after CI and Yusuf's approval |
+| [urgupluoglu.pages.dev](https://urgupluoglu.pages.dev/) | Same Cloudflare Pages project, kept out of search indexes | Same deployment |
 
 The [original GitHub Pages URL](https://urgupluoglu.github.io/personal-website/) redirects to the custom domain. Both sites serve the portfolio at the domain root. Keep internal links and asset paths root-relative, without a `/personal-website/` prefix.
 
@@ -97,13 +97,13 @@ The gate checks records and content. It can't tell whether a review really took 
 
 ### GitHub Pages
 
-The [Pages workflow](.github/workflows/pages.yml) runs only when started by hand from GitHub Actions. It only deploys `main`. A push to `main` no longer deploys. Once Yusuf adds himself as required reviewer on the `github-pages` environment, every run also waits for his approval. This is a transitional setup from [change #000](docs/changes/000-engineering-foundations/intent.md). Change #002 moves urgupluoglu.com to Cloudflare Pages. The GitHub Pages setup stays untouched until the new hosting is stable, so a rollback can return to it.
+The [Pages workflow](.github/workflows/pages.yml) runs only when started by hand from GitHub Actions. It only deploys `main`. A push to `main` no longer deploys. Once Yusuf adds himself as required reviewer on the `github-pages` environment, every run also waits for his approval. GitHub Pages no longer serves urgupluoglu.com. It redirects the original github.io address and stays available for a rollback until phase C of [change #002](docs/changes/002-hosting-migration/implementation-plan.md) retires it, on 2026-12-29 at the earliest.
 
 The workflow exports the committed `site/` directory to `_site/`, removes the Cloudflare-specific `_headers` file and rewrites any remaining `https://urgupluoglu.pages.dev` URLs to `https://urgupluoglu.com` in the uploaded copy. Since #002 the source files already use `https://urgupluoglu.com`.
 
 ### Cloudflare Pages
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to urgupluoglu.pages.dev after CI succeeds on `main`. It uploads the website artifact CI checked, adds `version.json` with the commit and waits for Yusuf's approval in the `production` environment. Smoke tests then check the live site. A revision that failed CI or is no longer the newest on `main` is never uploaded. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project after CI succeeds on `main`. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. It uploads the website artifact CI checked, adds `version.json` with the commit and waits for Yusuf's approval in the `production` environment. Smoke tests then check the release on urgupluoglu.pages.dev. A revision that failed CI or is no longer the newest on `main` is never uploaded. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
 
 Canonical URLs in the source files use `https://urgupluoglu.com`. The configuration check enforces this. `site/_headers` sends `X-Robots-Tag: noindex` on the pages.dev addresses only.
 
@@ -111,7 +111,7 @@ To check a deployed release from your machine:
 
 ```sh
 node scripts/smoke.mjs --url https://urgupluoglu.pages.dev --sha <commit>
-node scripts/verify-migration.mjs --sha <commit>   # after the cutover in #002
+node scripts/verify-migration.mjs --sha <commit>   # urgupluoglu.com, redirects and indexing
 ```
 
 ## Notes
