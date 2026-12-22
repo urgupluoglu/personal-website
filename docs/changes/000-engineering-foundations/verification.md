@@ -500,3 +500,27 @@ All three artifacts exist for the successful run and for both failing runs, with
 | C4 | Review recorded against the commit | Fingerprint `511b254c4500111a412ec47b5c45bac657c262707e52063e065130d8648d6374`, recorded in [review.md](review.md) in a documentation-only follow-up commit |
 
 Decision noted here because `decisions.md` is covered by the review: on 2026-12-22 Yusuf accepted the proposed 90-day token lifetime with the renewal procedure in [production-setup.md](production-setup.md) (pending decision P0-3). `decisions.md` records it in the next reviewed change.
+
+## Merge and first production deployment (2026-12-22)
+
+Yusuf configured the Cloudflare token (90 days) and the two environment secrets himself. The token never passed through Claude. Claude created the `production` environment and imported the ruleset with Yusuf's approval. ChatGPT confirmed in the Cloudflare dashboard that the production branch is `main`.
+
+| Step | Result |
+| --- | --- |
+| Environment | `production`: required reviewer `urgupluoglu`, prevent self-review off, administrator bypass off, deployments from `main` only, secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Confirmed through the API |
+| Ruleset | "Protect main" active: deletion and force pushes blocked, pull request with 0 approvals, conversation resolution, merge commits only, `verify` required on an up-to-date branch, empty bypass list. GitHub added its default extra approval for Copilot-authored pull requests |
+| Merge | PR #1 merged by `urgupluoglu` with a merge commit: `cac8ba3`, parents `21baeae` and `8cf8fc6` |
+| CI on `main` | Run [51039287026](https://github.com/urgupluoglu/personal-website/actions/runs/51039287026) passed, including the review gate |
+| Deploy run | Run [51039523719](https://github.com/urgupluoglu/personal-website/actions/runs/51039523719): `eligibility` passed at 10:55 UTC. `deploy` waited until `urgupluoglu` approved it, started at 11:04 UTC and uploaded. `smoke` passed over HTTP and in the browser |
+| Dependabot (G7) | Right after the merge Dependabot opened #4 (stylelint), #5 (html-validate) and #6 (four GitHub Actions). CI passed on all three. They wait for Yusuf |
+
+### D1 to D4
+
+| # | Step | Result |
+| --- | --- | --- |
+| D1 | Token works with Pages Edit only | Passed. The upload succeeded with the token Yusuf created as described in [production-setup.md](production-setup.md). Claude can't see the token's permissions, so the scope rests on his setup |
+| D2 | Production branch is `main` | Passed. Confirmed in the dashboard. The upload with `--branch=main` also became the production deployment: `https://urgupluoglu.pages.dev/version.json` names `cac8ba3` |
+| D3 | Approval enforced, no administrator bypass | Passed. The `deploy` job waited about nine minutes until Yusuf approved it. The environment reports `can_admins_bypass: false`. A bypass attempt was not tried |
+| D4 | First deployment and smoke tests | Passed. In CI and again by Claude from Windows: `version.json` names `cac8ba36a48e15210a41ca0828f239f45c8e1cb1`, deployed 2026-12-22T11:04:52Z, run 51039523719, CI run 51039287026, served with `Cache-Control: no-store`. HTTP smoke tests 7 of 7, browser smoke test 8 of 8. `_headers` applies to Wrangler uploads |
+
+Still open: D5 (a waiting run stopped by a newer `main`) and D6 (rollback rehearsal after the next release). urgupluoglu.com is unchanged and still served by GitHub Pages.
