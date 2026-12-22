@@ -330,3 +330,10 @@ ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gat
 9783168793779603aecfab70cde400045c4631f80424bc0a512fd636c64b5634  tests/unit/review-gate-merge.test.mjs
 8c8bb1b19e3e893099f5bb066c57343ee2c27599be4f7f4d89b4977b39a454c1  tests/unit/review-gate-minor.test.mjs
 ```
+
+## M0.3 commits (2026-12-22, by Claude)
+
+| # | Check | Method | Result |
+| --- | --- | --- | --- |
+| C1 | M0.3 commit holds the reviewed files | SHA-256 of each of the 25 files of the revision 2 manifest, read from the commit | Commit `374a3d369df3f28bf00ed925b8586c6780cd8450`. All 25 identical. The commit also contains this file as it stood at the review |
+| C2 | Review recorded against the commit | `node scripts/review-gate.mjs --fingerprint 374a3d3 --change 000` | Fingerprint `f25295d2b94bc4362e5b904d82b618a84c7ef2561998422238f1ba6edbf3e921`, recorded in [review.md](review.md) in a documentation-only follow-up commit |

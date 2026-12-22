@@ -56,3 +56,15 @@ The publication commit for M0.2 holds the reviewed content unchanged apart from 
 | F2 | A minor change needs a meaningful description, but CI doesn't run when the description is edited | Accepted | The pull request trigger lists `opened`, `synchronize`, `reopened` and `edited`. Correcting the description reruns CI without a new commit |
 
 All findings accepted. None rejected or deferred. The revision with both fixes is identified by the "M0.3 revision 2" manifest in [verification.md](verification.md). This round names no reviewed commit, so it doesn't change what the gate checks against.
+
+## M0.3 revision 2 review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: working tree on top of commit `7fb3021`, identified by the "M0.3 revision 2" manifest in [verification.md](verification.md), aggregate SHA-256 `7c03f1a5bc2e0f31f075e70b5e1d4f306d37a88fab1585bb4e736b49bfe585c6`
+- Reviewed commit: `374a3d369df3f28bf00ed925b8586c6780cd8450` (the M0.3 commit, made from exactly the reviewed files)
+- Fingerprint: `f25295d2b94bc4362e5b904d82b618a84c7ef2561998422238f1ba6edbf3e921`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
+- Verdict: approved. Yusuf approved the M0.3 commit and this documentation-only commit
+
+Findings: none were reported. F1 and F2 from the previous round are resolved as recorded there.
