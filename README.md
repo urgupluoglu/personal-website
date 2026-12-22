@@ -103,12 +103,14 @@ The workflow exports the committed `site/` directory to `_site/`, removes the Cl
 
 ### Cloudflare Pages
 
-Pushing to GitHub leaves this deployment unchanged. To publish the same revision, check out the desired commit in a clean working tree. Wrangler uploads the local `site/` directory directly, including `_headers`. Keep the Cloudflare URLs in the source files.
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to urgupluoglu.pages.dev after CI succeeds on `main`. It uploads the website artifact CI checked, adds `version.json` with the commit and waits for Yusuf's approval in the `production` environment. Smoke tests then check the live site. A revision that failed CI or is no longer the newest on `main` is never uploaded. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
 
-Use Node.js 22.19+ and an authenticated Wrangler session. From the repository root, run
+Until that setup is done, the deployment on pages.dev stays as it is. Keep the Cloudflare URLs in the source files.
+
+To check a deployed release from your machine:
 
 ```sh
-npx wrangler pages deploy site --project-name urgupluoglu --branch main
+node scripts/smoke.mjs --url https://urgupluoglu.pages.dev --sha <commit>
 ```
 
 ## Notes

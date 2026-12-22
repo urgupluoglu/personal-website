@@ -6,8 +6,13 @@ import { defineConfig } from "@playwright/test";
 const envChannel = process.env.PW_CHANNEL;
 const channel = envChannel === "chromium" ? undefined : envChannel ?? (process.platform === "win32" ? "msedge" : undefined);
 
+// With SMOKE_URL set, only the production smoke test runs, against that site
+// and without a local server (change #000, M0.4).
+const smokeUrl = process.env.SMOKE_URL;
+
 export default defineConfig({
   testDir: "tests/browser",
+  ...(smokeUrl ? { testMatch: "production.spec.mjs" } : { testIgnore: "production.spec.mjs" }),
   outputDir: "test-results/artifacts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -17,15 +22,17 @@ export default defineConfig({
     ["json", { outputFile: "test-results/playwright.json" }],
   ],
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: smokeUrl || "http://127.0.0.1:4173",
     channel,
     reducedMotion: "reduce",
   },
-  webServer: {
-    command: "node scripts/serve.mjs --port 4173",
-    url: "http://127.0.0.1:4173/",
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: smokeUrl
+    ? undefined
+    : {
+        command: "node scripts/serve.mjs --port 4173",
+        url: "http://127.0.0.1:4173/",
+        reuseExistingServer: !process.env.CI,
+      },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } },

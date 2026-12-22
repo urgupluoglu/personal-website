@@ -17,13 +17,16 @@ All decisions by Yusuf. Paraphrased from his messages. Decisions made during the
 | C0-11 | 2026-12-21 | M0.1 conditionally approved. M0.2 authorized locally once R01 to R06 are addressed. The reviewed commit is not pushed | Yusuf, relaying ChatGPT's M0.1 review |
 | C0-12 | 2026-12-21 | New commits or rewriting the local M0.1 commit need Yusuf's approval. A browser download for tests needs his approval too | Same message |
 | C0-13 | 2026-12-22 | M0.2 accepted after ChatGPT's review. Two clean local commits on a fresh branch from `main` approved. The private history and the prototype branch are kept, not deleted. Nothing is pushed yet | Yusuf, relaying ChatGPT's M0.2 review |
+| C0-15 | 2026-12-22 | M0.3 revision 2 approved after ChatGPT's review. Commit M0.3 locally and record the approval in a separate documentation-only commit | Yusuf, relaying ChatGPT's review |
+| C0-16 | 2026-12-22 | M0.4 authorized locally. No credentials, settings, DNS changes, commits, pushes or deployments for M0.4 without separate approval. GitHub Pages stays until #002 | Same message |
 | C0-14 | 2026-12-22 | M0.3 authorized locally: CI, review gate, Dependabot and a prepared branch protection configuration. No GitHub settings, credentials, deployment, push or M0.3 commit without approval | Same message |
 
 ## Pending decisions
 
 | # | Decision | Needed before |
 | --- | --- | --- |
-| P0-1 | Approve pushing the publication branch (`5a2fb2e`, `7fb3021` and the M0.3 commit once approved) | First CI run |
+| P0-1 | Approve pushing the publication branch (`5a2fb2e`, `7fb3021`, `374a3d3`, `5a0ce8b`) | First CI run |
 | P0-2 | Confirm the provenance of the existing commits in the audit | Push |
 | P0-4 | Apply the branch protection ruleset for `main`, including merge commits as the only merge method | After the first CI run |
-| P0-3 | Token lifetime and renewal procedure (finding R3-5) | M0.4 |
+| P0-3 | Token lifetime and renewal procedure (finding R3-5). Proposed: 90 days, renewal in [production-setup.md](production-setup.md) | Creating the token |
+| P0-5 | Create the Cloudflare token, the `production` environment and its secrets as described in [production-setup.md](production-setup.md) | First deployment |

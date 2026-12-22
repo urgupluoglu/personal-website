@@ -337,3 +337,157 @@ ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gat
 | --- | --- | --- | --- |
 | C1 | M0.3 commit holds the reviewed files | SHA-256 of each of the 25 files of the revision 2 manifest, read from the commit | Commit `374a3d369df3f28bf00ed925b8586c6780cd8450`. All 25 identical. The commit also contains this file as it stood at the review |
 | C2 | Review recorded against the commit | `node scripts/review-gate.mjs --fingerprint 374a3d3 --change 000` | Fingerprint `f25295d2b94bc4362e5b904d82b618a84c7ef2561998422238f1ba6edbf3e921`, recorded in [review.md](review.md) in a documentation-only follow-up commit |
+
+## M0.3 publication history check (2026-12-22, by Claude)
+
+| # | Check | Result |
+| --- | --- | --- |
+| H1 | Review gate on the complete branch: `origin/main` to `5a0ce8b`, a simulated pull request event and a simulated merge commit on `main` (not kept) | Passes in all three. "M0.3 revision 2 review" covers `374a3d3` and only `review.md` and `verification.md` changed since |
+| H2 | Private commits | `f4a8b39` and `eb0b24f` are not ancestors. Four commits on top of `21baeae` |
+| H3 | Sensitive data scan over all 10 commits and their messages | No hits. The only match is this file naming the `cfat_` prefix it searched for |
+| H4 | Checks on `5a0ce8b` | 8 of 8 static, 71 of 71 unit, 36 browser tests pass with 10 skipped on purpose |
+
+## M0.4 · Completed checks (2026-12-22, by Claude, locally on Windows)
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Static checks | `npm run check` | 8 of 8 pass. The configuration check accepts `deploy.yml`: pinned actions, explicit permissions, no pull request trigger |
+| Unit and regression tests | `npm run test:unit` | 97 of 97 pass. New: 8 for eligibility and `version.json`, 10 for the smoke tests, 7 for the deploy workflow structure, 1 for the `! Header` detach syntax |
+| Browser tests | `npm run test:browser` | 36 pass, 0 fail, 10 skipped on purpose |
+| Smoke tests against a local copy | Temporary copy of `site/` with `version.json`, served by `scripts/serve.mjs` | All 7 checks pass: release, no-store, 3 pages and the custom 404, headers, 11 assets, 5 internal links, no third-party requests |
+| Review gate on this working tree | `npm run gate -- --worktree` | Fails, as it should. M0.4 changed files after the M0.3 review |
+
+### What the local tests demonstrate
+
+| Claim | Test |
+| --- | --- |
+| Failed or canceled CI can't deploy | Eligibility rejects every conclusion other than success |
+| Pull request runs, other branches and forks can't deploy | Eligibility rejects them. The workflow's job condition checks the same fields before any checkout |
+| Superseded revisions can't deploy | Eligibility rejects a commit that isn't the current `main`. The workflow runs the strict check after the approval wait and before the upload |
+| Unapproved revisions can't deploy | The upload sits in the only job bound to `production`, after the eligibility job. The approval itself is enforced by GitHub and verified there (D3 below) |
+| Credentials stay in one job | Exactly two secret references, both in `deploy`. None in `eligibility`, `smoke` or CI |
+| Release identification | `version.json` has the full commit, UTC time without milliseconds and both run IDs. Invalid input is refused |
+| Smoke tests fail clearly | Wrong release after a bounded number of attempts, release arriving late, missing `version.json`, cacheable `version.json`, missing page, 404 page answering 200, missing header, missing asset, broken link, third-party script and stylesheet. Each names the check and the path |
+
+### Not verified yet: needs GitHub and Cloudflare
+
+| # | Step | Depends on |
+| --- | --- | --- |
+| D1 | Token works with Pages Edit only, without a user permission | Token (P0-5) |
+| D2 | The project's production branch is `main` | Token, check in [production-setup.md](production-setup.md) |
+| D3 | The deploy job waits for approval and an administrator can't bypass it | Environment (P0-5), push (P0-1) |
+| D4 | First approved deployment and smoke tests on pages.dev. `_headers` applies to Wrangler uploads, including `no-store` on `version.json` | D1 to D3 |
+| D5 | A deploy run that was waiting for approval when `main` moved on stops at the strict check | Two merges in a row |
+| D6 | Rollback rehearsal from release B to A and back, with smoke tests | Two deployed releases |
+
+GitHub Pages and urgupluoglu.com are untouched until #002.
+
+## M0.4 submitted revision
+
+- Branch: `change/000-engineering-foundations` (local), working tree on top of commit `5a0ce8b7b3e2d858ab396f7b751cbcc8975130cd`, uncommitted
+- Aggregate SHA-256 of the manifest below: `32217339ff42559589876f7d6644db298b13d94ac7dba95246821eb9b731cef3`
+- Every file that differs from `5a0ce8b` or is new, except this file. 16 files. Hashes of the working copy with LF line endings.
+
+```
+ea8d46fd74b7a5db0a5ac73f24ed3ecd052c94feaa8f214b59727e4c91a0ecc1  .github/workflows/deploy.yml
+254b9a166f7a44a803874a15d70559dc00cbf8a83405bf9cf6011102de1f6f31  README.md
+e4b476aad5e881106b6c7948914129b0e17cdc141619da5c38ac062dc106d765  docs/METHOD.md
+af5e0c2e57d0ed9f571b84cb9721e2e112bb1dae7a0be9f6ffdaaf623d7193dd  docs/changes/000-engineering-foundations/acceptance.feature
+da11aea9fc09ae90ee72a6ac5ebd474e1b105fabdfbeb379ff97b16a697d2a43  docs/changes/000-engineering-foundations/decisions.md
+4f52cd866dc1b4457b6d85a0b1a96d700605ed9b2920bca877fd1a37d247cbd0  docs/changes/000-engineering-foundations/implementation-plan.md
+0113013659d49a9dd8fbd45acd742af4f7532fe222655987dedc3eee0e24e604  docs/changes/000-engineering-foundations/intent.md
+fad6d5f89eef69aefd53bb6bac291a550f87594385f94678c098e2647ada226f  docs/changes/000-engineering-foundations/production-setup.md
+ee8cc71687a93a8debf7d729cb854f527cdd3a94a5c49f6db5d1c4e5ccbce290  scripts/release.mjs
+60af07726947e4a1d774fb0f29b7538e56fb61ed8ec0b4e705d9b3cc6d558061  scripts/serve.mjs
+5846c015d1fa0403cf5582771394457b456a1a58144d210de7de1e5d3b9d4aba  scripts/smoke.mjs
+4109c3f47192e032c19d9b04289aa710baefa08b0806476d315243966e0aa7db  site/_headers
+0f05465d588010c7e64b7f91f8904ae1d556d478fc3b17c5149f3eacf86ae347  tests/unit/deploy-workflow.test.mjs
+d5f5278922651ef86eac11e54ce4b064dc195cbde862617801c0f78bbc39346a  tests/unit/release.test.mjs
+de2a2d9d8e0de91de1a6eb20a2a7e1c77bfd33a8d0b1d5883f6a695d167686df  tests/unit/serve.test.mjs
+1a43249df7b5590fc94615f349b1f883777b4b179acd13200d3879bef4d34a96  tests/unit/smoke.test.mjs
+```
+
+## M0.4 revision 2 (finding G4-1)
+
+| Check | Result |
+| --- | --- |
+| Regression: a script on a page without CSP fetches another origin | The request interception records it |
+| Regression: the same script under a CSP with `connect-src 'self'` | The browser blocks it. The error collection reports the CSP violation with the URL |
+| `SMOKE_URL=http://127.0.0.1:8080 npx playwright test` against the local preview | 8 of 8 pass (4 pages on desktop and mobile) |
+| The same against a temporary copy whose `site.js` fetches `https://tracker.example.com` | Fails and names the blocked URL in each page's errors. Copy and server removed afterwards |
+| `npm run check` | 8 of 8 pass |
+| `npm run test:unit` | 97 of 97 pass |
+| `npm run test:browser` | 38 pass, 0 fail, 12 skipped on purpose. The production test runs only when `SMOKE_URL` is set |
+
+The browser smoke test on pages.dev itself is part of D4.
+
+## M0.4 revision 2 submitted revision
+
+- Working tree on top of commit `5a0ce8b7b3e2d858ab396f7b751cbcc8975130cd`, uncommitted. Replaces the M0.4 manifest `32217339…cef3`
+- Aggregate SHA-256 of the manifest below: `404fce82bce8c6236842d0372f45f537c7b53c29f72574b4255ac5d13945f5fa`
+- Every file that differs from `5a0ce8b` or is new, except this file. 24 files.
+
+```
+f4f56ec2e431d34d7a7764fd5012f9c7696eaca4dc9338001f961475fd7c0af7  .github/workflows/deploy.yml
+254b9a166f7a44a803874a15d70559dc00cbf8a83405bf9cf6011102de1f6f31  README.md
+e4b476aad5e881106b6c7948914129b0e17cdc141619da5c38ac062dc106d765  docs/METHOD.md
+57abfa0f80edd7c9a71bb2c5705d0de89777fb97fd6887fb6569a22d138a3c73  docs/changes/000-engineering-foundations/acceptance.feature
+da11aea9fc09ae90ee72a6ac5ebd474e1b105fabdfbeb379ff97b16a697d2a43  docs/changes/000-engineering-foundations/decisions.md
+078994bc7ed8f82af1cb076bc84d82805d42c13a104d5307237941d246cdacac  docs/changes/000-engineering-foundations/implementation-plan.md
+0113013659d49a9dd8fbd45acd742af4f7532fe222655987dedc3eee0e24e604  docs/changes/000-engineering-foundations/intent.md
+aff4681740d51f7d696ad24625c22b4f33a5ca62e6ba4eaa90ece84acb4feaf2  docs/changes/000-engineering-foundations/production-setup.md
+74f5d1500904f687364c0c589d29e14dca6439cf151fbccab3b0772e105963ae  docs/changes/000-engineering-foundations/review.md
+09073c87fc76f4130819dc6f22f02f3a2846a8c6c72ae0d0f70de7c85feb2626  playwright.config.mjs
+ee8cc71687a93a8debf7d729cb854f527cdd3a94a5c49f6db5d1c4e5ccbce290  scripts/release.mjs
+60af07726947e4a1d774fb0f29b7538e56fb61ed8ec0b4e705d9b3cc6d558061  scripts/serve.mjs
+5846c015d1fa0403cf5582771394457b456a1a58144d210de7de1e5d3b9d4aba  scripts/smoke.mjs
+4109c3f47192e032c19d9b04289aa710baefa08b0806476d315243966e0aa7db  site/_headers
+d2d3dde83b42d5da1f53d3d3821958cc0057270812a4c7ba64ac6252c80b0478  tests/browser/negative.spec.mjs
+5dffb7159fcf8a7316cd149c81f224888180d70e7eb4feb1dd4c0918fd5ed531  tests/browser/production.spec.mjs
+15afd9cfc4b4824a96dc6227e47bc224e164b705eb4c60509dcf4013b910e9e3  tests/fixtures/browser/_headers
+7bd8c29d9c88b429295dc9657c29e09b3c714b7cbcdcf159b1830cdfb22b2b2d  tests/fixtures/browser/csp/js-request.html
+da31ff627e35d769ef795c5929a1e00acc94a9126efa6c83b251b865b1b98b4c  tests/fixtures/browser/js-request.html
+c39ae21a18d6d14498aa57c3198b05eb9701186dfd3605e041aaff6751e7365f  tests/fixtures/browser/js-request.js
+4a21465c5fef88a2befeb7957b28129281fa75b6d3864508daf59288360753e4  tests/unit/deploy-workflow.test.mjs
+d5f5278922651ef86eac11e54ce4b064dc195cbde862617801c0f78bbc39346a  tests/unit/release.test.mjs
+de2a2d9d8e0de91de1a6eb20a2a7e1c77bfd33a8d0b1d5883f6a695d167686df  tests/unit/serve.test.mjs
+1a43249df7b5590fc94615f349b1f883777b4b179acd13200d3879bef4d34a96  tests/unit/smoke.test.mjs
+```
+
+## GitHub verification of M0.3 (2026-12-22, by Claude)
+
+The branch was pushed at `5a0ce8b` with Yusuf's approval, using his personal account. Pull request: https://github.com/urgupluoglu/personal-website/pull/1, opened by `urgupluoglu`.
+
+| # | Step | Result |
+| --- | --- | --- |
+| G1 | Successful CI run | Run 51019621332 on the pull request, `verify` succeeded in 1 min 35 s. Static checks 8 of 8, unit tests 71 of 71, browser tests 36 pass with 10 skipped, review gate passed: "M0.3 revision 2 review" covers `374a3d3`. The summary shows all three sections |
+| G2 | Deliberately failing run | Done, see below |
+| G3 | Gate rejecting an outdated review on GitHub | Done, see below |
+| G4 | Artifacts | `website` (864 KB), `screenshots` (6.09 MB) and `test-reports` (12.6 MB) listed on the run page with digests, kept until 2027-01-21. Not downloaded by Claude |
+| G5 | Superseded run canceled | Done, see below |
+| G6 | Chromium on Linux | Passed: Playwright's Chromium installed and all browser tests passed on `ubuntu-24.04` |
+| G7 | Dependabot | Not possible yet. Dependabot reads its configuration from `main` after the merge |
+
+Observation: the summary's "Revision" line shows `acb67fa79098`, the merge commit GitHub builds for a pull request (`GITHUB_SHA`), not the branch head `5a0ce8b`. The checks ran on that merge commit, so the line is accurate but easy to misread. The review gate uses the pull request head.
+
+## GitHub demonstrations G2, G3 and G5 (2026-12-22, by Claude)
+
+Approved by Yusuf. Two temporary branches from `5a0ce8b`, built in separate worktrees so the uncommitted M0.4 work stayed untouched. Pushed with Yusuf's personal account and opened as draft pull requests. After the evidence was collected, both pull requests were closed without merging and both branches deleted on GitHub and locally. The pull requests and runs stay in the history. PR #1 was not changed.
+
+| # | Pull request and run | Expected | Observed |
+| --- | --- | --- | --- |
+| G2 | [#2](https://github.com/urgupluoglu/personal-website/pull/2), run [51027050969](https://github.com/urgupluoglu/personal-website/actions/runs/51027050969) on `f437bfd` | A comma before "and" in `verification.md` fails the writing rule. The review gate passes, because only `verification.md` changed | Failure. Static checks: 7 of 8 pass, writing rules failed. Unit tests: 70 of 71 pass. Browser tests passed. Review gate passed. Summary and all three artifacts present |
+| G5 | Same pull request, run [51027008619](https://github.com/urgupluoglu/personal-website/actions/runs/51027008619) on `480a0ae` | A second push while the first run is in progress cancels the first run | Canceled during dependency installation. The run for `f437bfd` was created 13 seconds after it and continued |
+| G3 | [#3](https://github.com/urgupluoglu/personal-website/pull/3), run [51027235688](https://github.com/urgupluoglu/personal-website/actions/runs/51027235688) on `5021285` | `site/index.html` changed after the reviewed commit. Every check passes except the review gate | Failure. Static checks 8 of 8, unit tests 71 of 71, browser tests 36 pass. Review gate failed: "Files changed after the reviewed commit … implementation: site/index.html". The summary shows the outdated review in section 2 |
+
+The one unit test failure in G2 was not in the plan but follows from the design: a unit test runs the writing check on the repository itself and expects it to pass. Every check reported the same single violation.
+
+### G4 · artifacts: partly verified
+
+| Run | `website` | `screenshots` | `test-reports` |
+| --- | --- | --- | --- |
+| 51019621332 (success) | 884,504 bytes, `sha256:61ac4145…c0a2` | 6,389,230 bytes, `sha256:fb2244b1…7c28` | 13,206,220 bytes, `sha256:68982c8b…f9e3` |
+| 51027050969 (G2, failure) | 884,504 bytes, `sha256:331b7c9e…757e` | 6,389,230 bytes, `sha256:efe7993c…e0b6` | 13,207,248 bytes, `sha256:d5fc8d68…bdec` |
+| 51027235688 (G3, failure) | 884,537 bytes, `sha256:9d97bd9e…8332` | 6,389,230 bytes, `sha256:294cfb89…5698` | 13,206,222 bytes, `sha256:7cc3d4dd…3c71` |
+
+All three artifacts exist for the successful run and for both failing runs, with sizes and digests from GitHub. The G3 website is 33 bytes larger, the length of the added comment. The files were not downloaded or opened: the browser pane hands downloads to a save dialog. Yusuf decided that no further artifact investigation is needed.

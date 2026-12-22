@@ -45,7 +45,7 @@ Status legend: **done** (implemented and verified), **pending** (not started), *
 | Actions in `pages.yml` pinned to the commits their tags point to today, so its behavior doesn't change | done |
 | `.github/dependabot.yml`: monthly, grouped, npm and GitHub Actions, no automatic merging | done locally |
 | Branch protection for `main` as an importable ruleset: [main-ruleset.json](main-ruleset.json) | prepared. Yusuf applies it after the first CI run (decision D3, P0-4) |
-| Commit M0.3 | blocked: needs Yusuf's approval |
+| Commit M0.3 | done (`374a3d3`, approval recorded in `5a0ce8b`, decision C0-15) |
 
 ### How the gate decides
 
@@ -76,11 +76,20 @@ The fingerprint covers the whole tree except the change's `review.md` and `verif
 
 ## M0.4 · Approved production deployment to pages.dev
 
-- Deploy job in the `production` environment: `main` only, Yusuf as required reviewer, administrator bypass off.
-- `version.json` written at deploy time.
-- Production smoke tests after deploy.
-- Rollback rehearsal (finding R3-4): deploy two versioned releases through the pipeline first, because the current pages.dev deployment has no `version.json`. Then roll back from the second to the first and verify.
-- Token lifetime (finding R3-5): decided at M0.4. The proposal's one-year default is withdrawn. A shorter lifetime with a documented renewal procedure is preferred.
+| Task | Status |
+| --- | --- |
+| `.github/workflows/deploy.yml`: runs after CI succeeds on `main`, deploys the CI artifact with `version.json` to the existing `urgupluoglu` project after approval in the `production` environment | done locally. Runs only after the push and Yusuf's setup |
+| `scripts/release.mjs`: eligibility (successful CI run of a push to `main` in this repository, for the current `main` commit) and `version.json` | done |
+| Superseded revisions: one deployment at a time. A newer pending run replaces an older one. A strict eligibility check runs right before the upload | done |
+| Credentials only in the `deploy` job. Eligibility and smoke jobs have none. No secrets in CI | done, covered by a structural test |
+| `version.json` served with `no-store` (`site/_headers`). The local server understands the `! Header` detach syntax like Pages | done |
+| `scripts/smoke.mjs`: release commit with bounded retries, pages, custom 404, assets, security headers, internal links, third-party requests | done |
+| Regression tests: eligibility, release identification, smoke failures, workflow structure | done (26 tests) |
+| Browser smoke test on production with the existing helpers, catching requests made by JavaScript and CSP violations (finding G4-1) | done, with 2 regression tests |
+| Setup instructions for Yusuf: token, lifetime and renewal, production branch, environment, secrets, rollback: [production-setup.md](production-setup.md) | done. Nothing applied |
+| Token lifetime (finding R3-5) | proposed: 90 days with a documented renewal. Yusuf decides (P0-3) |
+| Rollback rehearsal (finding R3-4) | prepared in [production-setup.md](production-setup.md). Needs two deployed releases |
+| Commit M0.4 | blocked: needs Yusuf's approval |
 
 ## Notes for later changes
 
@@ -95,4 +104,4 @@ The fingerprint covers the whole tree except the change's `review.md` and `verif
 | Documents | Revert the commit. Nothing else depends on them yet |
 | Prototype branch | Delete the local branch. The prototype diff is also kept in a backup outside the repository |
 | Checks and CI (M0.2, M0.3) | Revert the commits. Remove the required checks from branch protection |
-| Production deployment (M0.4) | Cloudflare dashboard rollback, or a rerun of the deploy workflow on the previous commit |
+| Production deployment (M0.4) | Cloudflare dashboard rollback to the previous production deployment (see [production-setup.md](production-setup.md)). To stop deployments, reject pending runs or remove the environment secrets |

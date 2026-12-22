@@ -1,7 +1,7 @@
 # Change #000 · Engineering foundations
 
 - Tier: architectural (changes a workflow under `.github/`)
-- Status: M0.1 and M0.2 reviewed and committed locally on a clean publication branch. M0.3 implemented and submitted for review. M0.4 pending.
+- Status: M0.1 to M0.3 reviewed and committed locally on a clean publication branch. M0.4 implemented locally and submitted for review.
 - Design: [proposal, revision 3](../../proposals/2026-12-21-engineering-and-hosting.md), approved by Yusuf on 2026-12-21
 - Architecture decision: [repository ADR 0001](../../adr/0001-gated-agentic-delivery.md), including its rollback
 - Requirements source: Yusuf's instructions of 2026-12-21, sanitized into the requirements below. His wording isn't quoted except where he approved it.
@@ -35,7 +35,7 @@ The guiding principle, quoted with Yusuf's approval:
 
 | Milestone | Delivers | Status |
 | --- | --- | --- |
-| M0.1 | Prototype preserved, `AGENTS.md`, method page, audit, GitHub Pages workflow manual only, change documents | Conditionally approved, findings addressed |
-| M0.2 | Local preview and automated checks, writing fixes | Implemented, awaiting review |
-| M0.3 | CI and review gate on pull requests, downloadable artifact | Pending |
-| M0.4 | Approved production deployment to pages.dev, rollback rehearsal | Pending |
+| M0.1 | Prototype preserved, `AGENTS.md`, method page, audit, GitHub Pages workflow manual only, change documents | Reviewed, committed locally |
+| M0.2 | Local preview and automated checks, writing fixes | Reviewed, committed locally |
+| M0.3 | CI and review gate on pull requests, downloadable artifact | Reviewed, committed locally |
+| M0.4 | Approved production deployment to pages.dev, rollback rehearsal | Implemented locally, awaiting review |

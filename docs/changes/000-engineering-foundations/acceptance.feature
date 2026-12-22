@@ -124,6 +124,25 @@ Feature: Engineering foundations for the portfolio repository
     And nothing is deployed before he approves
 
   @M0.4
+  Scenario: Failed, foreign or superseded revisions never deploy
+    Given CI failed, ran for a pull request, ran in a fork or checked a commit that is no longer the newest on main
+    When the deploy workflow starts
+    Then the revision is not uploaded and the run says why
+
+  @M0.4
+  Scenario: The release identifies itself
+    Given a release was deployed
+    When I request /version.json
+    Then it shows the full commit, the deployment time in UTC and the run IDs
+    And the response is not cacheable
+
+  @M0.4
+  Scenario: Smoke tests catch a broken release
+    Given the deployed site lacks a page, an asset, a security header or a link target, or loads something from another origin, also from JavaScript
+    When the smoke tests run
+    Then they fail and name the check and the path
+
+  @M0.4
   Scenario: A rollback restores the previous versioned release
     Given two releases A and B were deployed through the pipeline, each with version.json
     When I roll back from B to A

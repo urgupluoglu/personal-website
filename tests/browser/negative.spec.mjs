@@ -29,6 +29,22 @@ test("negative: a request to another origin is detected and blocked", async ({ p
   expect(foreign).toEqual(["https://example.org/tracker.png"]);
 });
 
+test("negative: a request made by JavaScript to another origin is detected", async ({ page }) => {
+  const foreign = await blockForeignRequests(page, origin);
+  await page.goto(`${origin}/js-request.html`, { waitUntil: "load" });
+  await expect.poll(() => foreign).toEqual(["https://tracker.example.com/beacon?page=1"]);
+});
+
+test("negative: a JavaScript request blocked by the CSP is detected", async ({ page }) => {
+  // Under the site's CSP the browser refuses the request before it leaves the
+  // page, so it never reaches the interception. The CSP error reports it.
+  const foreign = await blockForeignRequests(page, origin);
+  const errors = collectErrors(page);
+  await page.goto(`${origin}/csp/js-request.html`, { waitUntil: "load" });
+  await expect.poll(() => errors.join("\n")).toMatch(/tracker\.example\.com.*Content Security Policy|Content Security Policy.*tracker\.example\.com/);
+  expect(foreign).toEqual([]);
+});
+
 test("negative: horizontal overflow is detected", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${origin}/overflow.html`);

@@ -24,3 +24,7 @@
 
 /profile.json
   Access-Control-Allow-Origin: *
+
+/version.json
+  ! Cache-Control
+  Cache-Control: no-store

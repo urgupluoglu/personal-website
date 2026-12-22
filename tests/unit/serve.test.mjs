@@ -49,3 +49,11 @@ test("serve: the real _headers gives the home page its Content-Security-Policy",
   assert.equal(headersFor(rules, "/assets/x.css").get("cache-control"), "max-age=60");
   assert.equal(headersFor(rules, "/").has("cache-control"), false);
 });
+
+test("serve: a detach line removes a header set by an earlier rule", () => {
+  const rules = parseHeadersFile("/*\n  Cache-Control: public\n  X-Frame-Options: DENY\n\n/version.json\n  ! Cache-Control\n  Cache-Control: no-store\n");
+  const h = headersFor(rules, "/version.json");
+  assert.equal(h.get("cache-control"), "no-store");
+  assert.equal(h.get("x-frame-options"), "DENY");
+  assert.equal(headersFor(rules, "/").get("cache-control"), "public");
+});

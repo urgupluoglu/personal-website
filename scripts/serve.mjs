@@ -27,6 +27,8 @@ export function parseHeadersFile(text) {
     if (!/^\s/.test(line)) {
       current = { pattern: line.trim(), headers: [] };
       rules.push(current);
+    } else if (current && line.trim().startsWith("!")) {
+      current.headers.push(["!", line.trim().slice(1).trim()]); // detach a header set by an earlier rule
     } else if (current) {
       const idx = line.indexOf(":");
       if (idx > 0) current.headers.push([line.slice(0, idx).trim(), line.slice(idx + 1).trim()]);
@@ -46,6 +48,10 @@ export function headersFor(rules, pathname) {
   for (const rule of rules) {
     if (!patternToRegExp(rule.pattern).test(pathname)) continue;
     for (const [name, value] of rule.headers) {
+      if (name === "!") {
+        out.delete(value.toLowerCase());
+        continue;
+      }
       const key = name.toLowerCase();
       out.set(key, out.has(key) ? `${out.get(key)}, ${value}` : value);
     }
