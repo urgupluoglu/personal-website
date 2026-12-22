@@ -31,6 +31,12 @@ Run against the real addresses today (2026-12-22), before any DNS change, it fai
 
 Section 2 now names Cloudflare Pages for urgupluoglu.pages.dev and, depending on the state of the switch, urgupluoglu.com. A separate paragraph says that GitHub Pages may still serve urgupluoglu.com until the switch is complete. Both statements stay true before, during and after the switch and after a rollback. The English summary says the same. Yusuf approved the German wording on 2026-12-22 (C2-4).
 
+## Rollback baseline (2026-12-22)
+
+Before phase A was merged, Yusuf asked to bring the live website up to date. Claude started the manual GitHub Pages workflow on `main` at `71dd78f` ([run 51048718919](https://github.com/urgupluoglu/personal-website/actions/runs/51048718919), passed). urgupluoglu.com now serves `71dd78f` from GitHub Pages. Home page, Impressum and privacy notice are byte-identical to `main` with the domain rewrite.
+
+So a rollback in phase B returns to `71dd78f`, not to `d674202` as the implementation plan and ADR 0002 still say. Both documents are covered by the review and stay unchanged. This entry records the current baseline. Its privacy notice describes GitHub Pages for urgupluoglu.com, which is correct after a rollback. It still has no security headers, because GitHub Pages can't apply them.
+
 ## Phase B and C
 
 Pending. Results of the switch, timings and the verification output go here.
