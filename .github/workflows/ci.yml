@@ -1,0 +1,111 @@
+name: CI
+
+# Checks every pull request to main and every push to main (change #000, M0.3).
+# No secrets, no deployment and no environment access. Deployment is a separate
+# workflow. All checks run even when an earlier one fails, so a failing run
+# still produces the full picture, the screenshots and the website artifact.
+on:
+  pull_request:
+    branches: [main]
+    # "edited" reruns the checks when the description or the base changes,
+    # so fixing a minor change's description needs no new commit (finding F2).
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the review gate compares the reviewed commit with this one.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        id: deps
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        id: browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Static checks
+        id: check
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node scripts/check.mjs --json test-results/check.json
+
+      - name: Unit and negative tests
+        id: unit
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          mkdir -p test-results
+          node --test \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=tap --test-reporter-destination=test-results/unit.tap \
+            "tests/unit/**/*.test.mjs"
+
+      - name: Browser tests
+        id: browser_tests
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npx playwright test
+
+      - name: Review gate
+        id: gate
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node scripts/review-gate.mjs --json test-results/review-gate.json
+
+      - name: Job summary
+        if: ${{ !cancelled() }}
+        env:
+          OUTCOME_DEPS: ${{ steps.deps.outcome }}
+          OUTCOME_CHECK: ${{ steps.check.outcome }}
+          OUTCOME_UNIT: ${{ steps.unit.outcome }}
+          OUTCOME_BROWSER: ${{ steps.browser_tests.outcome }}
+          OUTCOME_GATE: ${{ steps.gate.outcome }}
+        run: node scripts/ci-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload website
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website
+          path: site/
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: test-results/screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload test reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            playwright-report/
+            test-results/
+            !test-results/screenshots/
+          if-no-files-found: warn
+          retention-days: 30

@@ -83,7 +83,7 @@ Add `Reviewed-by` only when a recorded review round covered the commit's content
 
 ## Checks
 
-Run `npm run check` and `npm test` before handing over a milestone. Report the actual results, including failures. A blocking check never gets weakened to make it pass. Fix the cause or record an exception with a reason in `writing-allowlist.json` or a decision.
+Run `npm run check`, `npm test` and `npm run gate -- --worktree` before handing over a milestone. The gate shows what the next review has to cover. Report the actual results, including failures. A blocking check never gets weakened to make it pass. Fix the cause or record an exception with a reason in `writing-allowlist.json` or a decision.
 
 ## Before repository operations
 

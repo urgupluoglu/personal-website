@@ -92,6 +92,23 @@ export function checkConfig({ root, siteDir = path.join(root, "site"), canonical
       if (OUR_HOSTS.test(m[0]) && !m[0].startsWith(canonicalOrigin)) err(file, position(src, m.index).line, "canonical-origin", `"${m[0]}" doesn't use ${canonicalOrigin}`);
     }
   }
+  // 4. GitHub workflows: pinned actions, and no secrets where pull requests run
+  for (const file of listFiles(path.join(root, ".github", "workflows"), (f) => /\.ya?ml$/.test(f))) {
+    const src = fs.readFileSync(file, "utf8");
+    src.split("\n").forEach((text, i) => {
+      const m = /^\s*(?:-\s+)?uses:\s*["']?([^\s"'#]+)/.exec(text);
+      if (m && !m[1].startsWith("./") && !/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(m[1])) {
+        err(file, i + 1, "action-pin", `"${m[1]}" must be pinned to a full commit SHA`);
+      }
+    });
+    if (/^\s*pull_request_target\s*:/m.test(src)) err(file, 0, "workflow-trigger", "pull_request_target runs untrusted code with repository secrets");
+    if (!/^permissions:/m.test(src)) err(file, 0, "workflow-permissions", "top-level permissions must be set explicitly");
+    if (/^\s*pull_request\s*:/m.test(src)) {
+      if (/\$\{\{\s*secrets\./.test(src)) err(file, 0, "workflow-secrets", "a workflow that runs on pull requests must not use secrets");
+      if (/^\s*environment\s*:/m.test(src)) err(file, 0, "workflow-secrets", "a workflow that runs on pull requests must not use a deployment environment");
+      if (/^\s+[\w-]+:\s*write\b/m.test(src)) err(file, 0, "workflow-permissions", "a workflow that runs on pull requests must stay read-only");
+    }
+  }
   return findings;
 }
 

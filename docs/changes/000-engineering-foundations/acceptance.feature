@@ -87,6 +87,31 @@ Feature: Engineering foundations for the portfolio repository
     Then it fails and asks for a new review round
 
   @M0.3
+  Scenario: A rejected or deferred finding needs a human decision
+    Given review.md records a finding as rejected
+    And the finding names no decision recorded in decisions.md
+    When the review gate runs
+    Then it fails and names the finding
+
+  @M0.3
+  Scenario: The review gate judges content, however the change lands
+    Given a reviewed change is merged into main with a merge commit or a squash merge
+    When the review gate runs on main
+    Then it passes if the content equals the reviewed commit apart from review.md and verification.md
+
+  @M0.3
+  Scenario: Minor changes follow the documentation policy
+    Given a pull request touches no change folder
+    When it changes a script, a test, site/_headers or a workflow beyond a pinned action version
+    Then the review gate fails and asks for a change folder
+
+  @M0.3
+  Scenario: Every CI run leaves evidence
+    When CI finishes, whether it passed or failed
+    Then the run has a summary that keeps checks, recorded review and human approval apart
+    And the website, the desktop and mobile screenshots and the test reports can be downloaded
+
+  @M0.3
   Scenario: Pull requests never see deployment credentials
     When CI runs for a pull request
     Then no job in that run has access to Cloudflare credentials

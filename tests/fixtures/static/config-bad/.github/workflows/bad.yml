@@ -1,0 +1,13 @@
+name: Bad
+on:
+  pull_request:
+  pull_request_target:
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.TOKEN }}"

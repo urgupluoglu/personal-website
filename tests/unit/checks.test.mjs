@@ -146,6 +146,16 @@ test("config: weak headers, inline code, wrong canonical origin and stale asset 
   }
 });
 
+test("config: unpinned actions and secrets in pull request workflows fail", () => {
+  const found = checkConfig({ root: path.join(fixtures, "config-bad") }).filter((f) => f.file.startsWith(".github/"));
+  const messages = found.map((f) => `${f.rule}: ${f.message}`).join("\n");
+  assert.match(messages, /action-pin: "actions\/checkout@v4" must be pinned/);
+  assert.match(messages, /workflow-trigger: pull_request_target/);
+  assert.match(messages, /workflow-secrets: .*must not use secrets/);
+  assert.match(messages, /workflow-secrets: .*deployment environment/);
+  assert.match(messages, /workflow-permissions: .*read-only/);
+});
+
 test("config: a changed stylesheet without a new version fails", () => {
   const dir = tempCopyOfSite();
   try {

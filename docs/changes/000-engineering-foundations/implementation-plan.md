@@ -15,8 +15,8 @@ Status legend: **done** (implemented and verified), **pending** (not started), *
 | Write the change documents and ADR | done |
 | Record Review 3 of the proposal and paraphrase quoted input in the review record | done |
 | Add Yusuf as required reviewer on the `github-pages` environment | blocked: repository setting, Yusuf does it |
-| Commit M0.1 locally | done (approved by Yusuf, decision C0-10) |
-| Push M0.1 | blocked: needs Yusuf's approval after review |
+| Commit M0.1 locally | done (approved by Yusuf, decision C0-10). Replaced for publication by the sanitized commit `5a2fb2e` (decision C0-13) |
+| Push M0.1 | blocked: needs Yusuf's approval |
 
 ## M0.2 · Local checks
 
@@ -31,18 +31,48 @@ Status legend: **done** (implemented and verified), **pending** (not started), *
 | Writing fixes: decorative em dashes to `·` (decision D2), semicolons rewritten | done |
 | Defects found by the new checks fixed (see verification) | done |
 | Browser download | not needed. Tests use the installed Microsoft Edge on Windows |
-| Commit M0.2 | blocked: needs Yusuf's approval (decision C0-12) |
+| Commit M0.2 | done (`7fb3021`, approved by Yusuf, decision C0-13) |
 
 ## M0.3 · Pull request CI and review gate
 
-- One workflow for pull requests and pushes. No secrets.
-- Review gate script, covering finding R3-1:
-  - fails when files under `site/`, `scripts/`, `tests/`, `.github/`, `package.json`, `package-lock.json` or root-level configuration files changed after the last reviewed commit
-  - passes when only designated records changed after the reviewed commit: the change's `review.md` and `verification.md` (finding R04). Changes to `AGENTS.md`, ADRs, `intent.md`, `acceptance.feature`, `implementation-plan.md`, `decisions.md` or the README need a new review round because they can change the requirements
-  - fails when a finding has no disposition, or a rejected or deferred finding has no decision
-- Site artifact uploaded for local review.
-- Actions pinned by commit SHA. Dependabot monthly, grouped.
-- Branch protection on `main` with required checks: Yusuf sets it (decision D3).
+| Task | Status |
+| --- | --- |
+| `.github/workflows/ci.yml`: pull requests to `main` (also when the description is edited) and pushes to `main`, Node 24 LTS, `npm ci`, Playwright Chromium, all checks, review gate, job summary, artifacts, superseded runs canceled, read-only, no secrets | done locally. Runs on GitHub only after a push |
+| Review gate `scripts/review-gate.mjs` (findings R3-1 and R04), described in the README | done |
+| Positive and negative tests for the gate in throwaway repositories | done (43 tests) |
+| Job summary `scripts/ci-summary.mjs` with deterministic checks, recorded review and human approval kept apart | done (3 tests) |
+| Configuration check: actions pinned to commit SHAs, no secrets or write access in pull request workflows | done |
+| Actions in `pages.yml` pinned to the commits their tags point to today, so its behavior doesn't change | done |
+| `.github/dependabot.yml`: monthly, grouped, npm and GitHub Actions, no automatic merging | done locally |
+| Branch protection for `main` as an importable ruleset: [main-ruleset.json](main-ruleset.json) | prepared. Yusuf applies it after the first CI run (decision D3, P0-4) |
+| Commit M0.3 | blocked: needs Yusuf's approval |
+
+### How the gate decides
+
+1. The current base must be an ancestor of the head (finding F1). A branch that is behind `main` fails with an instruction to merge `main`, rerun the checks and record a new review round.
+2. It collects the files changed between the base and the head of the pull request, or between the previous and the new `main` after a merge.
+3. No change folder touched: minor tier. Only wording, content, pinned action updates and dependency version updates qualify. The pull request description is required.
+4. One change folder touched: the tier comes from `intent.md`. Changes under `.github/` or `site/_headers` force the architectural tier. The documents of the tier must exist and be filled in. An architectural change needs a linked ADR with a rollback section.
+5. Every finding needs a disposition. Rejected and deferred findings need a decision in `decisions.md` that isn't pending.
+6. If only the change's `review.md` and `verification.md` changed, it's a documentation-only follow-up and the review binding isn't checked again.
+7. Otherwise the last round with a `Reviewed commit` and a `Fingerprint` must be completed and approving. The commit must exist, its fingerprint must match the record and the head must have the same fingerprint.
+8. Two change folders in one pull request fail.
+
+The fingerprint covers the whole tree except the change's `review.md` and `verification.md`. This keeps the rule simple and strict. The cost: if `main` moves while a change waits, the gate fails until the branch is updated. Updating it changes the tree, so the review needs a new round. `main` only moves through reviewed or minor pull requests, so this should be rare.
+
+### Branch protection for `main`
+
+[main-ruleset.json](main-ruleset.json) is a repository ruleset that GitHub can import (Settings → Rules → Rulesets → New ruleset → Import a ruleset):
+
+| Rule | Setting | Why |
+| --- | --- | --- |
+| Pull request required | 0 approvals | Yusuf is the only human maintainer and GitHub doesn't let authors approve their own pull requests. His approval is the merge itself. The independent review is enforced by the gate |
+| Required status check | `verify` (the CI job), from GitHub Actions only, branch must be up to date | The gate and all checks must pass on the exact content that lands |
+| Merge method | Merge commits only | Reviewed commits stay reachable from `main`, so their hashes in `review.md` stay verifiable |
+| Conversation resolution | Required | Open review comments block merging |
+| Force pushes | Blocked | History stays intact |
+| Deletion | Blocked | `main` can't be removed |
+| Bypass list | Empty | Rules apply to administrators too. In an emergency Yusuf can still edit the ruleset, which GitHub records |
 
 ## M0.4 · Approved production deployment to pages.dev
 

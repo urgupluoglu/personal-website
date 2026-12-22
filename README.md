@@ -47,6 +47,7 @@ npm ci          # install the exact tool versions from package-lock.json
 npm run serve   # http://127.0.0.1:8080, with the rules from site/_headers applied
 npm run check   # static checks (see below)
 npm test        # unit tests, negative tests and browser tests
+npm run gate    # review gate for the current branch against main
 ```
 
 | Check | Command | What it does |
@@ -58,12 +59,39 @@ npm test        # unit tests, negative tests and browser tests
 | Writing rules | `npm run check` | Yusuf's writing rules from [AGENTS.md](AGENTS.md). Exceptions with reasons in `writing-allowlist.json` |
 | Links and assets | `npm run check` | Every internal link, asset, fragment and CSS `url()` resolves |
 | Profile consistency | `npm run check` | Visible trace, JSON-LD, machine view, `profile.json` and `llms.txt` agree |
-| Configuration | `npm run check` | Security headers and CSP, no inline code, canonical origin, cache-busting versions |
+| Configuration | `npm run check` | Security headers and CSP, no inline code, canonical origin, cache-busting versions, actions pinned to commit SHAs, no secrets in pull request workflows |
 | Browser behavior and layout | `npm test` | Playwright at 1440×900 and 390×844: features, overflow, accessibility, third-party requests, page weight. Screenshots land in `test-results/screenshots/` and in the report (`npx playwright show-report`) |
+| Review gate | `npm run gate` | The change's documents are complete and the last recorded review covers the current content (see below) |
 
 Every blocking check has a test that proves it fails on a deliberate problem. The fixtures for those tests live in `tests/fixtures/` and never touch `site/`.
 
 After changing `site.css` or `site.js`, run `npm run assets:version`. It sets the `?v=` value in the HTML to a hash of the file. The configuration check fails until it's done.
+
+## Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request to `main` and every push to `main`. It runs the same commands as above on Linux with Playwright's Chromium, then the review gate. It has read-only access to the repository and no secrets. Deployment is a separate workflow.
+
+Each run shows a summary on its page in GitHub Actions. It separates three things: the checks that ran in that run, the independent review as recorded in the repository and the human approval, which happens outside CI. Each run also keeps three downloadable artifacts for 30 days: `website` (the `site/` folder as checked), `screenshots` (desktop and mobile) and `test-reports` (the Playwright report with traces of failed tests).
+
+**Reproduce a failure.** Check out the commit from the run, then run `npm ci` and the command of the failing step: `npm run check`, `npm test` or `npm run gate`. Every failure names the file, the line where it applies and the rule.
+
+### The review gate
+
+The gate is how CI knows whether the independent review covers what is being merged. [`scripts/review-gate.mjs`](scripts/review-gate.mjs) holds the exact rules. In short:
+
+- The branch must contain the current `main`. If `main` moved on, merge it into the branch. The new commit then needs a new review round.
+- A change with a folder in `docs/changes/` needs the documents of its tier, filled in. An architectural change also needs a linked ADR with a rollback section. Changes under `.github/` and `site/_headers` are always architectural.
+- Every finding in `review.md` has a disposition. A rejected or deferred finding points to a decision in `decisions.md`.
+- The last review round names the reviewed commit and its fingerprint, a SHA-256 over every file except the change's `review.md` and `verification.md`. Those two may change after a review, so recording a review doesn't invalidate it. Any other change, from code to dependencies to acceptance criteria, needs a new review round. The fingerprint depends only on content, so merge commits, squash merges and rebases are judged the same way.
+- A pull request without a change folder counts as minor. It may not touch scripts, tests, workflows (apart from pinned action updates), `site/_headers`, ADRs or the process documents. In `package.json` it may only change versions of existing dependencies. It needs a pull request description. Editing the description reruns CI.
+
+When the gate rejects a change, its message names the rule and, for an outdated review, the files changed since then grouped by kind. To record a review, compute the fingerprint of the reviewed commit and add it to the round with the commit hash:
+
+```sh
+node scripts/review-gate.mjs --fingerprint <commit> --change <NNN>
+```
+
+The gate checks records and content. It can't tell whether a review really took place. That rests on the people involved and on the review records being public.
 
 ## Deploy
 

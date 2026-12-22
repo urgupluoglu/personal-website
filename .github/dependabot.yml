@@ -1,0 +1,25 @@
+# Monthly dependency updates (change #000, M0.3). Updates arrive as pull
+# requests and pass the same CI checks as any other change. Nothing merges
+# automatically. Yusuf merges each update after CI passes.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      development-tools:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

@@ -187,6 +187,146 @@ e4e682ad1d00d730efbf4df1d730e690d03d3186e17f3df86805661068b22b09  tests/unit/ser
 
 The M0.2 commit, the ancestry check, the history scan and the tree comparison are recorded in the M0.3 section, because this file is part of the M0.2 commit and can't name its own hash.
 
-## M0.3 and M0.4
+## Publication history, continued (2026-12-22, by Claude)
 
-Pending.
+| # | Check | Method | Result |
+| --- | --- | --- | --- |
+| P3 | Publication commit for M0.2 | Full reviewed working tree plus the recorded M0.2 review, parent `5a2fb2e` | Commit `7fb302157ef6c9b699fa947e87497af1e6545e0b` on `change/000-engineering-foundations`. The old branch was renamed to `private/000-m0.1-reviewed` and kept |
+| P4 | Private commits stay out of the publication history | `git merge-base --is-ancestor` for `f4a8b39` and `eb0b24f` against the publication branch | Neither is an ancestor. The branch has two commits on top of `21baeae` |
+| P5 | No sensitive data in the publication history | `git grep` over all 8 commits and their messages for both internal project names, the work email domain, the Cloudflare account ID, token prefixes, private keys, zone-file records and the old account note | No hits. Matches for "in a" from a case-insensitive pattern were rechecked case-sensitively. The GitHub verification record appears by name only, with its value redacted |
+| P6 | Publication tree equals the reviewed revision | SHA-256 of each of the 68 manifest files read from `7fb3021`. Tree diff against a snapshot of the reviewed working tree. Review gate fingerprint of both | 67 of 68 identical. Only `review.md` differs, by the recorded review. `verification.md` was outside the manifest. Both fingerprints are `0eb7f285…97cc` |
+| P7 | Checks on the publication tree | `npm run check`, `npm run test:unit`, `npm run test:browser` | 8 of 8, 24 of 24, 36 pass with 10 skipped on purpose |
+
+## M0.3 · Completed checks (2026-12-22, by Claude, locally on Windows)
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| Static checks | `npm run check` | 8 of 8 pass. Writing rules: 0 errors, 9 warnings |
+| Unit and negative tests | `npm run test:unit` | 71 of 71 pass: 20 for the static checks, 5 for the server, 43 for the review gate, 3 for the job summary. One test was added to the configuration check for workflows |
+| Browser tests | `npm run test:browser` | 36 pass, 0 fail, 10 skipped on purpose (Microsoft Edge) |
+| Review gate on this repository | `npm run gate -- --worktree` | Fails, as it should. The M0.2 record is valid, but M0.3 changed files after that review. The message lists them by kind |
+| Workflow files | Parsed with `js-yaml` from `node_modules`, triggers, permissions and step conditions inspected | All three files parse. `actionlint` isn't installed. GitHub validates the files on push |
+| Job summary | `scripts/ci-summary.mjs` on the results of this run | Readable, see `test-results/ci-summary.md` after a local run |
+
+### Review gate tests
+
+Each test builds a throwaway Git repository in the temp folder.
+
+| Case | Expected | Result |
+| --- | --- | --- |
+| Valid reviewed change, standard and architectural | Pass | Pass |
+| Rejected finding with a recorded decision | Pass | Pass |
+| Review document update after the review | Pass | Pass |
+| Merge commit and squash merge on `main` | Pass | Pass |
+| Documentation-only follow-up after `main` moved on | Pass | Pass |
+| Minor: wording with a description, dependency version update, pinned action update, no changes | Pass | Pass |
+| Missing review, review that requested changes | Fail | Fail |
+| Missing required document, placeholder text, architectural change without ADR | Fail | Fail |
+| Workflow change in a standard change | Fail | Fail |
+| Missing disposition, unknown disposition | Fail | Fail |
+| Rejected finding without a decision, deferred finding citing a pending decision | Fail | Fail |
+| Changed after review: implementation, lockfile, workflow, acceptance criteria, decisions | Fail, naming the file and its kind | Fail |
+| Uncommitted change in working tree mode | Fail | Fail |
+| Malformed revision, nonexistent revision, fingerprint not matching the commit | Fail | Fail |
+| Two changes in one pull request | Fail | Fail |
+| Approved branch after `main` advanced (F1). The same branch after merging `main` | Fail, asking to merge the base and review again. Then fail as changed after review | Fail |
+| Squash merge of an outdated review, follow-up that also edits intent | Fail | Fail |
+| Minor: no description, script, `site/_headers`, new dependency, changed npm script, other workflow edit, unpinned action, Dependabot configuration | Fail | Fail |
+
+### Limits of the gate
+
+- It validates records and content. It can't establish that an AI review really happened or what the reviewer saw. Review records are public so others can judge them.
+- A branch that is behind `main` fails until `main` is merged into it. Then its review needs a new round (finding F1).
+- It checks a minor pull request's description for presence, not for quality.
+- After a squash merge, the reviewed commit has to be fetchable from GitHub. Merge commits avoid that, which is why the ruleset allows only merge commits.
+
+### Not verified yet: needs GitHub (pending Yusuf's push approval, P0-1)
+
+| # | Step | How |
+| --- | --- | --- |
+| G1 | A successful CI run | Push the publication branch with the M0.3 commit and a recorded M0.3 review. Open the pull request to `main`. The `verify` job passes and the summary shows all three sections |
+| G2 | A deliberately failing CI run | Draft pull request from a throwaway branch with a comma before "and" in `README.md`. The static checks fail and name the line. Closed without merging |
+| G3 | The gate rejecting an outdated review | Draft pull request from a throwaway branch that changes `site/index.html` after the recorded review. The gate fails with "implementation: site/index.html". Closed without merging |
+| G4 | Artifacts | Download `website`, `screenshots` and `test-reports` from G1 and G2 |
+| G5 | Superseded runs canceled | Push twice in a row to the G2 branch. The first run is canceled |
+| G6 | Chromium on Linux | Browser tests pass in G1 with Playwright's Chromium |
+| G7 | Dependabot | Settings → Code security shows Dependabot version updates active after the merge. The first grouped pull requests arrive at the next monthly run and must pass CI |
+
+### Branch protection: validation after the first CI run (P0-4)
+
+1. After G1, import [main-ruleset.json](main-ruleset.json) in Settings → Rules → Rulesets. The `verify` check is known to GitHub from G1.
+2. Open the ruleset and check that the required check shows "GitHub Actions" as its source.
+3. On the G2 pull request, the merge button is blocked and names `verify` as required.
+4. `git push origin HEAD:main` from a local commit is rejected. A force push is rejected. Nothing reaches `main`.
+5. On the G1 pull request, only "Create a merge commit" is offered. Yusuf can merge without an approving review.
+6. The rules API for `main` lists four rules and no bypass actors.
+
+## M0.3 submitted revision
+
+- Branch: `change/000-engineering-foundations` (local), working tree on top of commit `7fb302157ef6c9b699fa947e87497af1e6545e0b`, uncommitted
+- Aggregate SHA-256 of the manifest below: `c841532d66bc7476422cff1fc3c7136a44738bc5ac95ec84ac73c1281870f004`
+- The manifest lists every file that differs from `7fb3021` or is new, except this file. 25 files. Hashes are of the working copy with LF line endings. `node_modules/`, `test-results/` and `playwright-report/` are ignored and not part of the revision.
+
+```
+5b436c22a4a9407e31a5ebb515e5ddbeddc473a6263a94a873e037a8a3d9366d  .github/dependabot.yml
+406e82b61e54d931987e5c0ab1e320fab9498aa4bd8562f1444ec338a63d03be  .github/workflows/ci.yml
+585b06d88f3aee7bf5e4c8e46a9949c56838e6560096349c99c0b621f3ffa3cb  .github/workflows/pages.yml
+3ea291cfeede7e7711b5c1f6066ef449c534186a4513c6495d6b62655b595c0a  AGENTS.md
+dea06821a92a0cb1096ea2e6cb383afc309d137659fe36f9db3c5de199f8c91f  README.md
+5c1c1ca742e157da42c207301b1d70c7ae3fcf79f5f9fac25aa9ddac2d18be5d  docs/METHOD.md
+8b1847abccfd4bf666c5f4044dc053ff7fd2b7686ae3882780e75479a0ac4903  docs/changes/000-engineering-foundations/acceptance.feature
+ec192a45d4283b4a17f103b91f4f2d5f5e4a95954130be84a2a4cc683da07471  docs/changes/000-engineering-foundations/decisions.md
+3d6ffcf47cf7e12e77ca22aafc2403851786fe37fd71c987344ca42c132c0b46  docs/changes/000-engineering-foundations/implementation-plan.md
+243349e105b297f5f8e248661c5d3133828e1ec8e5ae054300ad21f36f2e9838  docs/changes/000-engineering-foundations/intent.md
+49fbc5d399e4750fd3214932610ea418b1149c34ee51422f43cfabbab1da59e0  docs/changes/000-engineering-foundations/main-ruleset.json
+b3e7dc891a2fb5d716c3f1c9ac36dba4de55ed3c9609effb0aec1be7257e13c3  docs/changes/000-engineering-foundations/review.md
+5c5ca12c4ac38cd4e222afc076821dcc8d15cd8792e11a6792a2274a4cf8532b  package.json
+aefa43a501a705886b7a35e0562d404423754be81ced66d9efa285fc0ac431a4  playwright.config.mjs
+2c2da8d0c88242039b6f5205d44db4092c4a3582f9592172bfea9903beac6718  scripts/check-config.mjs
+5215607c4b6d5e992100d83427bd21277c76e85065ef7d938f683c447c167479  scripts/check.mjs
+d9d342e12031be90f39e5f47fb432ae9c3d0b214ae228c8e2c7aeb56bb0fc935  scripts/ci-summary.mjs
+fdd4e63776b3f05e113b7cd5cd03a7c69e9585c5da50a9ffe607fcfe928bd748  scripts/review-gate.mjs
+09b949a7316fcaf462a41858fff8f34f1f11eea2a0044c2909fbb455ad7ccdd6  tests/fixtures/static/config-bad/.github/workflows/bad.yml
+f51ed7585d525168c90910ff769366902cb56539998dad766867a6ae94c2f354  tests/unit/checks.test.mjs
+e39a6a6bb82f2fd929319eb0198361ad3cc0b764c26c1ee05452f65d89a0d05f  tests/unit/ci-summary.test.mjs
+ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gate-fixtures.mjs
+167fd2f1868ee9cdba2a3514834edd5e560a7ba61b9cccd38937171931fe3011  tests/unit/review-gate-change.test.mjs
+05ea96cb89563384b6853747d5b1db1c81cdf3ea474c60b4c689e5c7eea02f6e  tests/unit/review-gate-merge.test.mjs
+8c8bb1b19e3e893099f5bb066c57343ee2c27599be4f7f4d89b4977b39a454c1  tests/unit/review-gate-minor.test.mjs
+```
+
+## M0.3 revision 2 (findings F1 and F2)
+
+- Branch: `change/000-engineering-foundations` (local), working tree on top of commit `7fb302157ef6c9b699fa947e87497af1e6545e0b`, uncommitted
+- Changes since the reviewed manifest `c841532d…f004`: the base ancestry rule in `scripts/review-gate.mjs`, two regression tests, the `edited` trigger in `.github/workflows/ci.yml`, the M0.3 review record and the documents describing both resolutions
+- Checks on this revision: `npm run check` 8 of 8, unit tests 71 of 71, browser tests 36 pass with 10 skipped on purpose. The gate passes the new base check on this repository and still reports M0.3 as not yet covered by a review
+- Aggregate SHA-256 of the manifest below: `7c03f1a5bc2e0f31f075e70b5e1d4f306d37a88fab1585bb4e736b49bfe585c6`
+- Same rules as the manifest above: every file that differs from `7fb3021` or is new, except this file. 25 files.
+
+```
+5b436c22a4a9407e31a5ebb515e5ddbeddc473a6263a94a873e037a8a3d9366d  .github/dependabot.yml
+0282cc20d5b0ef75e5194e452218c9b358a2a3d1bf1e4e25eb86913db409c69d  .github/workflows/ci.yml
+585b06d88f3aee7bf5e4c8e46a9949c56838e6560096349c99c0b621f3ffa3cb  .github/workflows/pages.yml
+3ea291cfeede7e7711b5c1f6066ef449c534186a4513c6495d6b62655b595c0a  AGENTS.md
+f51e048c1f50fa5565308d9da6aee5569e12dd050956c71807b850f01b2590b6  README.md
+5c1c1ca742e157da42c207301b1d70c7ae3fcf79f5f9fac25aa9ddac2d18be5d  docs/METHOD.md
+8b1847abccfd4bf666c5f4044dc053ff7fd2b7686ae3882780e75479a0ac4903  docs/changes/000-engineering-foundations/acceptance.feature
+ec192a45d4283b4a17f103b91f4f2d5f5e4a95954130be84a2a4cc683da07471  docs/changes/000-engineering-foundations/decisions.md
+1c3c7664d3e8ecf83421b078b4c26c055ae29df427f9fdff1d89c691335d7662  docs/changes/000-engineering-foundations/implementation-plan.md
+243349e105b297f5f8e248661c5d3133828e1ec8e5ae054300ad21f36f2e9838  docs/changes/000-engineering-foundations/intent.md
+49fbc5d399e4750fd3214932610ea418b1149c34ee51422f43cfabbab1da59e0  docs/changes/000-engineering-foundations/main-ruleset.json
+00d5504739ee5eaf0037874f593bde484bf0a2080ee1291f9b9fcc84957c203e  docs/changes/000-engineering-foundations/review.md
+5c5ca12c4ac38cd4e222afc076821dcc8d15cd8792e11a6792a2274a4cf8532b  package.json
+aefa43a501a705886b7a35e0562d404423754be81ced66d9efa285fc0ac431a4  playwright.config.mjs
+2c2da8d0c88242039b6f5205d44db4092c4a3582f9592172bfea9903beac6718  scripts/check-config.mjs
+5215607c4b6d5e992100d83427bd21277c76e85065ef7d938f683c447c167479  scripts/check.mjs
+d9d342e12031be90f39e5f47fb432ae9c3d0b214ae228c8e2c7aeb56bb0fc935  scripts/ci-summary.mjs
+b42e92de0b646d3ec050d27f6d7d72e16883addbc89cb4fe177a18e4c3ce4dfb  scripts/review-gate.mjs
+09b949a7316fcaf462a41858fff8f34f1f11eea2a0044c2909fbb455ad7ccdd6  tests/fixtures/static/config-bad/.github/workflows/bad.yml
+f51ed7585d525168c90910ff769366902cb56539998dad766867a6ae94c2f354  tests/unit/checks.test.mjs
+e39a6a6bb82f2fd929319eb0198361ad3cc0b764c26c1ee05452f65d89a0d05f  tests/unit/ci-summary.test.mjs
+ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gate-fixtures.mjs
+167fd2f1868ee9cdba2a3514834edd5e560a7ba61b9cccd38937171931fe3011  tests/unit/review-gate-change.test.mjs
+9783168793779603aecfab70cde400045c4631f80424bc0a512fd636c64b5634  tests/unit/review-gate-merge.test.mjs
+8c8bb1b19e3e893099f5bb066c57343ee2c27599be4f7f4d89b4977b39a454c1  tests/unit/review-gate-minor.test.mjs
+```

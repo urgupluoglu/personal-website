@@ -2,6 +2,8 @@
 
 Disposition values: accepted, accepted with modification, rejected (needs a decision), deferred (needs a decision).
 
+The review gate reads this file. A round is a section with a `Reviewer` field. The last round with a `Reviewed commit` and a `Fingerprint` is the one that must cover the content being merged. See `scripts/review-gate.mjs` for the exact rules.
+
 ## Design reviews
 
 The design of this change went through three review rounds as part of the proposal. Findings, dispositions and responses are in the [proposal review record](../../proposals/2026-12-21-engineering-and-hosting.review.md). Review 3 approved revision 3 for implementation. Its findings R3-1, R3-4 and R3-5 are planned in this change's [implementation plan](implementation-plan.md). R3-2 is applied in `AGENTS.md`.
@@ -30,10 +32,27 @@ All findings accepted. None rejected or deferred.
 - Reviewer: ChatGPT
 - Status: completed on 2026-12-22. Submitted on 2026-12-21.
 - Reviewed revision: working tree of branch `change/000-engineering-foundations` on top of commit `f4a8b39`, uncommitted. Identified by the manifest in [verification.md](verification.md), aggregate SHA-256 `4feb855b5ec2055efaf7f8c152f3ca66df3b7e53d408eb609dba06524d60c524`.
+- Reviewed commit: `7fb302157ef6c9b699fa947e87497af1e6545e0b` (publication commit of the reviewed working tree, see below)
+- Fingerprint: `0eb7f285e40a064267c42f9369860b8e6fcb78a87be7ce70bcd0c8962d3597cc`
 - How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
 - What the reviewer reproduced: all 8 static checks, the 24 unit tests and the 36 passing browser tests. All 68 file hashes in the manifest matched the files it received.
 - Verdict: approved. Yusuf approved building the two clean publication commits from `main`.
 
 Findings: none were reported.
 
-The publication commit for M0.2 holds the reviewed content unchanged apart from this file and `verification.md`. That comparison is recorded in [verification.md](verification.md).
+The publication commit for M0.2 holds the reviewed content unchanged apart from this file and `verification.md`. The reviewed working tree and the commit have the same fingerprint, which the review gate computes over every file except those two. The comparison is recorded in [verification.md](verification.md).
+
+## M0.3 implementation review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: working tree of branch `change/000-engineering-foundations` on top of commit `7fb3021`, uncommitted. Identified by the M0.3 manifest in [verification.md](verification.md), aggregate SHA-256 `c841532d66bc7476422cff1fc3c7136a44738bc5ac95ec84ac73c1281870f004`.
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, paraphrased below
+- Verdict: changes requested. F1 and F2 must be addressed before the M0.3 commit
+
+| ID | Finding (paraphrased) | Disposition | Resolution |
+| --- | --- | --- | --- |
+| F1 | When `main` advances on its own, the gate compares the branch head with the merge base, so an earlier approval still passes although the documents say a new review is needed | Accepted | The gate now fails unless the current base is an ancestor of the head. Its message tells the author to merge the base, rerun the checks and record a new review round. Two regression tests: the approval fails once `main` advances. After merging `main`, the old review no longer covers the branch |
+| F2 | A minor change needs a meaningful description, but CI doesn't run when the description is edited | Accepted | The pull request trigger lists `opened`, `synchronize`, `reopened` and `edited`. Correcting the description reruns CI without a new commit |
+
+All findings accepted. None rejected or deferred. The revision with both fixes is identified by the "M0.3 revision 2" manifest in [verification.md](verification.md). This round names no reviewed commit, so it doesn't change what the gate checks against.

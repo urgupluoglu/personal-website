@@ -1,8 +1,9 @@
 # Change #000 · Engineering foundations
 
 - Tier: architectural (changes a workflow under `.github/`)
-- Status: M0.1 conditionally approved. M0.2 implemented and submitted for review. M0.3 and M0.4 pending.
+- Status: M0.1 and M0.2 reviewed and committed locally on a clean publication branch. M0.3 implemented and submitted for review. M0.4 pending.
 - Design: [proposal, revision 3](../../proposals/2026-12-21-engineering-and-hosting.md), approved by Yusuf on 2026-12-21
+- Architecture decision: [repository ADR 0001](../../adr/0001-gated-agentic-delivery.md), including its rollback
 - Requirements source: Yusuf's instructions of 2026-12-21, sanitized into the requirements below. His wording isn't quoted except where he approved it.
 
 ## Why

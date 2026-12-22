@@ -11,7 +11,11 @@ export default defineConfig({
   outputDir: "test-results/artifacts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
+  reporter: [
+    ["list"],
+    ["html", { open: "never", outputFolder: "playwright-report" }],
+    ["json", { outputFile: "test-results/playwright.json" }],
+  ],
   use: {
     baseURL: "http://127.0.0.1:4173",
     channel,
