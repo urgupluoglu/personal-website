@@ -41,3 +41,15 @@ Findings: none were reported.
 | ID | Finding (paraphrased) | Disposition | Resolution |
 | --- | --- | --- | --- |
 | V1 | `proposal.md` still names the prototype vehicle by its number in two places. Decision C1-8 applies to public documentation too | Accepted | Both occurrences removed in a follow-up commit. History isn't rewritten, so the number remains in commit `8c774fd` (Yusuf's choice) |
+
+## Final review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: commit `ce33650` on branch `change/001-portfolio-content`, PR #10
+- Reviewed commit: `ce33650c185682599f0b3468c7470bec012b8b23`
+- Fingerprint: `d979c7325d4347d739997d7928fb465971c04e5cd2dd32cc69f421af53d04fdc`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
+- Verdict: approved. Finding V1 is resolved. Yusuf approved recording this review and merging PR #10 with a merge commit once CI passes
+
+Findings: none outstanding.
