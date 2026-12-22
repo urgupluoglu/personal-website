@@ -23,7 +23,7 @@
 
 <link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=4794a358">
+<link rel="stylesheet" href="/assets/css/site.css?v=29a05d68">
 
 <script type="application/ld+json">
 {
@@ -56,6 +56,7 @@
   <nav class="nav" aria-label="Sections">
     <a href="#thinking">Thinking</a>
     <a href="#decisions">Decisions</a>
+    <a href="#flow">Flow</a>
     <a href="#trace">Trace</a>
     <a href="#agents">Agents</a>
     <a href="#contact">Contact</a>
@@ -74,10 +75,10 @@
   <div class="hero__copy">
     <div class="hero__id">
       <h1 id="hero-name" class="hero__name">Yusuf Urgupluoglu</h1>
-      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>Software &amp; cloud architect · Cologne, Germany</p>
+      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>Software &amp; Cloud Architect · Cologne, Germany</p>
     </div>
     <p class="hero__title">I design software that <em>survives contact</em> with production.</p>
-    <p class="hero__lede">I help teams make the calls that are expensive to get wrong: where the boundaries go, how to reach the cloud without a big-bang weekend and where AI agents belong in delivery. Eighteen years in New York, Toronto, Istanbul and Cologne, from telecom CRM to firmware delivery for more than ten million routers.</p>
+    <p class="hero__lede">I help teams make the calls that are expensive to get wrong: where the boundaries go, how to reach the cloud without a big-bang weekend and how AI agents fit into delivery while people stay accountable for what ships. Eighteen years of hands-on engineering in New York, Toronto, Istanbul and Cologne, from telecom CRM to firmware delivery for more than ten million routers.</p>
     <div class="hero__cta">
       <a class="btn btn--solid" href="#decisions">Read the decision log</a>
       <a class="btn btn--ghost" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf">Say hello <span aria-hidden="true">→</span></a>
@@ -142,7 +143,7 @@
       </article>
       <article class="lens">
         <header><span class="lens__n">C</span><h3>Agents in the delivery loop</h3></header>
-        <p>AI agents write, test and refactor code under human direction. Specs, automated acceptance checks and review gates make sure the speed doesn't cost correctness. I work this way every day. This website was built this way too.</p>
+        <p>AI agents write, test and refactor code under my direction. Requirements, acceptance scenarios, independent reviews and release approvals decide what ships. This website goes through the same gates. Flow a Change shows them at work.</p>
         <p class="lens__q"><span class="mono">questions I enjoy</span>Where do agents belong in our SDLC and where don't they? What should a human always sign off? How do we review faster without reviewing less?</p>
       </article>
       <article class="lens">
@@ -344,7 +345,7 @@
           <dt>Context</dt>
           <dd>A small team had a company website to run and connected-vehicle prototypes to build (telemetry, passenger occupancy, a driver voice assistant), plus internal tools.</dd>
           <dt>Decision</dt>
-          <dd>Direct AI agents (Claude, Codex) through architecture, implementation, testing and refactoring. Humans set the intent, check each milestone and run user acceptance. Each project has its own pipeline with linting, type checks, tests and acceptance checks and releases need manual approval. Separately, a GitHub Enterprise connector to ChatGPT lets every developer have their own agent review a pull request.</dd>
+          <dd>I write the requirements and acceptance scenarios. Agents propose the architecture and build it in milestones I can test. A different model reviews each milestone. Its findings are checked against the code before anyone acts on them. Releases need my approval. Separately, a GitHub Enterprise connector to ChatGPT lets every developer have their own agent review a pull request.</dd>
           <dt>Consequences</dt>
           <dd><strong>Five projects</strong> delivered this way, from a live website to on-device prototypes. Agent review findings are checked against the code before anyone acts on them and some get rejected.</dd>
           <dt>Traded away</dt>
@@ -376,10 +377,141 @@
   </div>
 </section>
 
+<!-- ============ FLOW A CHANGE ============ -->
+<section class="section flow" id="flow" aria-labelledby="flow-title">
+  <div class="section__head section__head--light">
+    <p class="kicker">03 · Delivery</p>
+    <h2 id="flow-title">Flow a <em>Change</em></h2>
+    <p class="section__lede">Real changes to this website, stage by stage. Every stage links to the record behind it.</p>
+  </div>
+
+  <div class="flow__picker" role="tablist" aria-label="Case studies" hidden></div>
+  <div class="flow__cases">
+    <article class="flowcase" id="flow-pipeline" aria-labelledby="flow-pipeline-title" data-start="3">
+      <header class="flowcase__head">
+        <h3 class="flowcase__title" id="flow-pipeline-title">Building the delivery pipeline</h3>
+        <p class="flowcase__status"><span class="dot" aria-hidden="true"></span>Shipped · 22 Dec 2026</p>
+        <p class="flowcase__intro">How I built a review process for this site and tested it by trying to get a change past it.</p>
+      </header>
+      <div class="flowcase__rail" role="tablist" aria-label="Stages of Building the delivery pipeline" hidden></div>
+      <ol class="flowcase__stages">
+        <li class="stage" id="flow-pipeline-1" data-label="Intent">
+          <p class="stage__meta"><span class="stage__n">01</span><span class="stage__label">Intent</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">What would make me trust a release?</h4>
+          <p class="stage__body">I wanted to know which code had been reviewed, what had passed and who had approved the release. I used this portfolio as the first test.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-2" data-label="Design">
+          <p class="stage__meta"><span class="stage__n">02</span><span class="stage__label">Design</span><span class="stage__who">Claude</span></p>
+          <h4 class="stage__title">Separate the checks from the release.</h4>
+          <p class="stage__body">Claude proposed checks on every pull request and a deployment that waits for approval. Only that deployment, from main, would get the credentials to publish the tested files. ChatGPT's review added a gate that checks the review covers the code.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/proposals/2026-12-21-engineering-and-hosting.md" rel="noopener">Proposal<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-3" data-label="Challenge">
+          <p class="stage__meta"><span class="stage__n">03</span><span class="stage__label">Challenge</span><span class="stage__who">ChatGPT</span></p>
+          <h4 class="stage__title">What if the code changes after review?</h4>
+          <p class="stage__body">ChatGPT found a gap in the gate. A branch could keep a passing review after main had moved on, so the code I merged could differ from the code we reviewed.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Review record, finding F1<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-4" data-label="Decision">
+          <p class="stage__meta"><span class="stage__n">04</span><span class="stage__label">Decision</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">When does an approval expire?</h4>
+          <p class="stage__body">Only the review record itself may change after a review. Anything else needs a new review, including catching up with main.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m01-implementation-review" rel="noopener">Finding R04<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Finding F1<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-5" data-label="Build">
+          <p class="stage__meta"><span class="stage__n">05</span><span class="stage__label">Build</span><span class="stage__who">Claude</span></p>
+          <h4 class="stage__title">Make the rule executable.</h4>
+          <p class="stage__body">The gate now fails when a branch is behind main. Two regression tests cover the branch before and after it catches up. 43 gate tests run in CI.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/scripts/review-gate.mjs" rel="noopener">Review gate<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/tests/unit/review-gate-merge.test.mjs" rel="noopener">Regression tests<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage stage--demo" id="flow-pipeline-6" data-label="Verify">
+          <p class="stage__meta"><span class="stage__n">06</span><span class="stage__label">Verify</span><span class="stage__who">GitHub Actions</span><span class="stage__tag">demonstration</span></p>
+          <h4 class="stage__title">We broke the rules on purpose.</h4>
+          <p class="stage__body">Two throwaway pull requests, closed without merging. One changed the homepage after the review: every check passed except the review gate. The other broke a writing rule. Both were blocked.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/pull/3" rel="noopener">Outdated review, PR #3<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/2" rel="noopener">Writing rule, PR #2<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-7" data-label="Approval">
+          <p class="stage__meta"><span class="stage__n">07</span><span class="stage__label">Approval</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">The release waited for me.</h4>
+          <p class="stage__body">All checks passed on main. The deployment then waited about nine minutes until I approved it in GitHub. Only then could it upload the site.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/actions/runs/51039523719" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-pipeline-8" data-label="Release">
+          <p class="stage__meta"><span class="stage__n">08</span><span class="stage__label">Release</span><span class="stage__who">Cloudflare Pages</span></p>
+          <h4 class="stage__title">Did we ship the right revision?</h4>
+          <p class="stage__body">The live site reported commit cac8ba3. Smoke tests checked pages, links, headers and third-party requests in CI and again from outside GitHub.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/verification.md#merge-and-first-production-deployment-2026-12-22" rel="noopener">Verification record<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/1" rel="noopener">PR #1<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+      </ol>
+      <div class="flowcase__nav" hidden><button type="button" class="flowcase__prev">Previous</button><button type="button" class="flowcase__next">Next</button></div>
+    </article>
+    <article class="flowcase" id="flow-incident" aria-labelledby="flow-incident-title" data-start="3">
+      <header class="flowcase__head">
+        <h3 class="flowcase__title" id="flow-incident-title">When production changed our HTML</h3>
+        <p class="flowcase__status"><span class="dot" aria-hidden="true"></span>Resolved · 22 Dec 2026</p>
+        <p class="flowcase__intro">The deployment passed. The domain migration worked. Then our verification found that the production HTML had changed.</p>
+      </header>
+      <div class="flowcase__rail" role="tablist" aria-label="Stages of When production changed our HTML" hidden></div>
+      <ol class="flowcase__stages">
+        <li class="stage" id="flow-incident-1" data-label="Intent">
+          <p class="stage__meta"><span class="stage__n">01</span><span class="stage__label">Intent</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">Move the domain, change nothing else.</h4>
+          <p class="stage__body">urgupluoglu.com should move to the Cloudflare Pages project that already served the tested release, with the same URLs and the same behavior.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-2" data-label="Design">
+          <p class="stage__meta"><span class="stage__n">02</span><span class="stage__label">Design</span><span class="stage__who">Claude</span></p>
+          <h4 class="stage__title">Keep a way back.</h4>
+          <p class="stage__body">Reuse the existing Pages project. Leave GitHub Pages running for a rollback. Roll back if the site isn't verified within 15 minutes of the first DNS change.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/implementation-plan.md" rel="noopener">Migration plan<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/8" rel="noopener">PR #8<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-3" data-label="Challenge">
+          <p class="stage__meta"><span class="stage__n">03</span><span class="stage__label">Challenge</span><span class="stage__who">Verification</span></p>
+          <h4 class="stage__title">The site was up. The HTML wasn't ours.</h4>
+          <p class="stage__body">After about two minutes of HTTP 522 responses, the new host served the release. Then the verification script failed: the pages linked to an address that wasn't in our files.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-4" data-label="Decision">
+          <p class="stage__meta"><span class="stage__n">04</span><span class="stage__label">Decision</span><span class="stage__who">Claude · Yusuf</span></p>
+          <h4 class="stage__title">Understand it before rolling back.</h4>
+          <p class="stage__body">The site worked for visitors and the 15-minute clock was running. Instead of rolling back at once, we looked for the cause first. The rollback stayed approved and ready.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-5" data-label="Diagnosis">
+          <p class="stage__meta"><span class="stage__n">05</span><span class="stage__label">Diagnosis</span><span class="stage__who">Claude</span></p>
+          <h4 class="stage__title">An infrastructure setting rewrote the email address.</h4>
+          <p class="stage__body">Cloudflare's Email Address Obfuscation had rewritten the email address on every page. Without JavaScript the Impressum showed “[email&#160;protected]”. The setting only applied once the domain was proxied, so pages.dev never showed it.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#email-obfuscation-incident" rel="noopener">Incident note<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-6" data-label="Resolution">
+          <p class="stage__meta"><span class="stage__n">06</span><span class="stage__label">Resolution</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">One setting, one zone.</h4>
+          <p class="stage__body">I approved turning off that setting for this zone only. Nothing else changed.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-7" data-label="Verify">
+          <p class="stage__meta"><span class="stage__n">07</span><span class="stage__label">Verify</span><span class="stage__who">Verification</span></p>
+          <h4 class="stage__title">Byte for byte again.</h4>
+          <p class="stage__body">All 11 migration checks and 8 browser smoke tests passed. The HTML of all three pages matched the reviewed deployment again.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Verification results<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/actions/runs/51051923555" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+        <li class="stage" id="flow-incident-8" data-label="Outcome">
+          <p class="stage__meta"><span class="stage__n">08</span><span class="stage__label">Outcome</span><span class="stage__who">Yusuf</span></p>
+          <h4 class="stage__title">Verified inside the threshold.</h4>
+          <p class="stage__body">Verification passed 9.5 minutes after the first DNS change. The outage itself lasted about two minutes. No rollback was needed. A successful deployment doesn't guarantee that users get what you reviewed. Infrastructure can change the result after the build has passed.</p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#independent-verification" rel="noopener">Independent verification<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/9" rel="noopener">PR #9<span aria-hidden="true"> ↗</span></a></p>
+        </li>
+      </ol>
+      <div class="flowcase__nav" hidden><button type="button" class="flowcase__prev">Previous</button><button type="button" class="flowcase__next">Next</button></div>
+    </article>
+  </div>
+</section>
+
 <!-- ============ TRACE ============ -->
 <section class="section trace" id="trace" aria-labelledby="trace-title">
   <div class="section__head">
-    <p class="kicker">03 · Trace</p>
+    <p class="kicker">04 · Trace</p>
     <h2 id="trace-title">A career, rendered as a distributed trace</h2>
     <p class="section__lede">Every span is a role. Select one to see its attributes. The trace is still open.</p>
   </div>
@@ -472,7 +604,8 @@
           </button>
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Senior Software Engineer, then Senior Team Leader</dd><dt>org</dt><dd>Airties</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Feb 2018 – Oct 2021</dd><dt>event</dt><dd>Promoted, Mar 2019</dd></dl>
-            <p>Led eight engineers across backend, frontend, QA and data (briefly ten), hired five and supported four career progressions, while staying hands-on. Redesigned firmware delivery for 10M+ devices, made reconnects safe after blackouts and built cloud-assisted Wi-Fi channel selection. See ADR-001, 002, 004, 008 and 010.</p>
+            <p>I led eight engineers across backend, frontend, QA and data, briefly ten. I hired five and supported four career progressions while still writing code. We ran production cloud services for more than ten million routers, including firmware delivery. I redesigned the firmware service to be stateless and moved it in stages with a rollback plan at every step. Outages fell from five to one per half-year and a later patch reached 10M+ devices within 48 hours.</p>
+            <p>I also provided second-line production support. When DevOps couldn't resolve an incident affecting production, they escalated it to me and my team for investigation and resolution. I handled such escalations first as the main developer of cloud-assisted Wi-Fi channel selection and later as a senior team lead. See ADR-001, 002, 004, 008 and 010.</p>
           </div>
         </li>
         <li class="span" data-start="2021.92" data-end="2023.8" data-kind="arch">
@@ -482,7 +615,8 @@
           </button>
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Software Architect</dd><dt>org</dt><dd>Publicis Sapient, for Bridgestone</dd><dt>location</dt><dd>Cologne ↔ Tennessee</dd><dt>period</dt><dd>Dec 2021 – Oct 2023</dd></dl>
-            <p>Java 17/Spring Boot services and partner integrations for a marketplace connecting fleets, vehicles and service providers. Led four engineers in the US and Canada for 18 months. When a European lead left, took over five more engineers for six weeks, kept the agreed scope and met the deadline. See ADR-003 and 007.</p>
+            <p>Bridgestone's marketplace connects fleets, vehicles and service providers. We delivered its alpha and then a beta. In the beta, Bridgestone employees who worked closely with real partners represented the partners' requirements. I turned sponsor requirements into engineering stories and went back to the sponsors when a partner's need was unclear.</p>
+            <p>For the Java and Spring Boot microservices my team owned, I measured traffic per service, followed request flows with AWS X-Ray and timed the third-party APIs we waited on. That evidence decided which synchronous calls became asynchronous. I led four engineers in the US and Canada for 18 months and took over five more for six weeks when a European lead left. We kept the scope and met the deadline. After our handover, the successor team took the marketplace to production. See ADR-003 and 007.</p>
           </div>
         </li>
         <li class="span" data-start="2022.67" data-end="2025.83" data-kind="advise">
@@ -502,7 +636,8 @@
           </button>
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Senior Cloud Architect</dd><dt>org</dt><dd>Cubonic GmbH</dd><dt>location</dt><dd>Pulheim, near Cologne</dd><dt>period</dt><dd>Nov 2023 – now</dd></dl>
-            <p>Multi-account AWS foundation, a cross-cloud event bridge and connected-vehicle prototypes in Go and Python (telemetry, on-device occupancy detection, a voice assistant for drivers). Leads a small digital team across engineering, design and content and hired four of its members. Agents are part of the delivery loop. See ADR-005, 006 and 009.</p>
+            <p>I designed the multi-account AWS foundation and built a cross-cloud event bridge. For our connected-vehicle prototypes we tested with simulated telemetry and recorded camera footage first. Then we ran the services in the workshop on a prototype vehicle, as Docker containers split between virtual machines and an onboard NVIDIA Jetson. A passenger monitor showed live seated and standing counts. A driver could give voice commands in the cabin and hear the answer through the vehicle's speakers. This was workshop validation, not commercial service.</p>
+            <p>I lead a small team across engineering, design and content and hired four of its members. See ADR-005, 006 and 009.</p>
           </div>
         </li>
       </ol>
@@ -520,83 +655,45 @@
 <!-- ============ AGENTS ============ -->
 <section class="section agents" id="agents" aria-labelledby="agents-title">
   <div class="section__head section__head--light">
-    <p class="kicker">04 · Agents</p>
-    <h2 id="agents-title">Agents write much of the code while tests and reviews decide what ships</h2>
-    <p class="section__lede">Writing code is getting cheap. Knowing what to build and whether it's right isn't. This is the loop I use to ship software with AI agents: on five projects so far and on this website.</p>
+    <p class="kicker">05 · Agents</p>
+    <h2 id="agents-title">How I work with <em>agents</em></h2>
+    <p class="section__lede">I define the outcomes, challenge the design and decide what ships. A different model reviews each milestone. This is my everyday method, on five projects so far.</p>
   </div>
 
-  <ol class="loop" data-swipe="Six steps">
-    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Intent</h3><p>The problem, the constraints, what “done” means.</p></li>
-    <li class="loop__step"><span class="loop__who">human + agent</span><h3>Spec</h3><p>Turned into testable acceptance criteria and architecture rules.</p></li>
-    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Build</h3><p>Implementation, tests and refactoring, in small steps.</p></li>
-    <li class="loop__step loop__step--agent"><span class="loop__who">machine</span><h3>Verify</h3><p>CI runs the tests, boundary checks and automated acceptance.</p></li>
-    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Judge</h3><p>Review the decisions, not just the diff. Milestones and user acceptance.</p></li>
-    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Release</h3><p>Irreversible steps keep a human hand on them.</p></li>
+  <ol class="loop" data-swipe="Eight steps">
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Intent</h3><p>I write the requirements, acceptance criteria and first Gherkin scenarios.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Design</h3><p>Claude proposes an architecture and explains its decisions.</p></li>
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Challenge</h3><p>I challenge it. Sometimes I ask Gemini to draw a diagram from my own explanation without the project context. Then I compare the two.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Plan</h3><p>Claude splits the work into milestones I can test myself.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Second opinion</h3><p>ChatGPT challenges the architecture and the plan independently.</p></li>
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Model choice</h3><p>Once the design holds, I pick a cost-efficient model to build it.</p></li>
+    <li class="loop__step loop__step--agent"><span class="loop__who">agent</span><h3>Review</h3><p>A different model reviews each milestone. I check its findings against the code.</p></li>
+    <li class="loop__step loop__step--human"><span class="loop__who">human</span><h3>Release</h3><p>I run the acceptance tests and decide whether it ships.</p></li>
   </ol>
+
+  <div class="agents__rules">
+    <p class="built__note"><span class="mono">where the rules live</span>Team-wide agent skills carry our engineering rules. AGENTS.md holds my own decisions, such as how I write and what needs my approval. Project documents hold the rest. Every agent reads the same rules, whichever model it is.</p>
+  </div>
 
   <div class="built">
     <h3 class="agents__sub"><span class="mono">built this way</span>Five projects, one loop</h3>
     <ul class="projects" data-swipe="Five projects">
       <li class="project"><span class="project__kind">live</span><h4>Company website</h4><p>A public website: Next.js, a headless CMS and 3D. Agents work in it alongside human developers.</p></li>
       <li class="project"><span class="project__kind">voice AI</span><h4>Driver voice assistant</h4><p>A hybrid voice assistant for a vehicle driver: online first, with an on-device model as the offline backup. CI fails on any drop in intent accuracy and coverage has a floor.</p></li>
-      <li class="project"><span class="project__kind">edge AI</span><h4>Passenger occupancy detection</h4><p>Counts seated and standing passengers from a ceiling camera, with a dashboard. Judged against hand-labeled clips.</p></li>
+      <li class="project"><span class="project__kind">edge AI</span><h4>Passenger occupancy detection</h4><p>Counts seated and standing passengers from a ceiling camera and shows them on a passenger monitor. Judged against hand-labeled clips.</p></li>
       <li class="project"><span class="project__kind">tool</span><h4>Meeting minutes assistant</h4><p>Turns a Teams meeting transcript into minutes, then emails them or publishes them to Confluence.</p></li>
       <li class="project"><span class="project__kind">prototype</span><h4>Vehicle telemetry platform</h4><p>A connected-vehicle prototype for two vehicle products, running on simulated telemetry: Go services, a time-series database and a portal.</p></li>
     </ul>
     <p class="built__note"><span class="mono">and for the team</span>I set up a GitHub Enterprise connector to ChatGPT, so every developer on the team can have their own agent review a pull request before a human does.</p>
   </div>
 
-  <div class="caught">
-    <h3 class="agents__sub"><span class="mono">from the logs</span>When the agent got it wrong</h3>
-    <ul class="incidents" data-swipe="Four incidents">
-      <li class="incident">
-        <h4>Data showed up in the wrong product's portal during development</h4>
-        <dl><dt>wrong</dt><dd>An agent's seed change put synthetic data meant for one product into a neighboring product's portal. Every test passed.</dd>
-        <dt>caught</dt><dd>Not by the tests, which were all green. The first fix made the filter optional and it still leaked.</dd>
-        <dt>changed</dt><dd>The option was removed entirely and a static check now fails the build if the product boundary is crossed again.</dd></dl>
-      </li>
-      <li class="incident">
-        <h4>A service that never ran</h4>
-        <dl><dt>wrong</dt><dd>A new service was added to Docker Compose but not to the deploy workflow. It never started on the server and nothing complained.</dd>
-        <dt>caught</dt><dd>While investigating why its data was missing.</dd>
-        <dt>changed</dt><dd>Deploys now fail if any service that Compose defines isn't actually running.</dd></dl>
-      </li>
-      <li class="incident">
-        <h4>Agent labels against human labels</h4>
-        <dl><dt>wrong</dt><dd>An agent drafted ground-truth labels for a test recording from video frames. A human labeled the same recording and they disagreed in seven places.</dd>
-        <dt>caught</dt><dd>In a side-by-side review of both label sets.</dd>
-        <dt>changed</dt><dd>Human labels are the ground truth. Agent labels are drafts. The model is trained on the human input.</dd></dl>
-      </li>
-      <li class="incident">
-        <h4>Gates that couldn't fail</h4>
-        <dl><dt>wrong</dt><dd>A replay script always exited successfully, a test runner could pass with nothing run and a pattern check passed against a deliberately broken escaping function.</dd>
-        <dt>caught</dt><dd>Mostly by outside code reviews, with each finding checked against the code before anyone acted on it.</dd>
-        <dt>changed</dt><dd>A strict mode that fails on empty runs and real tests in place of checks that had to be taken on trust.</dd></dl>
-      </li>
-    </ul>
-  </div>
-
-  <div class="agents__grid">
-    <ul class="principles">
-      <li><strong>Specs before prompts.</strong> When an agent writes the code, the spec and its tests are the part you actually maintain.</li>
-      <li><strong>Every speed-up gets a check.</strong> And the check gets tested too, because a gate that can't fail is decoration.</li>
-      <li><strong>Small steps, visible state.</strong> One behavior change per commit, a failing test first and a human look at every milestone.</li>
-      <li><strong>A person signs off on what can't be undone.</strong> Releases, data migrations and anything else that's hard to reverse.</li>
-    </ul>
-
-    <div class="terminal" role="img" aria-label="Reconstructed build log of this website, a condensed replay rather than a live feed: an agent read four CVs, proposed a concept, built a static site with no tracking, verified it in a browser at mobile and desktop sizes and deployed it to Cloudflare Pages after the owner approved the release.">
-      <div class="terminal__bar"><i></i><i></i><i></i><span>build-log · urgupluoglu.pages.dev</span><span class="terminal__tag">replay</span></div>
-      <pre class="terminal__body" id="buildlog" aria-hidden="true"></pre>
-      <p class="terminal__note">A condensed reconstruction of how this site was built, not a live feed. The steps happened. The commands are simplified.</p>
-    </div>
-  </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="contact__layout">
     <div class="contact__copy">
-      <p class="kicker">05 · Contact</p>
+      <p class="kicker">06 · Contact</p>
       <h2 id="contact-title">Got a system that <em>has</em> to work?</h2>
       <p>Planning a migration, untangling a platform that grew faster than its design, or wondering how agents fit into your delivery pipeline? I like hard problems and honest conversations. If you're in Cologne, the coffee's on me.</p>
       <p class="contact__topics"><span class="mono">typical conversations</span>Architecture reviews, migration planning, introducing agents into delivery.</p>
@@ -630,7 +727,7 @@
 <span class="k">focus</span>:
   - software architecture       <span class="c"># boundaries, DDD, API security, architecture-as-tests</span>
   - cloud architecture          <span class="c"># AWS foundations, migrations, scale, cross-cloud integration</span>
-  - agentic software delivery   <span class="c"># AI agents in the SDLC, with specs and verification gates</span>
+  - agentic software delivery   <span class="c"># human intent and release, agent-built milestones, a second model reviews each one</span>
 <span class="k">evidence</span>:
   - firmware delivery redesign: outages 5 -&gt; 1 per half-year; patch to 10M+ devices in 48h
   - cached API authorization: permissions resolved at the gateway, tokens kept compact
@@ -639,6 +736,10 @@
   - multi-account AWS foundation: IAM Identity Center, CloudTrail, Terraform
   - agent-built delivery: 5 projects (company website, driver voice assistant, passenger occupancy detection, meeting minutes assistant, connected-vehicle telemetry prototype)
   - agent code review: GitHub Enterprise connector to ChatGPT, so each developer's own agent can review pull requests
+  - production support: second-line escalations from DevOps for the cloud services behind 10M+ routers
+  - marketplace beta: traffic per service, AWS X-Ray and third-party API timings decided which calls became asynchronous
+  - vehicle prototypes: validated in the workshop on a prototype vehicle (virtual machines + NVIDIA Jetson), not in commercial service
+  - delivery evidence: https://urgupluoglu.com/#flow (two changes to this site, each stage linked to its record)
 <span class="k">leadership</span>: led teams of up to 8 (briefly 10) across Europe and North America; hired 9 people; ran performance reviews and career plans
 <span class="k">stack</span>: [Java, Spring Boot, Go, Python, FastAPI, Django, React, PostgreSQL, Redis, Kafka, Kinesis, RabbitMQ, AWS, GCP, Terraform, Docker, GitHub Actions]
 <span class="k">trace</span>:
@@ -665,6 +766,6 @@
 
 <a class="fab" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf" aria-label="Email Yusuf at urgupluoglu@gmail.com"><span aria-hidden="true">✉</span> Email</a>
 
-<script src="/assets/js/site.js?v=f55d0208" defer></script>
+<script src="/assets/js/site.js?v=aaf3d034" defer></script>
 </body>
 </html>
