@@ -337,3 +337,7 @@ ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gat
 | --- | --- | --- | --- |
 | C1 | M0.3 commit holds the reviewed files | SHA-256 of each of the 25 files of the revision 2 manifest, read from the commit | Commit `374a3d369df3f28bf00ed925b8586c6780cd8450`. All 25 identical. The commit also contains this file as it stood at the review |
 | C2 | Review recorded against the commit | `node scripts/review-gate.mjs --fingerprint 374a3d3 --change 000` | Fingerprint `f25295d2b94bc4362e5b904d82b618a84c7ef2561998422238f1ba6edbf3e921`, recorded in [review.md](review.md) in a documentation-only follow-up commit |
+
+## Demonstration G2 (temporary, never merged)
+
+This line breaks a writing rule on purpose: we plan, design, and build in small steps.
