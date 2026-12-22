@@ -9,6 +9,15 @@ This portfolio uses plain HTML, CSS and JavaScript. Both deployments use the sam
 
 The [original GitHub Pages URL](https://urgupluoglu.github.io/personal-website/) redirects to the custom domain. Both sites serve the portfolio at the domain root. Keep internal links and asset paths root-relative, without a `/personal-website/` prefix.
 
+## How this repository is built
+
+Claude implements changes, ChatGPT reviews them independently and Yusuf decides and approves every release.
+
+- [AGENTS.md](AGENTS.md): rules for agents, including Yusuf's writing rules
+- [docs/METHOD.md](docs/METHOD.md): the development method and how this repository applies it
+- [docs/changes/](docs/changes/): one folder per change with intent, acceptance criteria, plan, reviews, decisions and verification
+- [docs/adr/](docs/adr/): repository architecture decisions
+
 ## Structure
 
 ```
@@ -39,7 +48,7 @@ npx serve site
 
 ### GitHub Pages
 
-The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` that change `site/**` or the workflow itself. You can also run it manually from GitHub Actions. README-only changes do not trigger deployment.
+The [Pages workflow](.github/workflows/pages.yml) runs only when started by hand from GitHub Actions. It only deploys `main`. A push to `main` no longer deploys. Once Yusuf adds himself as required reviewer on the `github-pages` environment, every run also waits for his approval. This is a transitional setup from [change #000](docs/changes/000-engineering-foundations/intent.md). Change #002 removes GitHub Pages hosting.
 
 The workflow exports the committed `site/` directory to `_site/`, removes the Cloudflare-specific `_headers` file and replaces `https://urgupluoglu.pages.dev` with `https://urgupluoglu.com` in HTML, `profile.json`, `llms.txt`, `robots.txt` and `sitemap.xml`. These changes affect only the uploaded copy. The historical build replay still references Cloudflare.
 

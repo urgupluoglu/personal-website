@@ -1,11 +1,11 @@
 name: Deploy portfolio to GitHub Pages
 
+# Transitional workflow (change #000). It runs only when started by hand.
+# A push to main no longer deploys to urgupluoglu.com. Approval comes from
+# the required reviewer on the github-pages environment, which is set in the
+# repository settings. Change #002 deletes this workflow when urgupluoglu.com
+# moves to Cloudflare Pages.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Deploy only what is on main, even if the run is started from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,0 +1,99 @@
+# Change #000 · Engineering foundations
+# Status: proposed by Claude from Yusuf's sanitized requirements (intent.md).
+# Awaiting Yusuf's confirmation. Scenarios are tagged with the milestone that delivers them.
+
+Feature: Engineering foundations for the portfolio repository
+
+  @M0.1
+  Scenario: The prototype is preserved before any other change
+    Given ChatGPT's uncommitted prototype changed three files
+    When change #000 starts
+    Then the local branch "prototype/001-portfolio-content" contains exactly those changes
+    And the branch is not pushed
+    And main contains no prototype changes
+
+  @M0.1
+  Scenario: Pushing to main no longer deploys to GitHub Pages
+    Given the transitional GitHub Pages workflow is on main
+    When a commit that changes site/ is pushed to main
+    Then no GitHub Pages deployment starts
+    And urgupluoglu.com keeps serving the previous revision
+
+  @M0.1
+  Scenario: A manual GitHub Pages deployment needs approval
+    Given the github-pages environment requires Yusuf as reviewer
+    When someone starts the GitHub Pages workflow by hand
+    Then the deploy job waits until Yusuf approves it
+
+  @M0.1
+  Scenario: Agents find their rules in the repository
+    When an agent opens AGENTS.md
+    Then it finds the guiding principle, the roles, the approval rules, the writing rules and the content rules
+
+  @M0.1
+  Scenario: Public documents are sanitized
+    When I search the repository
+    Then I find no tokens, no complete DNS export and no Cloudflare account ID
+    And I find no verbatim input from Yusuf without his approval
+
+  @M0.2
+  Scenario: A writing rule violation fails the checks
+    Given English prose in site/index.html contains "design, and build"
+    When I run npm run check
+    Then the writing check fails and names the file, the line and the rule
+
+  @M0.2
+  Scenario: German legal text is not checked against English rules
+    Given German text marked lang="de" contains a semicolon
+    When I run npm run check
+    Then the writing check passes
+
+  @M0.2
+  Scenario: A request to another origin fails the browser tests
+    Given a page loads an image from another origin
+    When I run npm run test
+    Then the third-party request check fails and names the URL
+
+  @M0.2
+  Scenario: The local preview applies the security headers
+    When I run npm run serve and open the home page
+    Then the response carries the Content-Security-Policy from site/_headers
+
+  @M0.3
+  Scenario: A failing check blocks a pull request
+    Given a pull request breaks one of the blocking checks
+    When CI runs
+    Then the pull request can't be merged
+
+  @M0.3
+  Scenario: The review must cover the code being merged
+    Given review.md records commit A as reviewed
+    And a later commit B changes a file under site/, scripts/, tests/, .github/ or a root manifest or configuration file
+    When the review gate runs on B
+    Then it fails and names the files changed after the review
+
+  @M0.3
+  Scenario: Documentation-only commits after a review are allowed
+    Given review.md records commit A as reviewed
+    And a later commit B changes only files under docs/ or Markdown files
+    When the review gate runs on B
+    Then it passes
+
+  @M0.3
+  Scenario: Pull requests never see deployment credentials
+    When CI runs for a pull request
+    Then no job in that run has access to Cloudflare credentials
+
+  @M0.4
+  Scenario: Production deploys only after approval
+    Given a commit is merged to main and all checks pass
+    When the deploy job starts
+    Then it waits for Yusuf's approval in the production environment
+    And nothing is deployed before he approves
+
+  @M0.4
+  Scenario: A rollback restores the previous versioned release
+    Given two releases A and B were deployed through the pipeline, each with version.json
+    When I roll back from B to A
+    Then /version.json on pages.dev shows the commit of A
+    And the smoke tests pass

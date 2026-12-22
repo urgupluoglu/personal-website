@@ -1,0 +1,62 @@
+# Change #000 · Implementation plan
+
+Status legend: **done** (implemented and verified), **pending** (not started), **blocked** (waiting for Yusuf).
+
+## M0.1 · Foundations
+
+| Task | Status |
+| --- | --- |
+| Commit the prototype unchanged to local branch `prototype/001-portfolio-content` | done (`eb0b24f`, not pushed) |
+| Make `.github/workflows/pages.yml` manual only and limit it to `main` | done |
+| Update the README deployment section to match | done |
+| Write `AGENTS.md` | done |
+| Write `docs/METHOD.md` | done |
+| Write the sanitized audit | done |
+| Write the change documents and ADR | done |
+| Record Review 3 of the proposal and paraphrase quoted input in the review record | done |
+| Add Yusuf as required reviewer on the `github-pages` environment | blocked: repository setting, Yusuf does it |
+| Commit M0.1 locally | done (approved by Yusuf, decision C0-10) |
+| Push M0.1 | blocked: needs Yusuf's approval after review |
+
+## M0.2 · Local checks
+
+- `package.json` with a lockfile. Development dependencies only: `html-validate`, `stylelint`, `eslint`, `@playwright/test`, `@axe-core/playwright`.
+- `scripts/serve.mjs`: local server that applies `site/_headers`.
+- Dependency-free scripts: links and assets, writing rules, profile consistency, configuration.
+- Playwright tests: behavior, layout at 1440×900 and 390×844, accessibility, third-party requests, page weight, screenshots attached for review.
+- Fix the existing writing-rule violations (audit, last table). Decorative em dashes become `·` (decision D2).
+- Each check gets a deliberate failing example in its tests, so it's proven able to fail.
+
+## M0.3 · Pull request CI and review gate
+
+- One workflow for pull requests and pushes. No secrets.
+- Review gate script, covering finding R3-1:
+  - fails when files under `site/`, `scripts/`, `tests/`, `.github/`, `package.json`, `package-lock.json` or root-level configuration files changed after the last reviewed commit
+  - passes when only `docs/**` or Markdown files changed after the reviewed commit
+  - fails when a finding has no disposition, or a rejected or deferred finding has no decision
+- Site artifact uploaded for local review.
+- Actions pinned by commit SHA. Dependabot monthly, grouped.
+- Branch protection on `main` with required checks: Yusuf sets it (decision D3).
+
+## M0.4 · Approved production deployment to pages.dev
+
+- Deploy job in the `production` environment: `main` only, Yusuf as required reviewer, administrator bypass off.
+- `version.json` written at deploy time.
+- Production smoke tests after deploy.
+- Rollback rehearsal (finding R3-4): deploy two versioned releases through the pipeline first, because the current pages.dev deployment has no `version.json`. Then roll back from the second to the first and verify.
+- Token lifetime (finding R3-5): decided at M0.4. The proposal's one-year default is withdrawn. A shorter lifetime with a documented renewal procedure is preferred.
+
+## Notes for later changes
+
+- Finding R3-2 (input privacy) applies to every change document from now on. It's recorded in `AGENTS.md`.
+- Finding R3-3 (evidence consistency) applies to change #003. The evidence must either be embedded into the generated HTML or carry a release identifier that the page checks against `version.json` before showing anything.
+
+## Rollback for this change
+
+| Part | How to undo |
+| --- | --- |
+| Workflow made manual | Revert the commit. The push trigger returns |
+| Documents | Revert the commit. Nothing else depends on them yet |
+| Prototype branch | Delete the local branch. The prototype diff is also kept in a backup outside the repository |
+| Checks and CI (M0.2, M0.3) | Revert the commits. Remove the required checks from branch protection |
+| Production deployment (M0.4) | Cloudflare dashboard rollback, or a rerun of the deploy workflow on the previous commit |
