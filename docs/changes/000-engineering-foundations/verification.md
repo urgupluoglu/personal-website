@@ -341,3 +341,5 @@ ea338a51e3eaf9a1491d1626d4fba61cd1c45cd03e90fec4e6a3ae7ad9252121  tests/unit/gat
 ## Demonstration G2 (temporary, never merged)
 
 This line breaks a writing rule on purpose: we plan, design, and build in small steps.
+
+Second commit for demonstration G5. It supersedes the first run while that run is still in progress.
