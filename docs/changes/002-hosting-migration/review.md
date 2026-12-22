@@ -35,6 +35,17 @@ Findings: none were reported.
 | F2 | The English summary must match the German text | Accepted | Summary replaced with the requested wording. The rest is unchanged |
 | F3 | The README describes the deployment steps in the wrong order and claims that a superseded revision is never uploaded | Accepted | Order corrected and checked against `deploy.yml` and `release.mjs`. The claim is replaced by what the eligibility checks compare |
 
+## Phase B follow-up review, round 2
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed commit: `ef2175fda41441ab21ca70f48f2c4640d47b7bde`
+- Fingerprint: `29a435d33e7d3c9b600da20de04464bf2ed530e1251dd123d2f163d555f5b978`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
+- Verdict: approved. F1, F2 and F3 are resolved. The same message approves recording the review, the commit, the push and the merge once CI passes. The production deployment needs Yusuf's separate approval. Phase C stays separate
+
+Findings: none outstanding.
+
 ## Phase B verification
 
 ChatGPT independently verified the DNS switch on 2026-12-22 and reported that all 11 checks of `scripts/verify-migration.mjs` passed. Relayed by Yusuf. This is a verification of the live result, not a code review, so it names no commit. The record is in [verification.md](verification.md).
