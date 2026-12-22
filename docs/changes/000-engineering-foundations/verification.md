@@ -491,3 +491,12 @@ The one unit test failure in G2 was not in the plan but follows from the design:
 | 51027235688 (G3, failure) | 884,537 bytes, `sha256:9d97bd9e…8332` | 6,389,230 bytes, `sha256:294cfb89…5698` | 13,206,222 bytes, `sha256:7cc3d4dd…3c71` |
 
 All three artifacts exist for the successful run and for both failing runs, with sizes and digests from GitHub. The G3 website is 33 bytes larger, the length of the added comment. The files were not downloaded or opened: the browser pane hands downloads to a save dialog. Yusuf decided that no further artifact investigation is needed.
+
+## M0.4 commits (2026-12-22, by Claude)
+
+| # | Check | Result |
+| --- | --- | --- |
+| C3 | M0.4 commit holds the reviewed files | Commit `d9ad324512ea79254eba90eba6ebc7940b56720a`. All 24 files of the revision 2 manifest identical. The commit also contains this file as it stood at the review |
+| C4 | Review recorded against the commit | Fingerprint `511b254c4500111a412ec47b5c45bac657c262707e52063e065130d8648d6374`, recorded in [review.md](review.md) in a documentation-only follow-up commit |
+
+Decision noted here because `decisions.md` is covered by the review: on 2026-12-22 Yusuf accepted the proposed 90-day token lifetime with the renewal procedure in [production-setup.md](production-setup.md) (pending decision P0-3). `decisions.md` records it in the next reviewed change.

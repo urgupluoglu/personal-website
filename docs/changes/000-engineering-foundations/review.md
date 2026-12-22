@@ -82,3 +82,15 @@ Findings: none were reported. F1 and F2 from the previous round are resolved as 
 | G4-1 | The production smoke tests only read the HTML and CSS. A request started by JavaScript at runtime would go unnoticed | Accepted | New browser smoke test `tests/browser/production.spec.mjs`, run by the deploy workflow after the release is confirmed. It reuses the existing request interception and error collection, so a request to another origin fails. A CSP violation fails too, when the browser blocks such a request. Two regression tests with fixtures show both cases |
 
 All findings accepted. None rejected or deferred.
+
+## M0.4 revision 2 review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: working tree on top of commit `5a0ce8b`, identified by the "M0.4 revision 2 submitted revision" manifest in [verification.md](verification.md), aggregate SHA-256 `404fce82bce8c6236842d0372f45f537c7b53c29f72574b4255ac5d13945f5fa`
+- Reviewed commit: `d9ad324512ea79254eba90eba6ebc7940b56720a` (the M0.4 commit, made from exactly the reviewed files)
+- Fingerprint: `511b254c4500111a412ec47b5c45bac657c262707e52063e065130d8648d6374`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, summarized here
+- Verdict: approved. ChatGPT verified the manifest and accepted the fix for G4-1. Yusuf approved the M0.4 commit and this documentation-only commit
+
+Findings: none were reported.
