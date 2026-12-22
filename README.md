@@ -103,7 +103,7 @@ The workflow exports the committed `site/` directory to `_site/`, removes the Cl
 
 ### Cloudflare Pages
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project after CI succeeds on `main`. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. It uploads the website artifact CI checked, adds `version.json` with the commit and waits for Yusuf's approval in the `production` environment. Smoke tests then check the release on urgupluoglu.pages.dev. A revision that failed CI or is no longer the newest on `main` is never uploaded. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. After CI succeeds on `main`, the deployment checks eligibility and waits for Yusuf's approval. It then checks that the revision is still current, downloads the tested artifact, generates `version.json` and uploads the release to Cloudflare Pages. Smoke tests then check the release on urgupluoglu.pages.dev. Both eligibility checks require a successful CI run for a push to `main` in this repository and compare its commit with the one `main` points to at that moment. If they differ, the deployment stops. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
 
 Canonical URLs in the source files use `https://urgupluoglu.com`. The configuration check enforces this. `site/_headers` sends `X-Robots-Tag: noindex` on the pages.dev addresses only.
 
