@@ -27,3 +27,17 @@ Findings: none were reported. The round names no commit, because nothing is comm
 - Verdict: approved. M1.3 may proceed. ChatGPT also measured the compressed HTML increase at 1.8 KB, which supports decision C1-13
 
 Findings: none were reported.
+
+## M1.3 review
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-22. Submitted on 2026-12-22.
+- Reviewed revision: commit `8c774fd` on branch `change/001-portfolio-content`, the complete change. It holds the M1.3 manifest `a45c3570…a2a4` unchanged
+- Reviewed commit: `8c774fd45ef358d8489ef71c28ee2c558f032855`
+- Fingerprint: `013c4755fd3aa7f9ae7cc3c10485e1fed4852ba3d6cc3e5eb1ca053bde99d463`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-22, paraphrased below. The finding ID was assigned by Claude
+- Verdict: changes requested. Everything else reviewed is acceptable and the website implementation stays unchanged
+
+| ID | Finding (paraphrased) | Disposition | Resolution |
+| --- | --- | --- | --- |
+| V1 | `proposal.md` still names the prototype vehicle by its number in two places. Decision C1-8 applies to public documentation too | Accepted | Both occurrences removed in a follow-up commit. History isn't rewritten, so the number remains in commit `8c774fd` (Yusuf's choice) |

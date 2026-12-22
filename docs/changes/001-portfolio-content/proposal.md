@@ -48,7 +48,7 @@ No performance numbers, because there are none to report.
 
 **Cubonic:**
 
-> I designed the multi-account AWS foundation and built a cross-cloud event bridge. For our connected-vehicle prototypes we tested with simulated telemetry and recorded camera footage first. Then we ran the services in the workshop on prototype vehicle #30, as Docker containers split between virtual machines and an onboard NVIDIA Jetson. A passenger monitor showed live seated and standing counts. A driver could give voice commands in the cabin and hear the answer through the vehicle's speakers. This was workshop validation, not commercial service. I lead a small team across engineering, design and content and hired four of its members. See ADR-005, 006 and 009.
+> I designed the multi-account AWS foundation and built a cross-cloud event bridge. For our connected-vehicle prototypes we tested with simulated telemetry and recorded camera footage first. Then we ran the services in the workshop on a prototype vehicle, as Docker containers split between virtual machines and an onboard NVIDIA Jetson. A passenger monitor showed live seated and standing counts. A driver could give voice commands in the cabin and hear the answer through the vehicle's speakers. This was workshop validation, not commercial service. I lead a small team across engineering, design and content and hired four of its members. See ADR-005, 006 and 009.
 
 Project names stay anonymous. No internal implementation details.
 
@@ -158,7 +158,7 @@ Evidence: the proposal review record, Review 2, decisions recorded (`…/blob/93
 ## 5 · Open factual questions
 
 1. **Airties, operational responsibility.** Is "We ran the cloud services behind more than ten million routers in production, including the firmware service" accurate? Were you personally on call, or is "my team owned it in production" the right level?
-2. **Cubonic, vehicle number.** Is "prototype vehicle #30" fine to publish, or should it be "a prototype vehicle"?
+2. **Cubonic, vehicle number.** Should the vehicle be identified by its number or as "a prototype vehicle"?
 3. **Bridgestone, beta.** Was the beta limited to Bridgestone employees acting for partners, or did real partners also take part later? And is "after our handover, the successor team took the marketplace to production" the right way to put it?
 4. **Signals.** "5 projects built by directing AI agents" stays. Does this website count as a sixth, or should the number stay at five?
 
