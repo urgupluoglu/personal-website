@@ -1,0 +1,11 @@
+{
+  "description": "Exceptions to the writing rules. Each entry needs a reason. Matched by file, rule and a text fragment of the line.",
+  "entries": [
+    {
+      "file": "docs/changes/000-engineering-foundations/acceptance.feature",
+      "rule": "comma-and",
+      "text": "design, and build",
+      "reason": "Test example that demonstrates the rule the check enforces"
+    }
+  ]
+}

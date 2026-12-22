@@ -8,3 +8,7 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Test output
+test-results/
+playwright-report/
