@@ -12,17 +12,21 @@ Legal notice: https://urgupluoglu.com/impressum/
 
 - Software architecture: service boundaries, domain-driven design, API security (API Gateway, Cognito, Lambda authorizers), architecture rules as tests (ArchUnit).
 - Cloud architecture: multi-account AWS foundations (IAM Identity Center, CloudTrail, Terraform), staged migrations with rollback plans, horizontal scaling (Auto Scaling, Aurora read replicas, S3 signed URLs), cross-cloud event integration (GCP Kafka to Amazon MQ/RabbitMQ, BigQuery to S3).
-- Agentic software development lifecycle: directing AI agents (Codex, Claude) through architecture, implementation, testing and refactoring. A delivery pipeline per project with linting, type checks, tests, acceptance checks and manual release approval. A GitHub Enterprise connector to ChatGPT so every developer can have their own agent review pull requests.
+- Agentic software development lifecycle: Yusuf writes the requirements, acceptance criteria and first Gherkin scenarios. Agents propose the architecture and build it in milestones he can test. A different model reviews each milestone and releases need his approval. Team-wide agent skills, AGENTS.md and project documents carry the rules. A GitHub Enterprise connector to ChatGPT lets every developer have their own agent review pull requests.
 
 ## Selected outcomes
 
 - Redesigned a firmware delivery service. Outages fell from five to one across consecutive six-month periods. The redesign enabled a patch rollout to more than 10 million devices within 48 hours.
+- Provided second-line production support for the cloud services behind more than 10 million routers. DevOps escalated incidents it couldn't resolve to Yusuf and his team.
+- For a marketplace's alpha and beta, measured traffic per service, followed request flows with AWS X-Ray and timed third-party APIs. That evidence decided which synchronous calls became asynchronous. The successor team took the marketplace to production after the handover.
 - Fixed a thundering-herd failure after a regional blackout with randomized reconnect delays and request queuing. The next blackout was handled successfully.
 - Moved permission lookups out of token issuance into cached Lambda authorizers for a marketplace platform, keeping identity tokens compact.
 - Migrated nightly processing from self-managed Kafka to Kinesis, reducing broker-management work.
 - Built a GCP-to-AWS event bridge that reduced the Java service's container image from about 185 MB to 87 MB.
-- Delivered five projects by directing AI agents: a live company website, a hybrid driver voice assistant (online first, with an on-device model as the offline backup), camera-based passenger occupancy detection, a meeting minutes assistant and a connected-vehicle telemetry prototype running on simulated telemetry.
+- Delivered five projects by directing AI agents: a live company website, a hybrid driver voice assistant (online first, with an on-device model as the offline backup), camera-based passenger occupancy detection with a passenger monitor, a meeting minutes assistant and a connected-vehicle telemetry prototype. The vehicle services were validated in the workshop on a prototype vehicle, not in commercial service.
 - Led engineering teams of up to eight (briefly ten) across Europe and North America. Hired nine people and owned performance reviews and career development. Took over a five-engineer team mid-project and met the deadline.
+
+Delivery evidence: https://urgupluoglu.com/#flow shows two changes to this website stage by stage, each linked to its record.
 
 Typical conversations: architecture reviews, migration planning, introducing agents into delivery.
 
