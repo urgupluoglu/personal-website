@@ -1,0 +1,12 @@
+# Text files use LF everywhere, so checks compare the same bytes on every machine.
+* text=auto eol=lf
+
+# Binary assets are never converted.
+*.webp  binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.ico   binary
+*.woff2 binary
+*.woff  binary

@@ -73,11 +73,18 @@ Feature: Engineering foundations for the portfolio repository
     Then it fails and names the files changed after the review
 
   @M0.3
-  Scenario: Documentation-only commits after a review are allowed
+  Scenario: Updating the review and verification records after a review is allowed
     Given review.md records commit A as reviewed
-    And a later commit B changes only files under docs/ or Markdown files
+    And a later commit B changes only the change's review.md and verification.md
     When the review gate runs on B
     Then it passes
+
+  @M0.3
+  Scenario: Changing requirements after a review needs a new review
+    Given review.md records commit A as reviewed
+    And a later commit B changes AGENTS.md, an ADR, intent.md, acceptance.feature, implementation-plan.md or decisions.md
+    When the review gate runs on B
+    Then it fails and asks for a new review round
 
   @M0.3
   Scenario: Pull requests never see deployment credentials

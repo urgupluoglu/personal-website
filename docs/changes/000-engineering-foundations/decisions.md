@@ -14,6 +14,8 @@ All decisions by Yusuf. Paraphrased from his messages. Decisions made during the
 | C0-8 | 2026-12-21 | Apart from the local prototype commit, nothing is committed, pushed, deployed, created as a credential or changed in DNS or external settings without Yusuf's approval | Same message |
 | C0-9 | 2026-12-21 | The two comma rules in `AGENTS.md` become one: no comma before "and", in lists or between clauses | Yusuf, chat, while reviewing `AGENTS.md` |
 | C0-10 | 2026-12-21 | Commit M0.1 locally so the review covers an exact commit. Pushing still needs approval | Yusuf, chat |
+| C0-11 | 2026-12-21 | M0.1 conditionally approved. M0.2 authorized locally once R01 to R06 are addressed. The reviewed commit is not pushed | Yusuf, relaying ChatGPT's M0.1 review |
+| C0-12 | 2026-12-21 | New commits or rewriting the local M0.1 commit need Yusuf's approval. A browser download for tests needs his approval too | Same message |
 
 ## Pending decisions
 

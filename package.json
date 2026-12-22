@@ -1,0 +1,30 @@
+{
+  "name": "personal-website",
+  "private": true,
+  "description": "Static portfolio website of Yusuf Urgupluoglu. Development tooling only, nothing here ships to visitors.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "config": {
+    "canonicalOrigin": "https://urgupluoglu.pages.dev"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\" && playwright test",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:browser": "playwright test",
+    "assets:version": "node scripts/version-assets.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "html-validate": "10.9.0",
+    "stylelint": "17.16.0"
+  }
+}

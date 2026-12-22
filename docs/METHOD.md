@@ -50,6 +50,6 @@ Every part of the process has to address a risk, produce evidence someone will l
 | --- | --- |
 | Rules for agents (`AGENTS.md`) | In place (change #000, M0.1) |
 | Change documents and review records | In place (change #000, M0.1) |
-| Automated checks and local preview | Planned for M0.2 |
+| Automated checks and local preview | In place (change #000, M0.2) |
 | CI on pull requests and review gate | Planned for M0.3 |
 | Approved production deployments | Planned for M0.4 |

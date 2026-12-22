@@ -36,13 +36,34 @@ site/
     fonts/              self-hosted Fraunces, Inter, JetBrains Mono (SIL OFL)
 ```
 
-## Preview locally
+## Develop and check locally
 
-Serve `site/` as the web root. No compilation is required.
+The website needs no build step. The tooling below is for development only. Nothing from `node_modules` reaches visitors.
+
+Requirements: Node.js 22.18 or newer. On Windows the browser tests use the installed Microsoft Edge, so no browser download is needed. On other systems install Playwright's Chromium once with `npx playwright install chromium`, or set `PW_CHANNEL` to a locally installed browser channel such as `chrome`.
 
 ```sh
-npx serve site
+npm ci          # install the exact tool versions from package-lock.json
+npm run serve   # http://127.0.0.1:8080, with the rules from site/_headers applied
+npm run check   # static checks (see below)
+npm test        # unit tests, negative tests and browser tests
 ```
+
+| Check | Command | What it does |
+| --- | --- | --- |
+| HTML validity | `npm run check` | `html-validate` with its recommended rules |
+| CSS validity | `npm run check` | `stylelint` with validity rules only, no style guide |
+| JavaScript | `npm run check` | `eslint` recommended rules |
+| Whitespace | `npm run check` | Trailing spaces, CRLF and blank lines at the end of files |
+| Writing rules | `npm run check` | Yusuf's writing rules from [AGENTS.md](AGENTS.md). Exceptions with reasons in `writing-allowlist.json` |
+| Links and assets | `npm run check` | Every internal link, asset, fragment and CSS `url()` resolves |
+| Profile consistency | `npm run check` | Visible trace, JSON-LD, machine view, `profile.json` and `llms.txt` agree |
+| Configuration | `npm run check` | Security headers and CSP, no inline code, canonical origin, cache-busting versions |
+| Browser behavior and layout | `npm test` | Playwright at 1440×900 and 390×844: features, overflow, accessibility, third-party requests, page weight. Screenshots land in `test-results/screenshots/` and in the report (`npx playwright show-report`) |
+
+Every blocking check has a test that proves it fails on a deliberate problem. The fixtures for those tests live in `tests/fixtures/` and never touch `site/`.
+
+After changing `site.css` or `site.js`, run `npm run assets:version`. It sets the `?v=` value in the HTML to a hash of the file. The configuration check fails until it's done.
 
 ## Deploy
 
@@ -66,4 +87,4 @@ npx wrangler pages deploy site --project-name urgupluoglu --branch main
 
 - The site code sets no cookies and loads no analytics or third-party assets.
 - Cloudflare applies the security and caching rules in `site/_headers`. Its content security policy restricts inline scripts and styles. Images, CSS and JavaScript have a one-hour cache lifetime and fonts have a one-year lifetime. GitHub Pages manages its own response headers.
-- When changing CSS or JavaScript, bump the `?v=N` query string in the HTML references on all affected pages.
+- After changing CSS or JavaScript, run `npm run assets:version` to update the cache-busting `?v=` values.

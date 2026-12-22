@@ -13,12 +13,26 @@
   const topbar = $(".topbar");
   const narrow = window.matchMedia("(max-width: 1080px)");
   let lastY = window.scrollY;
+  // Folding the strip shrinks the sticky bar. The lost height is added back as
+  // margin below the bar, so the content underneath doesn't move.
+  const setCompact = (on) => {
+    if (on === topbar.classList.contains("is-compact")) return;
+    if (on) {
+      const before = topbar.offsetHeight;
+      topbar.classList.add("is-compact");
+      topbar.style.marginBottom = (before - topbar.offsetHeight) + "px";
+    } else {
+      topbar.classList.remove("is-compact");
+      topbar.style.marginBottom = "";
+    }
+  };
+  narrow.addEventListener("change", () => { if (!narrow.matches) setCompact(false); });
   const onScroll = () => {
     const yNow = window.scrollY;
     topbar.classList.toggle("is-scrolled", yNow > 8);
     // on small screens, fold the section strip away while scrolling down; bring it back on scroll up
     if (narrow.matches && Math.abs(yNow - lastY) > 6) {
-      topbar.classList.toggle("is-compact", yNow > lastY && yNow > 240);
+      setCompact(yNow > lastY && yNow > 240);
       lastY = yNow;
     }
   };
@@ -207,6 +221,11 @@
     const label = document.createElement("span"); label.textContent = row.dataset.swipe + " · swipe";
     dots.appendChild(label);
     row.after(dots);
+    // On phones the row scrolls sideways, so keyboard users need to be able to focus it.
+    const phone = window.matchMedia("(max-width: 560px)");
+    const focusable = () => (phone.matches ? row.setAttribute("tabindex", "0") : row.removeAttribute("tabindex"));
+    phone.addEventListener("change", focusable);
+    focusable();
     const marks = $$("i", dots);
     const update = () => {
       const x = row.scrollLeft, w = items[0].getBoundingClientRect().width + 12;

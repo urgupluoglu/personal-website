@@ -20,19 +20,25 @@ Status legend: **done** (implemented and verified), **pending** (not started), *
 
 ## M0.2 · Local checks
 
-- `package.json` with a lockfile. Development dependencies only: `html-validate`, `stylelint`, `eslint`, `@playwright/test`, `@axe-core/playwright`.
-- `scripts/serve.mjs`: local server that applies `site/_headers`.
-- Dependency-free scripts: links and assets, writing rules, profile consistency, configuration.
-- Playwright tests: behavior, layout at 1440×900 and 390×844, accessibility, third-party requests, page weight, screenshots attached for review.
-- Fix the existing writing-rule violations (audit, last table). Decorative em dashes become `·` (decision D2).
-- Each check gets a deliberate failing example in its tests, so it's proven able to fail.
+| Task | Status |
+| --- | --- |
+| `.gitattributes` with LF for text and binary assets left alone | done |
+| `package.json` with exact development dependencies and `package-lock.json`: `html-validate`, `stylelint`, `eslint` with `@eslint/js` and `globals`, `@playwright/test`, `@axe-core/playwright` | done |
+| `scripts/serve.mjs`: local server that applies `site/_headers` | done |
+| Static checks: HTML, CSS, JavaScript, whitespace, writing rules, links and assets, profile consistency, configuration (`npm run check`) | done |
+| Browser tests: behavior, layout at 1440×900 and 390×844, accessibility, third-party requests, page weight, mobile height, screenshots (`npm test`) | done |
+| A deliberate failing test for every blocking check, with fixtures in `tests/fixtures/` | done |
+| Writing fixes: decorative em dashes to `·` (decision D2), semicolons rewritten | done |
+| Defects found by the new checks fixed (see verification) | done |
+| Browser download | not needed. Tests use the installed Microsoft Edge on Windows |
+| Commit M0.2 | blocked: needs Yusuf's approval (decision C0-12) |
 
 ## M0.3 · Pull request CI and review gate
 
 - One workflow for pull requests and pushes. No secrets.
 - Review gate script, covering finding R3-1:
   - fails when files under `site/`, `scripts/`, `tests/`, `.github/`, `package.json`, `package-lock.json` or root-level configuration files changed after the last reviewed commit
-  - passes when only `docs/**` or Markdown files changed after the reviewed commit
+  - passes when only designated records changed after the reviewed commit: the change's `review.md` and `verification.md` (finding R04). Changes to `AGENTS.md`, ADRs, `intent.md`, `acceptance.feature`, `implementation-plan.md`, `decisions.md` or the README need a new review round because they can change the requirements
   - fails when a finding has no disposition, or a rejected or deferred finding has no decision
 - Site artifact uploaded for local review.
 - Actions pinned by commit SHA. Dependabot monthly, grouped.

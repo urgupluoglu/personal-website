@@ -12,15 +12,15 @@
     "agentic software development lifecycle"
   ],
   "outcomes": [
-    "Firmware delivery redesign: outages 5 -> 1 per half-year; patch to 10M+ devices in 48h",
-    "Thundering-herd fix: randomized reconnect delays + request queuing; next regional blackout handled",
+    "Firmware delivery redesign: outages 5 -> 1 per half-year, patch to 10M+ devices in 48h",
+    "Thundering-herd fix: randomized reconnect delays + request queuing, next regional blackout handled",
     "Cached API authorization: permission lookups moved out of token issuance into Lambda authorizers",
     "Kafka -> Kinesis for nightly processing: less broker management, schedule met",
-    "GCP -> AWS event bridge; container image ~185MB -> 87MB",
+    "GCP -> AWS event bridge, container image ~185MB -> 87MB",
     "Multi-account AWS foundation with IAM Identity Center, CloudTrail and Terraform",
     "Five projects delivered by directing AI agents: a company website, a driver voice assistant, passenger occupancy detection, a meeting minutes assistant and a connected-vehicle telemetry prototype",
     "GitHub Enterprise connector to ChatGPT for per-developer agent code reviews",
-    "Led teams of up to 8 (briefly 10) across Europe and North America; hired 9 people"
+    "Led teams of up to 8 (briefly 10) across Europe and North America, hired 9 people"
   ],
   "career": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "org": "Airties",
-      "role": "Senior Team Leader (from Senior Software Engineer)",
+      "role": "Senior Software Engineer, then Senior Team Leader",
       "from": "2018-02",
       "to": "2021-10",
       "location": "Istanbul, TR"
