@@ -37,9 +37,73 @@ Before phase A was merged, Yusuf asked to bring the live website up to date. Cla
 
 So a rollback in phase B returns to `71dd78f`, not to `d674202` as the implementation plan and ADR 0002 still say. Both documents are covered by the review and stay unchanged. This entry records the current baseline. Its privacy notice describes GitHub Pages for urgupluoglu.com, which is correct after a rollback. It still has no security headers, because GitHub Pages can't apply them.
 
-## Phase B and C
+## Phase A in production (2026-12-22)
 
-Pending. Results of the switch, timings and the verification output go here.
+| Step | Result |
+| --- | --- |
+| Merge | PR #8 merged by `urgupluoglu` with a merge commit: `f0d1618`. The previous deployment of `71dd78f` had completed first |
+| CI on `main` | Run [51051674482](https://github.com/urgupluoglu/personal-website/actions/runs/51051674482) passed, including the review gate |
+| Deploy run | Run [51051923555](https://github.com/urgupluoglu/personal-website/actions/runs/51051923555): eligibility, approval by Yusuf, upload and smoke tests all passed |
+| Release | `https://urgupluoglu.pages.dev/version.json` names `f0d1618e32923d88ed75c698a59959b0b5862671`, deployed 2026-12-22T12:32:01Z |
+| Indexing | pages.dev sends `X-Robots-Tag: noindex`. The host rule in `_headers` works on Cloudflare |
+| Canonical URLs | `/`, `/impressum/` and `/datenschutz/` on pages.dev name `https://urgupluoglu.com`. `robots.txt` points to the sitemap on the apex |
+| Privacy notice | The transition wording is live on pages.dev |
+| Smoke tests, run again by Claude | HTTP 7 of 7, browser 8 of 8 |
+
+### Cutover pre-checks (public DNS, 2026-12-22)
+
+| Check | Result |
+| --- | --- |
+| Apex | Four A records to GitHub Pages, TTL 300 seconds, no AAAA |
+| www | CNAME to `urgupluoglu.github.io`, TTL 300 seconds |
+| CAA | None, so nothing blocks certificate issuance |
+| Nameservers | Cloudflare |
+| Rollback baseline | GitHub Pages serves `71dd78f` on the apex |
+
+## Phase B · DNS switch (2026-12-22, by Claude in the Cloudflare dashboard, approved by Yusuf)
+
+Before the switch the zone held six records: the four GitHub Pages A records on the apex, the www CNAME to `urgupluoglu.github.io` and the GitHub verification TXT record. No other service uses the zone. The TXT record and the GitHub Pages configuration were not touched.
+
+| Time (UTC) | Step | Result |
+| --- | --- | --- |
+| 12:59:11 | Workers & Pages → `urgupluoglu` → Custom domains → `urgupluoglu.com` → Activate domain. Cloudflare replaced the four A records itself with one proxied CNAME to `urgupluoglu.pages.dev` | **Start of the 15-minute window.** Status "Initializing" |
+| 12:59 to 13:00 | Apex checked from outside | HTTP 522 from Cloudflare while the domain initialized |
+| 13:00 | www record changed to a proxied CNAME to `urgupluoglu.com` | Saved |
+| 13:01:21 | Apex checked from outside | HTTP 200 from Cloudflare, `version.json` names `f0d1618`. **Outage for visitors with the new DNS answer: about 2 minutes** |
+| 13:02 | Redirect Rule "www to apex": `https://www.urgupluoglu.com/*` → `https://urgupluoglu.com/${1}`, 301, query string preserved | Deployed. A first attempt with the pattern `http*://…` was not deployed, because Cloudflare read `http` as a hostname. HTTP on www is covered by Always Use HTTPS instead, as Cloudflare documents |
+| 13:02 | SSL/TLS → Edge Certificates → Always Use HTTPS on. HSTS left off | Saved |
+| 13:03:12 | `node scripts/verify-migration.mjs` | **One failure:** Cloudflare's Email Address Obfuscation rewrote the email addresses on all pages of the apex. The Impressum showed "[email protected]" without JavaScript and an extra Cloudflare script was injected. pages.dev was not affected |
+| 13:08 | With Yusuf's approval: Security → Settings → Email Address Obfuscation off for this zone. No other setting changed | Saved |
+| 13:08:45 | `node scripts/verify-migration.mjs` again | **All 11 checks pass.** The apex HTML of `/`, `/impressum/` and `/datenschutz/` is byte-identical to pages.dev |
+| 13:09 | `SMOKE_URL=https://urgupluoglu.com npx playwright test` | 8 of 8 pass |
+
+Result: verified 9.5 minutes after the first DNS change, inside the 15-minute threshold. No rollback was needed.
+
+| Final check | Result |
+| --- | --- |
+| `https://urgupluoglu.com/` | `server: cloudflare`, security headers present, no `X-Robots-Tag` |
+| `http://urgupluoglu.com/impressum/?a=1&b=2` | 301 to `https://urgupluoglu.com/impressum/?a=1&b=2` |
+| `https://www.urgupluoglu.com/datenschutz/?utm_source=x` | 301 to `https://urgupluoglu.com/datenschutz/?utm_source=x` |
+| `http://www.urgupluoglu.com/?q=1` | 301 to `https://www.urgupluoglu.com/?q=1`, then 301 to the apex |
+| Canonical URLs | All three pages name `https://urgupluoglu.com` |
+| pages.dev | Still serves the same release with `X-Robots-Tag: noindex` |
+| Impressum email | Plain `mailto:` link again |
+
+Records now: proxied CNAME `urgupluoglu.com` → `urgupluoglu.pages.dev`, proxied CNAME `www` → `urgupluoglu.com`, the unchanged GitHub verification TXT record. Zone settings changed: Always Use HTTPS on, Email Address Obfuscation off. One Redirect Rule.
+
+The rollback steps in the implementation plan still apply. Always Use HTTPS can stay on, because after a rollback the records are DNS only again. The rollback baseline is GitHub Pages at `71dd78f`.
+
+### Independent verification
+
+ChatGPT verified the migration independently on 2026-12-22. All 11 checks passed (relayed by Yusuf).
+
+### Email obfuscation incident
+
+The Email Address Obfuscation failure above is kept as written. It is the one problem the checks caught during the switch: a Cloudflare default that only takes effect once a hostname is proxied, invisible on pages.dev and caught by the internal link check of the smoke tests. Yusuf marked it as possible material for "Flow a Change". Nothing here is published beyond this record yet.
+
+## Phase C
+
+Yusuf accepted the proposed stable period of seven days on 2026-12-22 (pending decision P2-3). Phase C starts on 2026-12-29 at the earliest. Until then GitHub Pages stays available for a rollback. `decisions.md` is covered by the review and records the decision in the next reviewed change.
 
 ## Phase A submitted revision
 
