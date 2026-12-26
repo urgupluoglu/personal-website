@@ -31,6 +31,17 @@ Preconditions: phase A merged and deployed to pages.dev right before the switch,
 
 **Expected interruption (an estimate):** visitors whose resolver still caches the GitHub addresses keep seeing GitHub Pages for up to the record TTL, about 300 seconds. That is not an outage. An outage is possible only between the first DNS change and the custom domain becoming Active. Cloudflare publishes no figure for this. With the zone in the same account, 1 to 5 minutes is expected. The rollback threshold stays at 15 minutes.
 
+## Phase B follow-up · Notice and README after the switch
+
+| Task | Status |
+| --- | --- |
+| Privacy notice section 2 and English summary: Cloudflare Pages serves both addresses. GitHub Pages handles the github.io redirect and may serve the apex again after a rollback | done. Wording approved by Yusuf (C2-7) |
+| README describes the current hosting and deployment | done |
+| Local commit for review | done, approved by Yusuf (C2-7) |
+| Push, merge, deploy | blocked: needs the review and Yusuf's approval |
+
+The GitHub Pages paragraph stays until phase C, because GitHub still processes requests to the github.io address and remains the rollback target.
+
 ## Rollback
 
 Allowed at any time during phase B and until phase C. Takes about 5 minutes plus DNS caching of up to 300 seconds.
