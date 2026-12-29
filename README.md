@@ -7,7 +7,7 @@ This portfolio uses plain HTML, CSS and JavaScript. `https://urgupluoglu.com` is
 | [urgupluoglu.com](https://urgupluoglu.com/) (canonical) | Cloudflare Pages | Deploy workflow after CI and Yusuf's approval |
 | [urgupluoglu.pages.dev](https://urgupluoglu.pages.dev/) | Same Cloudflare Pages project, kept out of search indexes | Same deployment |
 
-The [original GitHub Pages URL](https://urgupluoglu.github.io/personal-website/) redirects to the custom domain. Both sites serve the portfolio at the domain root. Keep internal links and asset paths root-relative, without a `/personal-website/` prefix.
+Both addresses serve the portfolio at the domain root. Keep internal links and asset paths root-relative, without a `/personal-website/` prefix.
 
 ## How this repository is built
 
@@ -95,27 +95,19 @@ The gate checks records and content. It can't tell whether a review really took 
 
 ## Deploy
 
-### GitHub Pages
-
-The [Pages workflow](.github/workflows/pages.yml) runs only when started by hand from GitHub Actions. It only deploys `main`. A push to `main` no longer deploys. Once Yusuf adds himself as required reviewer on the `github-pages` environment, every run also waits for his approval. GitHub Pages no longer serves urgupluoglu.com. It redirects the original github.io address and stays available for a rollback until phase C of [change #002](docs/changes/002-hosting-migration/implementation-plan.md) retires it, on 2026-12-29 at the earliest.
-
-The workflow exports the committed `site/` directory to `_site/`, removes the Cloudflare-specific `_headers` file and rewrites any remaining `https://urgupluoglu.pages.dev` URLs to `https://urgupluoglu.com` in the uploaded copy. Since #002 the source files already use `https://urgupluoglu.com`.
-
-### Cloudflare Pages
-
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. After CI succeeds on `main`, the deployment checks eligibility and waits for Yusuf's approval. It then checks that the revision is still current, downloads the tested artifact, generates `version.json` and uploads the release to Cloudflare Pages. Smoke tests then check the release on urgupluoglu.pages.dev. Both eligibility checks require a successful CI run for a push to `main` in this repository and compare its commit with the one `main` points to at that moment. If they differ, the deployment stops. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. After CI succeeds on `main`, the deployment checks eligibility and waits for Yusuf's approval. It then checks that the revision is still current, downloads the tested artifact, generates `version.json` and uploads the release to Cloudflare Pages. Smoke tests then check the release on urgupluoglu.com. Both eligibility checks require a successful CI run for a push to `main` in this repository and compare its commit with the one `main` points to at that moment. If they differ, the deployment stops. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
 
 Canonical URLs in the source files use `https://urgupluoglu.com`. The configuration check enforces this. `site/_headers` sends `X-Robots-Tag: noindex` on the pages.dev addresses only.
 
 To check a deployed release from your machine:
 
 ```sh
-node scripts/smoke.mjs --url https://urgupluoglu.pages.dev --sha <commit>
+node scripts/smoke.mjs --url https://urgupluoglu.com --sha <commit>
 node scripts/verify-migration.mjs --sha <commit>   # urgupluoglu.com, redirects and indexing
 ```
 
 ## Notes
 
 - The site code sets no cookies and loads no analytics or third-party assets.
-- Cloudflare applies the security and caching rules in `site/_headers`. Its content security policy restricts inline scripts and styles. Images, CSS and JavaScript have a one-hour cache lifetime and fonts have a one-year lifetime. GitHub Pages manages its own response headers.
+- Cloudflare applies the security and caching rules in `site/_headers`. Its content security policy restricts inline scripts and styles. Images, CSS and JavaScript have a one-hour cache lifetime and fonts have a one-year lifetime.
 - After changing CSS or JavaScript, run `npm run assets:version` to update the cache-busting `?v=` values.

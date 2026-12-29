@@ -1,7 +1,7 @@
 # Change #002 · Move urgupluoglu.com to Cloudflare Pages
 
 - Tier: architectural (DNS, hosting, `site/_headers`, privacy notice)
-- Status: Phases A and B done on 2026-12-22. Notice update after the switch implemented locally, awaiting review. Phase C pending.
+- Status: Phases A and B done on 2026-12-22. Notice update after the switch live since 2026-12-26. Phase C prepared locally, awaiting review.
 - Design: [proposal, revision 3](../../proposals/2026-12-21-engineering-and-hosting.md) and the migration plan Yusuf approved on 2026-12-22
 - Architecture decision: [repository ADR 0002](../../adr/0002-urgupluoglu-com-on-cloudflare-pages.md), including its rollback
 - Requirements source: Yusuf's instructions of 2026-12-22, sanitized into the requirements below
@@ -26,8 +26,8 @@ urgupluoglu.com is the address people use, but GitHub Pages serves it with an ol
 | --- | --- | --- |
 | A | Repository: canonical origin, noindex for pages.dev, privacy notice for the transition, verification script, these documents | Done on 2026-12-22 |
 | B | DNS switch in Cloudflare with verification and the 15-minute rollback threshold | Done on 2026-12-22 |
-| B follow-up | Privacy notice and README describe the hosting after the switch | Implemented locally, awaiting review |
-| C | After a stable period: remove the GitHub Pages workflow and site, final privacy notice, smoke tests against the apex | Pending, 2026-12-29 at the earliest |
+| B follow-up | Privacy notice and README describe the hosting after the switch | Done on 2026-12-26 |
+| C | After a stable period: remove the GitHub Pages workflow and site, final privacy notice, smoke tests against the apex | Prepared locally on 2026-12-29, awaiting review |
 
 ## Out of scope
 

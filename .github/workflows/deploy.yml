@@ -1,6 +1,8 @@
 name: Deploy to Cloudflare Pages
 
-# Production deployment to urgupluoglu.pages.dev (change #000, M0.4).
+# Production deployment to urgupluoglu.com and urgupluoglu.pages.dev (change
+# #000, M0.4). One Cloudflare Pages project serves both. The smoke tests check
+# urgupluoglu.com, the address visitors use (change #002, phase C).
 #
 # Runs after CI finishes on main. Only a successful CI run of a push to main in
 # this repository, for the commit main points to, is deployed. The website is
@@ -58,7 +60,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://urgupluoglu.pages.dev
+      url: https://urgupluoglu.com
     permissions:
       contents: read
       actions: read
@@ -111,10 +113,10 @@ jobs:
       - name: Production smoke tests
         env:
           SHA: ${{ needs.eligibility.outputs.sha }}
-        run: node scripts/smoke.mjs --url https://urgupluoglu.pages.dev --sha "$SHA" --attempts 10 --delay 15
+        run: node scripts/smoke.mjs --url https://urgupluoglu.com --sha "$SHA" --attempts 10 --delay 15
       - name: Install dependencies for the browser smoke test
         run: npm ci && npx playwright install --with-deps chromium
       - name: Browser smoke test, including requests made by JavaScript
         env:
-          SMOKE_URL: https://urgupluoglu.pages.dev
+          SMOKE_URL: https://urgupluoglu.com
         run: npx playwright test

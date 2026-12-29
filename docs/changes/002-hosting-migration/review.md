@@ -46,6 +46,19 @@ Findings: none were reported.
 
 Findings: none outstanding.
 
+## Phase C review, round 1
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-29. Submitted on 2026-12-29.
+- Reviewed commit: `07b44f7ad902f5067e720369b193daeaf344eba5`
+- Fingerprint: `9ba0f2edd075806c59f5b283944173229bb29718934bfdf5a1bea1ad8fb724e5`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-29, summarized here
+- Verdict: approved. No blocking findings, one operational recommendation. The same message asks to record the approval and prepare the pull request. The GitHub settings changes and the production deployment need Yusuf's explicit approval
+
+| ID | Recommendation | Disposition | Resolution |
+| --- | --- | --- | --- |
+| R1 | Confirm that the production deployment is waiting for approval before removing the custom domain or unpublishing GitHub Pages | Accepted | Added as a precondition for steps 2 and 3 of the release order, recorded in [verification.md](verification.md). The reviewed plan stays unchanged |
+
 ## Phase B verification
 
 ChatGPT independently verified the DNS switch on 2026-12-22 and reported that all 11 checks of `scripts/verify-migration.mjs` passed. Relayed by Yusuf. This is a verification of the live result, not a code review, so it names no commit. The record is in [verification.md](verification.md).

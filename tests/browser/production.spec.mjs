@@ -1,7 +1,7 @@
 // Browser smoke test for a deployed release (change #000, M0.4). Runs only when
 // SMOKE_URL is set, for example by the deploy workflow after the upload:
 //
-//   SMOKE_URL=https://urgupluoglu.pages.dev npx playwright test
+//   SMOKE_URL=https://urgupluoglu.com npx playwright test
 //
 // It loads each page in a real browser, scrolls through it and opens the
 // interactive parts, so requests made by JavaScript are seen too. Any request
