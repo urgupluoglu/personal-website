@@ -1,0 +1,36 @@
+# Change #004 · Verification
+
+## Audit (2026-12-29, by Claude)
+
+| Check | Result |
+| --- | --- |
+| Live release before this change | `16b531c`. The HTML of the three pages is identical to the repository on urgupluoglu.com and urgupluoglu.pages.dev |
+| Evidence links in "Flow a Change" | All 19 distinct addresses answer with HTTP 200 |
+| Career in the visible trace, `profile.json` and `llms.txt` | Ten jobs each, consistent |
+| Career in the machine view | **Seven of ten jobs.** Oracle, 3IN Consulting Group and Duyu Tech were missing. The profile check compared only the entries that were there |
+| Highest Node.js requirement of the installed tools | 22.22.2 in version 22, 24.15 in version 24 or any version from 26. It comes from `stylelint` and `write-file-atomic`. The README said 22.18 |
+
+## D5 of change #000 · A superseded release is stopped (2026-12-29)
+
+This happened during the dependency updates and wasn't staged.
+
+| Run | Commit | Result |
+| --- | --- | --- |
+| [52545328448](https://github.com/urgupluoglu/personal-website/actions/runs/52545328448) | `34a9aeb` | Eligibility passed. After the approval, the strict check stopped the run before the upload: "Superseded: main is now at 894a095cbb3e" |
+| [52545995572](https://github.com/urgupluoglu/personal-website/actions/runs/52545995572) | `e2e204b` | Canceled, because a newer run replaced it |
+| [52546419012](https://github.com/urgupluoglu/personal-website/actions/runs/52546419012) | `894a095` | Deployed and verified |
+
+The first run shows as failed in GitHub. That is the intended result.
+
+## Checks (2026-12-29, by Claude, locally on Windows)
+
+Run after the corrections of review round 1, on top of `main` at `15e0d01`.
+
+| Check | Result |
+| --- | --- |
+| `npm run check` | 8 of 8 pass |
+| `npm run test:unit` | 114 of 114 pass. New: a missing job, two positions at one employer and duplicates in every source |
+| `npm run test:browser` | 63 pass, 0 fail, 13 skipped on purpose |
+| `npm run gate -- --worktree` | Fails, as it should, until a review is recorded |
+
+Pending: the review, Yusuf's acceptance, the merge and the deployment.

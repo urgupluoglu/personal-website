@@ -133,6 +133,66 @@ test("profile: mismatched dates, roles, locations and emails fail", () => {
   }
 });
 
+test("profile: a job missing from the machine view fails", () => {
+  const dir = tempCopyOfSite();
+  try {
+    editLine(path.join(dir, "site", "index.html"), "org: Duyu Tech,", "- {", "# {");
+    const found = errors(checkProfile({ root: dir }));
+    assert.deepEqual(found.map((f) => f.rule), ["machine-missing-org"]);
+    assert.match(found[0].message, /Duyu Tech/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/** Give Airties a second position (Nov 2021) in every source except the skipped ones. */
+function addSecondPosition(site, { skipMachine = false } = {}) {
+  const job = { org: "Airties", role: "Advisor", from: "2021-11", to: "2021-11", location: "Istanbul, TR" };
+  edit(path.join(site, "profile.json"), '"career": [', `"career": [${JSON.stringify(job)},`);
+  edit(path.join(site, "llms.txt"), "- 2018–2021: Senior", "- 2021: Advisor, Airties (Istanbul)\n- 2018–2021: Senior");
+  const html = path.join(site, "index.html");
+  edit(html, '<div class="span__attrs"', '<div class="span__attrs"><dl><dt>org</dt><dd>Airties</dd><dt>period</dt><dd>Nov 2021 – Nov 2021</dd></dl></div><div class="span__attrs"');
+  if (!skipMachine) edit(html, "  - { org: Netas,", '  - { org: Airties, role: Advisor, location: "Istanbul, Turkey", from: 2021-11, to: 2021-11 }\n  - { org: Netas,');
+}
+
+test("profile: two positions at the same employer are matched one by one", () => {
+  for (const skipMachine of [false, true]) {
+    const dir = tempCopyOfSite();
+    try {
+      addSecondPosition(path.join(dir, "site"), { skipMachine });
+      const found = errors(checkProfile({ root: dir }));
+      assert.deepEqual(found.map((f) => f.rule), skipMachine ? ["machine-missing-org"] : []);
+      if (skipMachine) assert.match(found[0].message, /Airties \(2021-11 to 2021-11\)/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+test("profile: a duplicate job fails in every source", () => {
+  const dir = tempCopyOfSite();
+  try {
+    const site = path.join(dir, "site");
+    const html = path.join(site, "index.html");
+    const twice = (file, pattern) => {
+      const line = fs.readFileSync(file, "utf8").match(pattern)[0];
+      edit(file, line, line + line);
+    };
+    twice(html, /^ *- \{ org: Netas,.*\n/m);
+    twice(html, /<div class="span__attrs"[^>]*>\s*<dl>(?:(?!<\/dl>)[\s\S])*<dd>Netas<\/dd>[\s\S]*?<\/dl>/);
+    twice(path.join(site, "llms.txt"), /^- .*Netas.*\n/m);
+    assert.deepEqual([...rules(checkProfile({ root: dir }))].sort(), ["llms-duplicate-job", "machine-duplicate-job", "trace-duplicate-job"]);
+
+    const file = path.join(site, "profile.json");
+    const profile = JSON.parse(fs.readFileSync(file, "utf8"));
+    profile.career.push(profile.career.find((c) => c.org === "Netas"));
+    fs.writeFileSync(file, JSON.stringify(profile));
+    assert.deepEqual([...rules(checkProfile({ root: dir }))], ["profile-duplicate-job"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 // --- Configuration -----------------------------------------------------------
 
 test("config: the real site passes", () => {
