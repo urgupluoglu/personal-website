@@ -26,4 +26,6 @@ Desktop is 1440×900 and mobile is 390×844.
 
 New browser tests cover the logo, the "Back to top" link and equal section labels, on desktop and mobile. The "Flow a Change" tests now expect both cases to open on stage 01.
 
-Pending: Yusuf's acceptance, the review, the merge and the deployment.
+ChatGPT approved commit `0b7890d` on 2026-12-29 ([review.md](review.md), round 1).
+
+Pending: the merge, the deployment and Yusuf's acceptance on the live site.
