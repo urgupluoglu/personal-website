@@ -79,9 +79,9 @@ test("deploy workflow: Cloudflare credentials exist only in the approved deploy 
 
 test("deploy workflow: smoke tests check the deployed commit after the upload", () => {
   assert.match(j.smoke, /needs: \[eligibility, deploy\]/);
-  assert.match(j.smoke, /scripts\/smoke\.mjs --url https:\/\/urgupluoglu\.pages\.dev --sha "\$SHA" --attempts 10 --delay 15/);
+  assert.match(j.smoke, /scripts\/smoke\.mjs --url https:\/\/urgupluoglu\.com --sha "\$SHA" --attempts 10 --delay 15/);
   const http = j.smoke.indexOf("scripts/smoke.mjs");
-  const browser = j.smoke.indexOf("SMOKE_URL: https://urgupluoglu.pages.dev");
+  const browser = j.smoke.indexOf("SMOKE_URL: https://urgupluoglu.com");
   assert.ok(http > 0 && browser > http, "the browser smoke test runs after the release is confirmed");
   assert.match(j.smoke.slice(browser), /run: npx playwright test\n/);
 });

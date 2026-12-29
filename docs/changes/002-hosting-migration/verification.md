@@ -114,9 +114,41 @@ The Email Address Obfuscation failure above is kept as written. It is the one pr
 
 Not deployed. Yusuf approved the new German wording on 2026-12-22 (C2-7).
 
+## Phase B follow-up in production (2026-12-26)
+
+| Step | Result |
+| --- | --- |
+| Merge | PR #11 merged by `urgupluoglu` on 2026-12-26 at 11:06:54 UTC: `0b2f6e7` |
+| CI on `main` | Run [51938861888](https://github.com/urgupluoglu/personal-website/actions/runs/51938861888) passed |
+| Deploy run | Run [51938997464](https://github.com/urgupluoglu/personal-website/actions/runs/51938997464): eligibility, approval, upload and smoke tests passed. The upload job finished at 11:11:46 UTC |
+
+Checked again by Claude on 2026-12-29, before phase C:
+
+| Check | Result |
+| --- | --- |
+| `node scripts/verify-migration.mjs` with `0b2f6e7` | 11 of 11 pass |
+| `SMOKE_URL=https://urgupluoglu.com npx playwright test` | 8 of 8 pass |
+| HTML of `/`, `/impressum/` and `/datenschutz/` | Byte-identical to `0b2f6e7` on urgupluoglu.com and urgupluoglu.pages.dev |
+| `https://urgupluoglu.github.io/personal-website/` | 301 from `GitHub.com` to the apex |
+
 ## Phase C
 
 Yusuf accepted the proposed stable period of seven days on 2026-12-22 (pending decision P2-3). Phase C starts on 2026-12-29 at the earliest. Until then GitHub Pages stays available for a rollback. `decisions.md` is covered by the review and records the decision in the next reviewed change.
+
+### Local preparation (2026-12-29, by Claude, locally on Windows)
+
+| Check | Result |
+| --- | --- |
+| `npm run check` | 8 of 8 pass |
+| `npm run test:unit` | 111 of 111 pass |
+| `npm run test:browser` | 57 pass, 0 fail, 13 skipped on purpose |
+| `npm run gate -- --worktree` | Fails, as it should, until a review round covers the new content |
+| GitHub Pages settings, read only | Custom domain `urgupluoglu.com` still set, domain verified, certificate valid until 2027-03-21 |
+| `_github-pages-challenge` TXT record | Present |
+
+Yusuf approved the German wording on 2026-12-29 (C2-10).
+
+Pending: the review, the merge, both GitHub settings, the deployment and the checks after it. No GitHub, Cloudflare or DNS setting was changed. The smoke tests haven't run from a GitHub runner against urgupluoglu.com yet.
 
 ## Phase A submitted revision
 

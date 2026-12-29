@@ -11,10 +11,12 @@ All decisions by Yusuf. Paraphrased from his messages.
 | C2-5 | 2026-12-22 | Stable period of seven days before phase C, which starts on 2026-12-29 at the earliest. Resolves P2-3 | Yusuf, recorded in [verification.md](verification.md) |
 | C2-6 | 2026-12-22 | Update the privacy notice and the README now instead of waiting for phase C | Yusuf, chat |
 | C2-7 | 2026-12-22 | The new German wording of the privacy notice, section 2, is approved, together with a local commit on a new branch for review. Pushing, merging and deploying need separate approval. Resolves P2-4 | Yusuf, chat |
+| C2-8 | 2026-12-26 | The phase B follow-up was merged with PR #11 and its deployment approved. Resolves P2-6 | GitHub, PR #11 and deploy run 51938997464 |
+| C2-9 | 2026-12-29 | Prepare the phase C changes locally. Commit, push, merge, deployment and the GitHub settings need separate approval | Yusuf, chat |
+| C2-10 | 2026-12-29 | The German wording of the privacy notice, section 2, without GitHub Pages is approved, together with a local commit for review. Resolves P2-7 | Yusuf, chat |
 
 ## Pending decisions
 
 | # | Decision | Needed before |
 | --- | --- | --- |
-| P2-6 | Push, merge and deploy the phase B follow-up | After the review |
-| P2-5 | Carry out phase C | 2026-12-29 at the earliest |
+| P2-5 | Carry out phase C: push, merge, remove the custom domain, unpublish the GitHub Pages site and deploy. This accepts the end of the GitHub Pages rollback and of the github.io redirect | After the review |
