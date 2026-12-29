@@ -154,6 +154,42 @@ ChatGPT approved commit `07b44f7` on 2026-12-29 ([review.md](review.md), phase C
 
 Pending: the merge, both GitHub settings, the deployment and the checks after it. No GitHub, Cloudflare or DNS setting was changed. The smoke tests haven't run from a GitHub runner against urgupluoglu.com yet.
 
+### Release (2026-12-29)
+
+| Step | Result |
+| --- | --- |
+| Merge | PR #12 merged by `urgupluoglu` at 14:27:14 UTC: `70855ad` |
+| CI on `main` | Run [52541246732](https://github.com/urgupluoglu/personal-website/actions/runs/52541246732) passed |
+| Precondition R1 | Met. The deploy run was waiting for approval before the GitHub settings changed |
+| GitHub Pages | Yusuf removed the custom domain and unpublished the site. Checked at 14:30 UTC: no custom domain, uncached github.io addresses return 404 |
+| github.io home page | Answered with the old redirect from GitHub's cache at first. Returned 404 when checked again around 15:14 UTC on the same day |
+| `_github-pages-challenge` TXT record | Present |
+| Deploy run | Run [52541490542](https://github.com/urgupluoglu/personal-website/actions/runs/52541490542): eligibility, approval by Yusuf and upload passed. **The smoke job failed** on the first attempt and passed on the second (see below) |
+| Release | urgupluoglu.com names `70855ad`, deployed 2026-12-29T14:32:26Z |
+| HTTP smoke test on the GitHub runner | 7 of 7 pass on the first attempt. The second attempt passed too |
+| Browser smoke test on the GitHub runner | First attempt: **8 of 8 fail**. Second attempt: 8 of 8 pass |
+| `verify-migration.mjs`, run by Claude from Germany | 11 of 11 pass |
+| Browser smoke test, run by Claude from Germany | 8 of 8 pass |
+| HTML of the three pages, fetched from Germany | Byte-identical to `70855ad` on both addresses |
+
+### Web Analytics script on urgupluoglu.com
+
+In the browser smoke test on the GitHub runner in the US, every page contained a script from `static.cloudflareinsights.com` that isn't in the repository. This is the script of Cloudflare Web Analytics. Cloudflare documents that its automatic setup is on by default and injects the script into proxied sites. The zone was set to "Enable, excluding visitor data in the EU (EEA, GB, CH)", as Yusuf's screenshot of the dashboard shows. That is why the same test passes from Germany.
+
+The content security policy blocked the script on every page, so it didn't run in the test. The privacy notice says that the site uses no analytics. The injection had to be turned off so that the delivered pages match the repository and the notice.
+
+The earlier deployments tested urgupluoglu.pages.dev, which passed from a GitHub runner on 2026-12-26. The checks of urgupluoglu.com only ran from Germany. So the script may have been injected since the switch on 2026-12-22. That can't be confirmed afterwards.
+
+**Resolution.** Yusuf changed the setting in Cloudflare and reran the workflow on 2026-12-29. All three jobs ran again, so the same commit `70855ad` was uploaded once more, at 14:42:00 UTC. The smoke job then passed on a GitHub runner in the US: the HTTP smoke test and 8 of 8 browser tests against urgupluoglu.com. The script is no longer injected there.
+
+The deploy workflow now tests urgupluoglu.com after every release, so a Cloudflare feature that changes the pages for the runner's region makes the smoke job fail.
+
+Two later releases on the same day passed the smoke tests against urgupluoglu.com on a GitHub runner as well: `894a095` ([run 52546419012](https://github.com/urgupluoglu/personal-website/actions/runs/52546419012)) and `16b531c` ([run 52549539667](https://github.com/urgupluoglu/personal-website/actions/runs/52549539667)). `verify-migration.mjs` passed 11 of 11 with `16b531c`.
+
+### Result
+
+Phase C is complete. Nothing is pending in change #002. The status lines in `intent.md`, `implementation-plan.md` and `decisions.md` still show the state at the review, because changing them would need a new review round. This entry records the final state.
+
 ## Phase A submitted revision
 
 - Commit `HEAD` of branch `change/002-hosting-migration` on top of `main` at `71dd78f5e77a27b8504df27f65fdd30b3c56fac7`. The commit hash is reported in the handoff, because this file can't name the commit that contains it
