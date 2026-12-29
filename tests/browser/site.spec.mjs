@@ -195,21 +195,42 @@ test("mobile: section strip, floating Email button and swipe rows", async ({ pag
 });
 
 // ---------------------------------------------------------------------------
+// Navigation and headings (change #003)
+
+for (const [name, selector] of [["logo", "a.mark"], ["footer link", 'footer a[href="#top"]']]) {
+  test(`the ${name} goes to the very top of the page`, async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#agents").scrollIntoViewIfNeeded();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+    await page.locator(selector).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10000 }).toBe(0);
+  });
+}
+
+test("section labels look the same", async ({ page }) => {
+  await page.goto("/");
+  const labels = await page.locator("main .section .kicker").evaluateAll((els) =>
+    els.map((el) => {
+      const s = getComputedStyle(el);
+      return { text: el.textContent, dark: !!el.closest(".flow, .agents"), type: [s.fontFamily, s.fontSize, s.fontWeight, s.letterSpacing, s.textTransform].join(" | "), color: s.color };
+    }));
+  expect(labels.map((l) => l.text.slice(0, 2))).toEqual(["01", "02", "03", "04", "05", "06"]);
+  expect(new Set(labels.map((l) => l.type)).size, JSON.stringify(labels)).toBe(1);
+  // The dark sections use a lighter orange, all others share one color.
+  expect(new Set(labels.filter((l) => !l.dark).map((l) => l.color)).size, JSON.stringify(labels)).toBe(1);
+});
+
 // Flow a Change
 // ---------------------------------------------------------------------------
 
 const visibleStages = (page) => page.locator("#flow .stage:visible");
 
-test("Flow a Change opens on Challenge with one stage at a time", async ({ page }) => {
+test("Flow a Change opens on the first stage with one stage at a time", async ({ page }) => {
   await page.goto("/");
   const first = page.locator("#flow .flowcase").first();
   const tabs = first.locator('[role="tab"]');
   await expect(tabs).toHaveCount(8);
-  await expect(first.locator('[aria-selected="true"]')).toContainText("Challenge");
-  await expect(visibleStages(page)).toHaveCount(1);
-  await expect(visibleStages(page)).toContainText("What if the code changes after review?");
-
-  await tabs.nth(0).click();
+  await expect(first.locator('[aria-selected="true"]')).toHaveText("01Intent");
   await expect(visibleStages(page)).toHaveCount(1);
   await expect(visibleStages(page)).toContainText("What would make me trust a release?");
   await expect(first.locator(".flowcase__prev")).toBeDisabled();
@@ -226,7 +247,7 @@ test("Flow a Change stages work with the keyboard", async ({ page }) => {
   const selected = first.locator('[aria-selected="true"]');
   await selected.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(selected).toContainText("Decision");
+  await expect(selected).toContainText("Design");
   await expect(selected).toBeFocused();
   await page.keyboard.press("End");
   await expect(selected).toContainText("Release");
@@ -279,9 +300,9 @@ test("Flow a Change switches between the two case studies", async ({ page }) => 
   const incident = page.locator("#flow-incident");
   await expect(incident).toBeVisible();
   await expect(page.locator("#flow-pipeline")).toBeHidden();
-  await expect(incident.locator('[aria-selected="true"]')).toContainText("Challenge");
+  await expect(incident.locator('[aria-selected="true"]')).toHaveText("01Intent");
   await expect(visibleStages(page)).toHaveCount(1);
-  await expect(visibleStages(page)).toContainText("about two minutes of HTTP 522");
+  await expect(visibleStages(page)).toContainText("Move the domain, change nothing else.");
   await expect(incident.locator(".flowcase__status")).toContainText("Resolved");
 
   await incident.locator('[role="tab"]').nth(7).click();
@@ -292,7 +313,9 @@ test("Flow a Change switches between the two case studies", async ({ page }) => 
 
   // Each case keeps its own position.
   await caseTabs.nth(0).click();
-  await expect(page.locator("#flow-pipeline").locator('[aria-selected="true"]')).toContainText("Challenge");
+  await expect(page.locator("#flow-pipeline").locator('[aria-selected="true"]')).toHaveText("01Intent");
+  await caseTabs.nth(1).click();
+  await expect(incident.locator('[aria-selected="true"]')).toHaveText("08Outcome");
 });
 
 test("Flow a Change case selector works with the keyboard", async ({ page }) => {

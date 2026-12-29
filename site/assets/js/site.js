@@ -206,7 +206,7 @@
       prev.addEventListener("click", () => show(Math.max(current - 1, 0)));
       next.addEventListener("click", () => show(Math.min(current + 1, stages.length - 1)));
       rail.hidden = false; nav.hidden = false;
-      show(Math.max(0, Math.min(stages.length - 1, Number(fc.dataset.start || 1) - 1)));
+      show(0);
     });
 
     // The case selector: one case at a time, the same keys as the stage rail.

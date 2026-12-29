@@ -384,7 +384,7 @@ code, .mono { font-family: var(--mono); font-size: .82em; }
 /* ---------- Contact ---------- */
 .contact__layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .contact h2 { font-size: clamp(40px, 6vw, 76px); margin-bottom: 26px; letter-spacing: -.035em; }
-.contact__copy > p { font-size: 19px; color: var(--ink-2); max-width: 34em; }
+.contact__copy > p:not(.kicker) { font-size: 19px; color: var(--ink-2); max-width: 34em; }
 .mailbox { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; margin: 34px 0 22px; }
 .mailbox__addr {
   font: 500 clamp(20px, 2.6vw, 30px)/1 var(--serif); letter-spacing: -.01em; text-decoration: none;
@@ -553,7 +553,7 @@ body.is-machine .viewswitch__btn.is-on { background: #fff; color: #070c15; }
   .flow.is-enhanced .flowcase__intro { grid-row: auto; }
 
   .contact h2 { font-size: 38px; margin-bottom: 18px; }
-  .contact__copy > p { font-size: 17px; }
+  .contact__copy > p:not(.kicker) { font-size: 17px; }
   .contact__photo { max-width: 240px; margin: 0 auto; }
 
   .adr summary { padding: 16px 4px; }
