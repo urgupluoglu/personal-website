@@ -1,6 +1,6 @@
 // Production smoke tests (change #000, M0.4).
 //
-//   node scripts/smoke.mjs --url https://urgupluoglu.pages.dev --sha <commit> [--attempts 10] [--delay 15]
+//   node scripts/smoke.mjs --url https://urgupluoglu.com --sha <commit> [--attempts 10] [--delay 15]
 //
 // Waits until /version.json names the expected commit, with a bounded number
 // of attempts, then checks the pages, the custom 404, critical assets, security

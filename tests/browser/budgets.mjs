@@ -12,7 +12,7 @@
 // decisions.md, so growth is a choice and not an accident.
 
 export const WEIGHT_BUDGET = {
-  html: 60_000,
+  html: 70_000, // raised from 60,000 for the Flow a Change case studies, decision C1-13 in change #001
   css: 45_000,
   js: 15_000,
   font: 380_000, // a fifth font file would exceed this on purpose

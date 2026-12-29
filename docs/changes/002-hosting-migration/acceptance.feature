@@ -40,9 +40,31 @@ Feature: urgupluoglu.com served by the existing Cloudflare Pages project
     Then urgupluoglu.com is served by GitHub Pages again
     And the www redirect still works
 
+  @B
+  Scenario: The privacy notice and README describe the hosting after the switch
+    Given Cloudflare Pages serves urgupluoglu.com
+    And GitHub Pages still redirects the github.io address and is kept for a rollback
+    When I read section 2 of the privacy notice and the README
+    Then both name Cloudflare Pages as the host of urgupluoglu.com
+    And neither describes the switch as still in progress
+    And the privacy notice explains when GitHub processes the visitor's IP address
+
   @C
   Scenario: GitHub Pages is retired after a stable period
     Given urgupluoglu.com has been served by Cloudflare Pages without problems for the agreed period
     When the cleanup is done
     Then the GitHub Pages workflow and site are gone
     And the GitHub domain verification record still exists
+
+  @C
+  Scenario: The privacy notice names only the remaining host
+    Given GitHub Pages is unpublished
+    When I read section 2 of the privacy notice and its English summary
+    Then Cloudflare Pages is the only host they name
+    And they no longer mention a github.io redirect or a fallback to GitHub Pages
+
+  @C
+  Scenario: A deployment is checked on the address visitors use
+    Given Yusuf has approved a deployment
+    When the upload has finished
+    Then the HTTP and browser smoke tests run against https://urgupluoglu.com

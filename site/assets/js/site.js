@@ -57,7 +57,7 @@
   }
 
   /* ---------- reveal on scroll ---------- */
-  const revealTargets = $$(".section__head, .lens, .thinking__photo, .tracebox, .loop, .built, .caught, .principles, .terminal, .contact__copy, .contact__photo, .adrs");
+  const revealTargets = $$(".section__head, .lens, .thinking__photo, .tracebox, .loop, .built, .contact__copy, .contact__photo, .adrs");
   revealTargets.forEach(el => el.classList.add("reveal"));
   const inView = (el, cb, opts = { threshold: 0.18 }) => {
     if (!("IntersectionObserver" in window)) { cb(); return; }
@@ -160,54 +160,84 @@
     });
   }
 
-  /* ---------- build log typing ---------- */
-  const log = $("#buildlog");
-  if (log) {
-    const lines = [
-      ["p", "$ agent brief --from owner"],
-      ["o", "  “A personal website that uses my pictures and CVs."],
-      ["o", "   Professional, but not boring. I'm open to innovative ideas.”"],
-      ["p", "$ agent read ./cv/*.docx ./photos/*"],
-      ["ok", "  ✓ 4 CVs · 11 roles · 18 years · 3 photos"],
-      ["p", "$ agent propose --concept"],
-      ["h", "  → decision log as ADRs"],
-      ["h", "  → career rendered as a distributed trace"],
-      ["h", "  → human / machine views + llms.txt"],
-      ["p", "$ agent build --static --no-tracking --self-host-fonts"],
-      ["ok", "  ✓ index.html  site.css  site.js  llms.txt  profile.json"],
-      ["p", "$ agent verify --browser --viewports 375,1440"],
-      ["ok", "  ✓ layout  ✓ links  ✓ zero third-party requests"],
-      ["p", "$ human approve --release"],
-      ["ok", "  ✓ release gate: owner"],
-      ["p", "$ wrangler pages deploy ./site --project-name urgupluoglu"],
-      ["ok", "  ✓ live at https://urgupluoglu.pages.dev"],
-    ];
-    const render = (n, partial) => {
-      log.innerHTML = "";
-      lines.slice(0, n).forEach(([cls, text]) => {
-        const sp = document.createElement("span"); sp.className = cls; sp.textContent = text + "\n"; log.appendChild(sp);
+  /* ---------- Flow a Change ---------- */
+  // Without JavaScript every stage is a readable list. Here each case becomes
+  // a tab list of stages with one open stage, previous and next.
+  const flow = $("#flow");
+  if (flow) {
+    flow.classList.add("is-enhanced");
+    $$(".flowcase", flow).forEach(fc => {
+      const stages = $$(".stage", fc);
+      const rail = $(".flowcase__rail", fc);
+      const nav = $(".flowcase__nav", fc);
+      // The stages become tab panels, so the list no longer acts as a list.
+      $(".flowcase__stages", fc).setAttribute("role", "none");
+      const prev = $(".flowcase__prev", nav), next = $(".flowcase__next", nav);
+      const tabs = stages.map(st => {
+        const b = document.createElement("button");
+        b.type = "button"; b.id = st.id + "-tab";
+        b.setAttribute("role", "tab"); b.setAttribute("aria-controls", st.id);
+        const n = document.createElement("span"); n.className = "rail__n"; n.textContent = $(".stage__n", st).textContent;
+        const l = document.createElement("span"); l.className = "rail__label"; l.textContent = st.dataset.label;
+        b.append(n, l);
+        st.setAttribute("role", "tabpanel"); st.setAttribute("aria-labelledby", b.id); st.tabIndex = 0;
+        rail.appendChild(b);
+        return b;
       });
-      if (partial) {
-        const [cls, text] = partial; const sp = document.createElement("span"); sp.className = cls; sp.textContent = text; log.appendChild(sp);
-      }
-      const c = document.createElement("span"); c.className = "cursor"; log.appendChild(c);
-    };
-    if (reduceMotion) { render(lines.length); }
-    else {
-      render(0);
-      inView(log, () => {
-        let li = 0, ci = 0;
-        const step = () => {
-          if (li >= lines.length) return;
-          const [cls, text] = lines[li];
-          if (cls === "p") {
-            ci += 2;
-            if (ci >= text.length) { li++; ci = 0; render(li); setTimeout(step, 260); }
-            else { render(li, [cls, text.slice(0, ci)]); setTimeout(step, 18); }
-          } else { li++; render(li); setTimeout(step, 140); }
-        };
-        step();
-      }, { threshold: 0.4 });
+      let current = 0;
+      const show = (i, focus) => {
+        current = i;
+        tabs.forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+        stages.forEach((st, j) => { st.hidden = j !== i; });
+        prev.disabled = i === 0; next.disabled = i === stages.length - 1;
+        prev.textContent = "← " + (i > 0 ? stages[i - 1].dataset.label : "Previous");
+        next.textContent = (i < stages.length - 1 ? stages[i + 1].dataset.label : "Next") + " →";
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((b, i) => {
+        b.addEventListener("click", () => show(i));
+        b.addEventListener("keydown", ev => {
+          const last = tabs.length - 1;
+          const to = { ArrowRight: Math.min(i + 1, last), ArrowDown: Math.min(i + 1, last), ArrowLeft: Math.max(i - 1, 0), ArrowUp: Math.max(i - 1, 0), Home: 0, End: last }[ev.key];
+          if (to === undefined) return;
+          ev.preventDefault(); show(to, true);
+        });
+      });
+      prev.addEventListener("click", () => show(Math.max(current - 1, 0)));
+      next.addEventListener("click", () => show(Math.min(current + 1, stages.length - 1)));
+      rail.hidden = false; nav.hidden = false;
+      show(Math.max(0, Math.min(stages.length - 1, Number(fc.dataset.start || 1) - 1)));
+    });
+
+    // The case selector: one case at a time, the same keys as the stage rail.
+    const cases = $$(".flowcase", flow);
+    const picker = $(".flow__picker", flow);
+    if (picker && cases.length > 1) {
+      const caseTabs = cases.map(fc => {
+        const b = document.createElement("button");
+        b.type = "button"; b.id = fc.id + "-case";
+        b.setAttribute("role", "tab"); b.setAttribute("aria-controls", fc.id);
+        b.textContent = $(".flowcase__title", fc).textContent;
+        fc.setAttribute("role", "tabpanel"); fc.setAttribute("aria-labelledby", b.id);
+        picker.appendChild(b);
+        return b;
+      });
+      const pick = (i, focus) => {
+        caseTabs.forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+        cases.forEach((fc, j) => { fc.hidden = j !== i; });
+        if (focus) caseTabs[i].focus();
+      };
+      caseTabs.forEach((b, i) => {
+        b.addEventListener("click", () => pick(i));
+        b.addEventListener("keydown", ev => {
+          const last = caseTabs.length - 1;
+          const to = { ArrowRight: Math.min(i + 1, last), ArrowDown: Math.min(i + 1, last), ArrowLeft: Math.max(i - 1, 0), ArrowUp: Math.max(i - 1, 0), Home: 0, End: last }[ev.key];
+          if (to === undefined) return;
+          ev.preventDefault(); pick(to, true);
+        });
+      });
+      picker.hidden = false;
+      pick(0);
     }
   }
 
@@ -239,10 +269,12 @@
   /* ---------- floating email button (small screens) ---------- */
   const fab = $(".fab");
   if (fab && "IntersectionObserver" in window) {
-    let pastHero = false, contactVisible = false;
-    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible);
+    // Hidden while the contact section or Flow a Change is on screen, so it never covers their controls.
+    let pastHero = false, contactVisible = false, flowVisible = false;
+    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible && !flowVisible);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe($(".hero"));
     new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe($("#contact"));
+    if (flow) new IntersectionObserver(([e]) => { flowVisible = e.isIntersecting; sync(); }).observe(flow);
   }
 
   /* ---------- copy email ---------- */

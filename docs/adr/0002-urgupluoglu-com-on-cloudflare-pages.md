@@ -1,6 +1,6 @@
 # Repository ADR 0002 · Serve urgupluoglu.com from the existing Cloudflare Pages project
 
-- Status: proposed (awaiting review and Yusuf's decision)
+- Status: accepted (Yusuf, 2026-12-22)
 - Change: [#002](../changes/002-hosting-migration/intent.md)
 
 ## Context
@@ -26,4 +26,9 @@ Add urgupluoglu.com as a custom domain of the existing Pages project `urgupluogl
 
 ## Rollback
 
-Restore the four GitHub Pages A records and the www CNAME to `urgupluoglu.github.io` (both DNS only), disable the Redirect Rule and remove the custom domain from the Pages project. GitHub Pages serves the address again within the DNS TTL of about 300 seconds. The exact steps are in the [implementation plan](../changes/002-hosting-migration/implementation-plan.md). The repository changes of phase A can stay, because the privacy notice and the canonical URLs are correct for both hosts.
+**Until phase C.** Restore the four GitHub Pages A records and the www CNAME to `urgupluoglu.github.io` (both DNS only), disable the Redirect Rule and remove the custom domain from the Pages project. GitHub Pages serves the address again within the DNS TTL of about 300 seconds. The exact steps are in the [implementation plan](../changes/002-hosting-migration/implementation-plan.md). The repository changes of phase A can stay, because the privacy notice and the canonical URLs are correct for both hosts.
+
+**After phase C.** GitHub Pages is unpublished, so changing DNS records alone no longer brings the site back.
+
+- **A bad release.** Roll back to an earlier deployment in Cloudflare Pages, as described in [production-setup.md](../changes/000-engineering-foundations/production-setup.md), section 6.
+- **Cloudflare Pages itself is unavailable.** There is no standby host. GitHub Pages can be set up again with the steps in the implementation plan. That needs a new deployment, DNS changes and possibly a new certificate. GitHub states up to 24 hours for DNS changes and for the HTTPS option, so this is a recovery path and not a quick rollback.

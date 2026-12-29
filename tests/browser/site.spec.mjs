@@ -69,7 +69,16 @@ test("layout: name, headline and navigation are visible", async ({ page }) => {
   await expect(page.locator(".hero__name")).toHaveText("Yusuf Urgupluoglu");
   await expect(page.locator(".mark__name")).toBeVisible();
   await expect(page.locator(".nav")).toBeVisible();
-  await expect(page.locator(".nav a")).toHaveCount(5);
+  await expect(page.locator(".nav a")).toHaveText(["Thinking", "Decisions", "Flow", "Trace", "Agents", "Contact"]);
+});
+
+test("layout: sections follow the agreed order and numbering", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page.locator("main > section[id]:not(#machine)").evaluateAll(s => s.map(e => e.id));
+  expect(ids).toEqual(["thinking", "decisions", "flow", "trace", "agents", "contact"]);
+  await expect(page.locator("main .kicker")).toHaveText(["01 · Thinking", "02 · Decision log", "03 · Delivery", "04 · Trace", "05 · Agents", "06 · Contact"]);
+  await expect(page.locator(".eyebrow")).toContainText("Software & Cloud Architect");
+  await expect(page.locator(".caught, .incidents, .terminal, .principles")).toHaveCount(0);
 });
 
 // ---------------------------------------------------------------------------
@@ -183,6 +192,162 @@ test("mobile: section strip, floating Email button and swipe rows", async ({ pag
     const items = await rows.nth(i).locator(":scope > *").count();
     await expect(page.locator(".swipe-dots").nth(i).locator("i")).toHaveCount(items);
   }
+});
+
+// ---------------------------------------------------------------------------
+// Flow a Change
+// ---------------------------------------------------------------------------
+
+const visibleStages = (page) => page.locator("#flow .stage:visible");
+
+test("Flow a Change opens on Challenge with one stage at a time", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator("#flow .flowcase").first();
+  const tabs = first.locator('[role="tab"]');
+  await expect(tabs).toHaveCount(8);
+  await expect(first.locator('[aria-selected="true"]')).toContainText("Challenge");
+  await expect(visibleStages(page)).toHaveCount(1);
+  await expect(visibleStages(page)).toContainText("What if the code changes after review?");
+
+  await tabs.nth(0).click();
+  await expect(visibleStages(page)).toHaveCount(1);
+  await expect(visibleStages(page)).toContainText("What would make me trust a release?");
+  await expect(first.locator(".flowcase__prev")).toBeDisabled();
+
+  await first.locator(".flowcase__next").click();
+  await expect(first.locator('[aria-selected="true"]')).toContainText("Design");
+  await expect(first.locator(".flowcase__prev")).toHaveText("← Intent");
+  await expect(first.locator(".flowcase__next")).toHaveText("Challenge →");
+});
+
+test("Flow a Change stages work with the keyboard", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator("#flow .flowcase").first();
+  const selected = first.locator('[aria-selected="true"]');
+  await selected.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(selected).toContainText("Decision");
+  await expect(selected).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(selected).toContainText("Release");
+  await expect(first.locator(".flowcase__next")).toBeDisabled();
+  await page.keyboard.press("Home");
+  await expect(selected).toContainText("Intent");
+  await page.keyboard.press("ArrowLeft");
+  await expect(selected).toContainText("Intent");
+  await expect(first.locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+  await expect(visibleStages(page)).toHaveCount(1);
+});
+
+test("Flow a Change labels the deliberate demonstrations", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator("#flow .flowcase").first();
+  await first.locator('[role="tab"]').nth(5).click();
+  const stage = visibleStages(page);
+  await expect(stage.locator(".stage__tag")).toHaveText("demonstration");
+  await expect(stage).toContainText("closed without merging");
+  await expect(stage.locator("a")).toHaveCount(2);
+});
+
+test("Flow a Change is complete and readable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(ORIGIN + "/");
+  const stages = page.locator("#flow .stage");
+  const n = await stages.count();
+  expect(n).toBe(16);
+  await expect(page.locator("#flow .flowcase__title")).toHaveText(["Building the delivery pipeline", "When production changed our HTML"]);
+  await expect(page.locator("#flow .flow__picker")).toBeHidden();
+  for (let i = 0; i < n; i++) {
+    await expect(stages.nth(i)).toBeVisible();
+    await expect(stages.nth(i).locator(".stage__evidence a").first()).toBeVisible();
+  }
+  await expect(page.locator("#flow .flowcase__rail")).toHaveCount(2);
+  await expect(page.locator("#flow .flowcase__rail:visible, #flow .flowcase__nav:visible")).toHaveCount(0);
+  await context.close();
+});
+
+test("Flow a Change switches between the two case studies", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.locator("#flow .flow__picker");
+  const caseTabs = picker.locator('[role="tab"]');
+  await expect(caseTabs).toHaveText(["Building the delivery pipeline", "When production changed our HTML"]);
+  await expect(caseTabs.nth(0)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#flow .flowcase:visible")).toHaveCount(1);
+
+  await caseTabs.nth(1).click();
+  const incident = page.locator("#flow-incident");
+  await expect(incident).toBeVisible();
+  await expect(page.locator("#flow-pipeline")).toBeHidden();
+  await expect(incident.locator('[aria-selected="true"]')).toContainText("Challenge");
+  await expect(visibleStages(page)).toHaveCount(1);
+  await expect(visibleStages(page)).toContainText("about two minutes of HTTP 522");
+  await expect(incident.locator(".flowcase__status")).toContainText("Resolved");
+
+  await incident.locator('[role="tab"]').nth(7).click();
+  await expect(visibleStages(page)).toContainText("9.5 minutes after the first DNS change");
+  await expect(visibleStages(page)).toContainText("No rollback was needed");
+
+  expect(await seriousA11yViolations(page), "accessibility violations in the second case").toEqual([]);
+
+  // Each case keeps its own position.
+  await caseTabs.nth(0).click();
+  await expect(page.locator("#flow-pipeline").locator('[aria-selected="true"]')).toContainText("Challenge");
+});
+
+test("Flow a Change case selector works with the keyboard", async ({ page }) => {
+  await page.goto("/");
+  const caseTabs = page.locator('#flow .flow__picker [role="tab"]');
+  await caseTabs.nth(0).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(caseTabs.nth(1)).toBeFocused();
+  await expect(caseTabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#flow-incident")).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(caseTabs.nth(0)).toBeFocused();
+  await expect(page.locator("#flow-pipeline")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(caseTabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('#flow .flow__picker [tabindex="0"]')).toHaveCount(1);
+});
+
+test("Flow a Change describes the incident with its evidence", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('#flow .flow__picker [role="tab"]').nth(1).click();
+  const incident = page.locator("#flow-incident");
+  await expect(incident.locator('[role="tab"]')).toHaveText(["01Intent", "02Design", "03Challenge", "04Decision", "05Diagnosis", "06Resolution", "07Verify", "08Outcome"]);
+  await incident.locator('[role="tab"]').nth(4).click();
+  await expect(visibleStages(page)).toContainText("Email Address Obfuscation");
+  await expect(visibleStages(page)).toContainText("Without JavaScript");
+  await incident.locator('[role="tab"]').nth(5).click();
+  await expect(visibleStages(page)).toContainText("for this zone only");
+  await expect(incident.locator(".stage__tag")).toHaveCount(0);
+});
+
+test("mobile: Flow a Change uses a four by two rail and hides the floating button", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  await page.goto("/");
+  const first = page.locator("#flow .flowcase").first();
+  await first.scrollIntoViewIfNeeded();
+  const tabs = first.locator('[role="tab"]');
+  const [a, d, e] = await Promise.all([0, 3, 4].map(i => tabs.nth(i).boundingBox()));
+  expect(Math.abs(a.y - d.y)).toBeLessThan(2);
+  expect(e.y).toBeGreaterThan(a.y + a.height);
+  await expect(page.locator(".fab")).not.toHaveClass(/is-shown/);
+  expect(await horizontalOverflow(page)).toBe(0);
+});
+
+test("content: experience and method follow the approved facts", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#agents-title")).toHaveText("How I work with agents");
+  await expect(page.locator(".loop__step h3")).toHaveText(["Intent", "Design", "Challenge", "Plan", "Second opinion", "Model choice", "Review", "Release"]);
+  await expect(page.locator(".agents__rules")).toContainText("AGENTS.md");
+  const trace = page.locator("#waterfall");
+  await expect(trace).toContainText("second-line production support");
+  await expect(trace).toContainText("workshop validation, not commercial service");
+  await expect(trace).toContainText("the successor team took the marketplace to production");
+  const text = await page.locator("main").textContent();
+  expect(text).not.toMatch(/vehicle #\d|from the logs|When the agent got it wrong/i);
 });
 
 test("legal pages load and link back home", async ({ page }) => {
