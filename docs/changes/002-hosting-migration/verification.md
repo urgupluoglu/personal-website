@@ -148,7 +148,11 @@ Yusuf accepted the proposed stable period of seven days on 2026-12-22 (pending d
 
 Yusuf approved the German wording on 2026-12-29 (C2-10).
 
-Pending: the review, the merge, both GitHub settings, the deployment and the checks after it. No GitHub, Cloudflare or DNS setting was changed. The smoke tests haven't run from a GitHub runner against urgupluoglu.com yet.
+ChatGPT approved commit `07b44f7` on 2026-12-29 ([review.md](review.md), phase C round 1).
+
+**Precondition for the GitHub settings (R1).** Before step 2 of the release order, the deploy run for the merge commit must show `eligibility` passed and `deploy` waiting for approval. If the run failed, is missing or belongs to another commit, the GitHub Pages settings stay as they are.
+
+Pending: the merge, both GitHub settings, the deployment and the checks after it. No GitHub, Cloudflare or DNS setting was changed. The smoke tests haven't run from a GitHub runner against urgupluoglu.com yet.
 
 ## Phase A submitted revision
 
