@@ -42,6 +42,26 @@ Open point: the HTML is 787 bytes under its budget. The copy in M1.3 adds text, 
 
 Content now on the page, as approved: hero lede with accountability, thinking card C pointing to Flow a Change, ADR-009 with the actual workflow, Airties with second-line production support (C1-7), Bridgestone with alpha, beta, measurement and the successor team (C1-8), Cubonic with "a prototype vehicle" and workshop validation (C1-8), the agents section "How I work with agents" with eight steps and the rules note, five agent projects (C1-9).
 
+## Production verification (2026-12-22, by Claude)
+
+Checked on 2026-12-22 and added to this file on 2026-12-29. The status lines in [intent.md](intent.md) and [implementation-plan.md](implementation-plan.md) still show the state at the review. Both are covered by it and stay unchanged. Change #001 is complete.
+
+| Step | Result |
+| --- | --- |
+| Merge | PR #10 merged by `urgupluoglu` at 14:54:09 UTC with a merge commit: `c29b108` |
+| CI on `main` | Run [51088189328](https://github.com/urgupluoglu/personal-website/actions/runs/51088189328) passed, including the review gate |
+| Deploy run | Run [51089228975](https://github.com/urgupluoglu/personal-website/actions/runs/51089228975): eligibility, approval by Yusuf, upload and smoke tests all passed. The upload job finished at 15:00:40 UTC |
+| Release | urgupluoglu.com and urgupluoglu.pages.dev both served `c29b108` |
+| HTML of `/`, `/impressum/` and `/datenschutz/` | Byte-identical to the repository on both addresses |
+| HTTP smoke test | 7 of 7 pass on both addresses |
+| Browser smoke test | 8 of 8 pass on both addresses |
+| `verify-migration.mjs` | 11 of 11 pass |
+| Flow a Change | Case 1 opened on "What if the code changes after review?" and case 2 on "The site was up. The HTML wasn't ours." Stage 08 of case 2 says "Verified inside the threshold." |
+| Content | Sections 01 to 06 in the agreed order, Flow in the navigation, eight agent steps and the approved trace facts. No vehicle number and no "From the logs" |
+| Mobile at 390 px, on pages.dev | Four by two rail, no horizontal overflow, email button hidden over Flow a Change, height 9,589 px (budget 10,900) |
+
+Change #003 later replaced the opening stage from decision C1-2. Since 2026-12-29 both cases open on stage 01.
+
 ## M1.1 submitted revision
 
 - Branch `change/001-portfolio-content` (local), working tree on top of `main` at `932204fe0afc1df6613769f92a7010996f89f79f`, uncommitted
