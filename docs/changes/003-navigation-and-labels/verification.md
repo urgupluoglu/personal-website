@@ -28,4 +28,18 @@ New browser tests cover the logo, the "Back to top" link and equal section label
 
 ChatGPT approved commit `0b7890d` on 2026-12-29 ([review.md](review.md), round 1).
 
-Pending: the merge, the deployment and Yusuf's acceptance on the live site.
+## Production verification (2026-12-29, by Claude)
+
+| Step | Result |
+| --- | --- |
+| Merge | PR #14 merged by `urgupluoglu` at 15:06:25 UTC with a merge commit: `16b531c` |
+| CI on `main` | Run [52548438025](https://github.com/urgupluoglu/personal-website/actions/runs/52548438025) passed |
+| Deploy run | Run [52549539667](https://github.com/urgupluoglu/personal-website/actions/runs/52549539667): eligibility, approval by Yusuf, upload and smoke tests all passed. The upload job finished at 15:13:17 UTC |
+| Release | `version.json` names `16b531c`, deployed 2026-12-29T15:12:51Z |
+| `verify-migration.mjs` | 11 of 11 pass |
+| `SMOKE_URL=https://urgupluoglu.com npx playwright test` | 8 of 8 pass |
+| HTML of `/`, `/impressum/` and `/datenschutz/` | Byte-identical to `16b531c` on urgupluoglu.com and urgupluoglu.pages.dev |
+
+The status line in [intent.md](intent.md) still shows the state at the review. That file is covered by the review and stays unchanged.
+
+Pending: Yusuf's acceptance on the live site.
