@@ -33,4 +33,6 @@ Run after the corrections of review round 1, on top of `main` at `15e0d01`.
 | `npm run test:browser` | 63 pass, 0 fail, 13 skipped on purpose |
 | `npm run gate -- --worktree` | Fails, as it should, until a review is recorded |
 
-Pending: the review, Yusuf's acceptance, the merge and the deployment.
+ChatGPT approved commit `caa061d` on 2026-12-30 ([review.md](review.md), round 2).
+
+Pending: the merge, the deployment and the checks on the live site.
