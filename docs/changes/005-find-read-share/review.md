@@ -14,3 +14,14 @@ Disposition values: accepted, accepted with modification, rejected (needs a deci
 | ID | Severity | Finding | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | F5-1 | Low | The education check compares universities and years but not the titles of the degrees | Deferred | Decision C5-1. The current content is accurate |
+
+## Follow-up review, round 2
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-30. Submitted on 2026-12-30.
+- Reviewed commit: `fbf1fea70612c49ba23fa0bd9df3bd40e57b1b87`
+- Fingerprint: `86dc90185b75f42c3ce4831e229fb8ca6e0deca27fe50826c26c3164b96ce3de`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-30, summarized here
+- Verdict: approved. The round covers decision C5-1, which was recorded after round 1. The push, the merge and the deployment still need Yusuf's approval
+
+Findings: none outstanding.
