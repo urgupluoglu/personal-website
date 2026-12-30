@@ -23,7 +23,7 @@
 
 <link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=aa546e82">
+<link rel="stylesheet" href="/assets/css/site.css?v=7b3d76d1">
 
 <script type="application/ld+json">
 {
@@ -178,7 +178,7 @@
 
   <div class="adrs">
 
-    <details class="adr" data-tags="scale cloud">
+    <details class="adr" id="adr-001" data-tags="scale cloud">
       <summary>
         <span class="adr__id">ADR-001</span>
         <span class="adr__title">Make the firmware service stateless and let S3 serve the bytes</span>
@@ -195,10 +195,11 @@
           <dt>Traded away</dt>
           <dd>Speed. A staged migration took longer than a big-bang cutover, in exchange for a rollback option at every step.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-001">Link to ADR-001</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="scale">
+    <details class="adr" id="adr-002" data-tags="scale">
       <summary>
         <span class="adr__id">ADR-002</span>
         <span class="adr__title">Randomize reconnects after boot to survive the next blackout</span>
@@ -215,10 +216,11 @@
           <dt>Traded away</dt>
           <dd>Recovery after an outage is spread over minutes instead of seconds, which is slower for each device and survivable for the system.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-002">Link to ADR-002</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="security cloud">
+    <details class="adr" id="adr-003" data-tags="security cloud">
       <summary>
         <span class="adr__id">ADR-003</span>
         <span class="adr__title">Move permission lookups out of token issuance</span>
@@ -235,10 +237,11 @@
           <dt>Traded away</dt>
           <dd>Some freshness. Cached decisions mean a permission change takes effect on the next cache refresh, not instantly.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-003">Link to ADR-003</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="integration cloud">
+    <details class="adr" id="adr-004" data-tags="integration cloud">
       <summary>
         <span class="adr__id">ADR-004</span>
         <span class="adr__title">Trade Kafka for Kinesis on a nightly workload</span>
@@ -255,10 +258,11 @@
           <dt>Traded away</dt>
           <dd>Calculation latency went up. That was acceptable because the processing only had to finish inside its regional nighttime window.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-004">Link to ADR-004</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="integration cloud">
+    <details class="adr" id="adr-005" data-tags="integration cloud">
       <summary>
         <span class="adr__id">ADR-005</span>
         <span class="adr__title">Bridge partner events across clouds instead of moving workloads</span>
@@ -275,10 +279,11 @@
           <dt>Traded away</dt>
           <dd>One more component to own, kept deliberately small.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-005">Link to ADR-005</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="cloud security">
+    <details class="adr" id="adr-006" data-tags="cloud security">
       <summary>
         <span class="adr__id">ADR-006</span>
         <span class="adr__title">Separate AWS accounts before it hurts</span>
@@ -295,10 +300,11 @@
           <dt>Traded away</dt>
           <dd>More setup up front. Accounts, roles and pipelines had to exist before the first workload moved in.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-006">Link to ADR-006</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="integration">
+    <details class="adr" id="adr-007" data-tags="integration">
       <summary>
         <span class="adr__id">ADR-007</span>
         <span class="adr__title">Turn architecture rules into tests</span>
@@ -315,10 +321,11 @@
           <dt>Traded away</dt>
           <dd>Rules must be maintained like code, because they are code.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-007">Link to ADR-007</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="scale">
+    <details class="adr" id="adr-008" data-tags="scale">
       <summary>
         <span class="adr__id">ADR-008</span>
         <span class="adr__title">Load the first 12 hours first</span>
@@ -335,10 +342,11 @@
           <dt>Traded away</dt>
           <dd>A more complex client, which has to render partial data and merge later chunks as they arrive.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-008">Link to ADR-008</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="agentic">
+    <details class="adr" id="adr-009" data-tags="agentic">
       <summary>
         <span class="adr__id">ADR-009</span>
         <span class="adr__title">Agents write the code while humans own the intent and the gates</span>
@@ -355,10 +363,11 @@
           <dt>Traded away</dt>
           <dd>Writing code by hand. Time moves to specification, review and verification and the checks need testing too, because a check that can't fail protects nothing.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-009">Link to ADR-009</a></p>
       </div>
     </details>
 
-    <details class="adr" data-tags="scale integration">
+    <details class="adr" id="adr-010" data-tags="scale integration">
       <summary>
         <span class="adr__id">ADR-010</span>
         <span class="adr__title">Coordinate Wi-Fi channels from the cloud</span>
@@ -375,6 +384,7 @@
           <dt>Traded away</dt>
           <dd>Some local autonomy. Access points depend on the cloud service to coordinate their channel choices.</dd>
         </dl>
+        <p><a class="permalink" href="#adr-010">Link to ADR-010</a></p>
       </div>
     </details>
 
@@ -403,49 +413,49 @@
           <p class="stage__meta"><span class="stage__n">01</span><span class="stage__label">Intent</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">What would make me trust a release?</h4>
           <p class="stage__body">I wanted to know which code had been reviewed, what had passed and who had approved the release. I used this portfolio as the first test.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-1">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-2" data-label="Design">
           <p class="stage__meta"><span class="stage__n">02</span><span class="stage__label">Design</span><span class="stage__who">Claude</span></p>
           <h4 class="stage__title">Separate the checks from the release.</h4>
           <p class="stage__body">Claude proposed checks on every pull request and a deployment that waits for approval. Only that deployment, from main, would get the credentials to publish the tested files. ChatGPT's review added a gate that checks the review covers the code.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/proposals/2026-12-21-engineering-and-hosting.md" rel="noopener">Proposal<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/proposals/2026-12-21-engineering-and-hosting.md" rel="noopener">Proposal<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-2">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-3" data-label="Challenge">
           <p class="stage__meta"><span class="stage__n">03</span><span class="stage__label">Challenge</span><span class="stage__who">ChatGPT</span></p>
           <h4 class="stage__title">What if the code changes after review?</h4>
           <p class="stage__body">ChatGPT found a gap in the gate. A branch could keep a passing review after main had moved on, so the code I merged could differ from the code we reviewed.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Review record, finding F1<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Review record, finding F1<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-3">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-4" data-label="Decision">
           <p class="stage__meta"><span class="stage__n">04</span><span class="stage__label">Decision</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">When does an approval expire?</h4>
           <p class="stage__body">After a review, only the change's review and verification records may change. Anything else needs a new review, including catching up with main.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m01-implementation-review" rel="noopener">Finding R04<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Finding F1<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m01-implementation-review" rel="noopener">Finding R04<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Finding F1<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-4">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-5" data-label="Build">
           <p class="stage__meta"><span class="stage__n">05</span><span class="stage__label">Build</span><span class="stage__who">Claude</span></p>
           <h4 class="stage__title">Make the rule executable.</h4>
           <p class="stage__body">The gate now fails when a branch is behind main. Two regression tests cover the branch before and after it catches up. 43 gate tests run in CI.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/scripts/review-gate.mjs" rel="noopener">Review gate<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/tests/unit/review-gate-merge.test.mjs" rel="noopener">Regression tests<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/scripts/review-gate.mjs" rel="noopener">Review gate<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/tests/unit/review-gate-merge.test.mjs" rel="noopener">Regression tests<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-5">Link to this stage</a></p>
         </li>
         <li class="stage stage--demo" id="flow-pipeline-6" data-label="Verify">
           <p class="stage__meta"><span class="stage__n">06</span><span class="stage__label">Verify</span><span class="stage__who">GitHub Actions</span><span class="stage__tag">demonstration</span></p>
           <h4 class="stage__title">We broke the rules on purpose.</h4>
           <p class="stage__body">Two throwaway pull requests, closed without merging. One changed the homepage after the review: only the review gate failed. The other broke a writing rule: CI failed, although the review gate passed.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/pull/3" rel="noopener">Outdated review, PR #3<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/2" rel="noopener">Writing rule, PR #2<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/pull/3" rel="noopener">Outdated review, PR #3<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/2" rel="noopener">Writing rule, PR #2<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-6">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-7" data-label="Approval">
           <p class="stage__meta"><span class="stage__n">07</span><span class="stage__label">Approval</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">The release waited for me.</h4>
           <p class="stage__body">All checks passed on main. The deployment then waited about nine minutes until I approved it in GitHub. Only then could it upload the site.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/actions/runs/51039523719" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/actions/runs/51039523719" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-7">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-pipeline-8" data-label="Release">
           <p class="stage__meta"><span class="stage__n">08</span><span class="stage__label">Release</span><span class="stage__who">Cloudflare Pages</span></p>
           <h4 class="stage__title">Did we ship the right revision?</h4>
           <p class="stage__body">The live site reported commit cac8ba3. Smoke tests checked pages, links, headers and third-party requests in CI and again from outside GitHub.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/verification.md#merge-and-first-production-deployment-2026-12-22" rel="noopener">Verification record<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/1" rel="noopener">PR #1<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/verification.md#merge-and-first-production-deployment-2026-12-22" rel="noopener">Verification record<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/1" rel="noopener">PR #1<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-pipeline-8">Link to this stage</a></p>
         </li>
       </ol>
       <div class="flowcase__nav" hidden><button type="button" class="flowcase__prev">Previous</button><button type="button" class="flowcase__next">Next</button></div>
@@ -462,49 +472,49 @@
           <p class="stage__meta"><span class="stage__n">01</span><span class="stage__label">Intent</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">Move the domain, change nothing else.</h4>
           <p class="stage__body">urgupluoglu.com should move to the Cloudflare Pages project that already served the tested release, with the same URLs and the same behavior.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/intent.md" rel="noopener">Requirements<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-1">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-2" data-label="Design">
           <p class="stage__meta"><span class="stage__n">02</span><span class="stage__label">Design</span><span class="stage__who">Claude</span></p>
           <h4 class="stage__title">Keep a way back.</h4>
           <p class="stage__body">Reuse the existing Pages project. Leave GitHub Pages running for a rollback. Roll back if the site isn't verified within 15 minutes of the first DNS change.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/implementation-plan.md" rel="noopener">Migration plan<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/8" rel="noopener">PR #8<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/implementation-plan.md" rel="noopener">Migration plan<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/8" rel="noopener">PR #8<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-2">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-3" data-label="Challenge">
           <p class="stage__meta"><span class="stage__n">03</span><span class="stage__label">Challenge</span><span class="stage__who">Verification</span></p>
           <h4 class="stage__title">The site was up. The HTML wasn't ours.</h4>
           <p class="stage__body">After about two minutes of HTTP 522 responses, the new host served the release. Then the verification script failed: the pages linked to an address that wasn't in our files.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-3">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-4" data-label="Decision">
           <p class="stage__meta"><span class="stage__n">04</span><span class="stage__label">Decision</span><span class="stage__who">Claude · Yusuf</span></p>
           <h4 class="stage__title">Understand it before rolling back.</h4>
           <p class="stage__body">The site worked for visitors and the 15-minute clock was running. Instead of rolling back at once, we looked for the cause first. The rollback stayed approved and ready.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-4">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-5" data-label="Diagnosis">
           <p class="stage__meta"><span class="stage__n">05</span><span class="stage__label">Diagnosis</span><span class="stage__who">Claude</span></p>
           <h4 class="stage__title">An infrastructure setting rewrote the email address.</h4>
           <p class="stage__body">Cloudflare's Email Address Obfuscation had rewritten the email address on every page. Without JavaScript the Impressum showed “[email&#160;protected]”. The setting only applied once the domain was proxied, so pages.dev never showed it.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#email-obfuscation-incident" rel="noopener">Incident note<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#email-obfuscation-incident" rel="noopener">Incident note<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-5">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-6" data-label="Resolution">
           <p class="stage__meta"><span class="stage__n">06</span><span class="stage__label">Resolution</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">One setting, one zone.</h4>
           <p class="stage__body">I approved turning off that setting for this zone only. Nothing else changed.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Switch timeline<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-6">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-7" data-label="Verify">
           <p class="stage__meta"><span class="stage__n">07</span><span class="stage__label">Verify</span><span class="stage__who">Verification</span></p>
           <h4 class="stage__title">Byte for byte again.</h4>
           <p class="stage__body">All 11 migration checks and 8 browser smoke tests passed. The HTML of all three pages matched the reviewed deployment again.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Verification results<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/actions/runs/51051923555" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#phase-b--dns-switch-2026-12-22-by-claude-in-the-cloudflare-dashboard-approved-by-yusuf" rel="noopener">Verification results<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/actions/runs/51051923555" rel="noopener">Deployment run<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-7">Link to this stage</a></p>
         </li>
         <li class="stage" id="flow-incident-8" data-label="Outcome">
           <p class="stage__meta"><span class="stage__n">08</span><span class="stage__label">Outcome</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">Verified inside the threshold.</h4>
           <p class="stage__body">Verification passed 9.5 minutes after the first DNS change. The outage itself lasted about two minutes. No rollback was needed. A successful deployment doesn't guarantee that users get what you reviewed. Infrastructure can change the result after the build has passed.</p>
-          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#independent-verification" rel="noopener">Independent verification<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/9" rel="noopener">PR #9<span aria-hidden="true"> ↗</span></a></p>
+          <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/002-hosting-migration/verification.md#independent-verification" rel="noopener">Independent verification<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/9" rel="noopener">PR #9<span aria-hidden="true"> ↗</span></a> <a class="permalink" href="#flow-incident-8">Link to this stage</a></p>
         </li>
       </ol>
       <div class="flowcase__nav" hidden><button type="button" class="flowcase__prev">Previous</button><button type="button" class="flowcase__next">Next</button></div>
@@ -609,7 +619,7 @@
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Senior Software Engineer, then Senior Team Leader</dd><dt>org</dt><dd>Airties</dd><dt>location</dt><dd>Istanbul</dd><dt>period</dt><dd>Feb 2018 – Oct 2021</dd><dt>event</dt><dd>Promoted, Mar 2019</dd></dl>
             <p>I led eight engineers across backend, frontend, QA and data, briefly ten. I hired five and supported four career progressions while still writing code. We ran production cloud services for more than ten million routers, including firmware delivery. I redesigned the firmware service to be stateless and moved it in stages with a rollback plan at every step. Outages fell from five to one per half-year and a later patch reached 10M+ devices within 48 hours.</p>
-            <p>I also provided second-line production support. When DevOps couldn't resolve an incident affecting production, they escalated it to me and my team for investigation and resolution. I handled such escalations first as the main developer of cloud-assisted Wi-Fi channel selection and later as a senior team lead. <span class="adr-ref">See ADR-001, 002, 004, 008 and 010.</span></p>
+            <p>I also provided second-line production support. When DevOps couldn't resolve an incident affecting production, they escalated it to me and my team for investigation and resolution. I handled such escalations first as the main developer of cloud-assisted Wi-Fi channel selection and later as a senior team lead. <span class="adr-ref">See <a href="#adr-001">ADR-001</a>, <a href="#adr-002">002</a>, <a href="#adr-004">004</a>, <a href="#adr-008">008</a> and <a href="#adr-010">010</a>.</span></p>
           </div>
         </li>
         <li class="span" data-start="2021.92" data-end="2023.8" data-kind="arch">
@@ -620,7 +630,7 @@
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Software Architect</dd><dt>org</dt><dd>Publicis Sapient, for Bridgestone</dd><dt>location</dt><dd>Cologne ↔ Tennessee</dd><dt>period</dt><dd>Dec 2021 – Oct 2023</dd></dl>
             <p>Bridgestone's marketplace connects fleets, vehicles and service providers. We delivered its alpha and then a beta. In the beta, Bridgestone employees who worked closely with real partners represented the partners' requirements. I turned sponsor requirements into engineering stories and went back to the sponsors when a partner's need was unclear.</p>
-            <p>For the Java and Spring Boot microservices my team owned, I measured traffic per service, followed request flows with AWS X-Ray and timed the third-party APIs we waited on. That evidence decided which synchronous calls became asynchronous. I led four engineers in the US and Canada for 18 months and took over five more for six weeks when a European lead left. We kept the scope and met the deadline. After our handover, the successor team took the marketplace to production. <span class="adr-ref">See ADR-003 and 007.</span></p>
+            <p>For the Java and Spring Boot microservices my team owned, I measured traffic per service, followed request flows with AWS X-Ray and timed the third-party APIs we waited on. That evidence decided which synchronous calls became asynchronous. I led four engineers in the US and Canada for 18 months and took over five more for six weeks when a European lead left. We kept the scope and met the deadline. After our handover, the successor team took the marketplace to production. <span class="adr-ref">See <a href="#adr-003">ADR-003</a> and <a href="#adr-007">007</a>.</span></p>
           </div>
         </li>
         <li class="span" data-start="2022.67" data-end="2025.83" data-kind="advise">
@@ -641,7 +651,7 @@
           <div class="span__attrs" hidden>
             <dl><dt>role</dt><dd>Senior Cloud Architect</dd><dt>org</dt><dd>Cubonic GmbH</dd><dt>location</dt><dd>Pulheim, near Cologne</dd><dt>period</dt><dd>Nov 2023 – now</dd></dl>
             <p>I designed the multi-account AWS foundation and built a cross-cloud event bridge. For our connected-vehicle prototypes we tested with simulated telemetry and recorded camera footage first. Then we ran the services in the workshop on a prototype vehicle, as Docker containers split between virtual machines and an onboard NVIDIA Jetson. A passenger monitor showed live seated and standing counts. A driver could give voice commands in the cabin and hear the answer through the vehicle's speakers. This was workshop validation, not commercial service.</p>
-            <p>I lead a small team across engineering, design and content and hired four of its members. <span class="adr-ref">See ADR-005, 006 and 009.</span></p>
+            <p>I lead a small team across engineering, design and content and hired four of its members. <span class="adr-ref">See <a href="#adr-005">ADR-005</a>, <a href="#adr-006">006</a> and <a href="#adr-009">009</a>.</span></p>
           </div>
         </li>
       </ol>
@@ -774,6 +784,6 @@
 
 <a class="fab" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf" aria-label="Email Yusuf at urgupluoglu@gmail.com"><span aria-hidden="true">✉</span> Email</a>
 
-<script src="/assets/js/site.js?v=67cc236b" defer></script>
+<script src="/assets/js/site.js?v=848a89e8" defer></script>
 </body>
 </html>

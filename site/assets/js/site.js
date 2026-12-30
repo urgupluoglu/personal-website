@@ -84,7 +84,6 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   };
   $$("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view, true)));
-  if (location.hash === "#machine") setView("machine", false);
 
   /* ---------- ADR filters ---------- */
   const chips = $$(".chip");
@@ -166,6 +165,19 @@
   const flow = $("#flow");
   if (flow) {
     flow.classList.add("is-enhanced");
+    // An address that points into this section follows the selected stage. It
+    // replaces the history entry, so Back still leaves the section in one step.
+    const syncAddress = (id) => { if (location.hash.startsWith("#flow")) history.replaceState(null, "", "#" + id); };
+    // Stages and cases use the same clicks and keys.
+    const wireTabs = (tabs, select) => tabs.forEach((b, i) => {
+      b.addEventListener("click", () => select(i));
+      b.addEventListener("keydown", ev => {
+        const last = tabs.length - 1, next = Math.min(i + 1, last), previous = Math.max(i - 1, 0);
+        const to = { ArrowRight: next, ArrowDown: next, ArrowLeft: previous, ArrowUp: previous, Home: 0, End: last }[ev.key];
+        if (to === undefined) return;
+        ev.preventDefault(); select(to, true);
+      });
+    });
     $$(".flowcase", flow).forEach(fc => {
       const stages = $$(".stage", fc);
       const rail = $(".flowcase__rail", fc);
@@ -194,22 +206,15 @@
         next.textContent = (i < stages.length - 1 ? stages[i + 1].dataset.label : "Next") + " →";
         if (focus) tabs[i].focus();
       };
-      tabs.forEach((b, i) => {
-        b.addEventListener("click", () => show(i));
-        b.addEventListener("keydown", ev => {
-          const last = tabs.length - 1;
-          const to = { ArrowRight: Math.min(i + 1, last), ArrowDown: Math.min(i + 1, last), ArrowLeft: Math.max(i - 1, 0), ArrowUp: Math.max(i - 1, 0), Home: 0, End: last }[ev.key];
-          if (to === undefined) return;
-          ev.preventDefault(); show(to, true);
-        });
-      });
-      prev.addEventListener("click", () => show(Math.max(current - 1, 0)));
-      next.addEventListener("click", () => show(Math.min(current + 1, stages.length - 1)));
+      const select = (i, focus) => { show(i, focus); syncAddress(stages[i].id); };
+      wireTabs(tabs, select);
+      prev.addEventListener("click", () => select(Math.max(current - 1, 0)));
+      next.addEventListener("click", () => select(Math.min(current + 1, stages.length - 1)));
       rail.hidden = false; nav.hidden = false;
       show(0);
     });
 
-    // The case selector: one case at a time, the same keys as the stage rail.
+    // The case selector: one case at a time.
     const cases = $$(".flowcase", flow);
     const picker = $(".flow__picker", flow);
     if (picker && cases.length > 1) {
@@ -227,19 +232,49 @@
         cases.forEach((fc, j) => { fc.hidden = j !== i; });
         if (focus) caseTabs[i].focus();
       };
-      caseTabs.forEach((b, i) => {
-        b.addEventListener("click", () => pick(i));
-        b.addEventListener("keydown", ev => {
-          const last = caseTabs.length - 1;
-          const to = { ArrowRight: Math.min(i + 1, last), ArrowDown: Math.min(i + 1, last), ArrowLeft: Math.max(i - 1, 0), ArrowUp: Math.max(i - 1, 0), Home: 0, End: last }[ev.key];
-          if (to === undefined) return;
-          ev.preventDefault(); pick(to, true);
-        });
-      });
+      const select = (i, focus) => { pick(i, focus); syncAddress($(".stage:not([hidden])", cases[i]).id); };
+      wireTabs(caseTabs, select);
       picker.hidden = false;
       pick(0);
     }
   }
+
+  /* ---------- links to one decision, case or stage ---------- */
+  // Runs on load, for links on the page and for Back and Forward. The browser
+  // scrolls to sections by itself. Here the target may have to be revealed first.
+  const reveal = () => {
+    const id = location.hash.slice(1), target = document.getElementById(id);
+    const isMachine = document.body.classList.contains("is-machine");
+    if (id === "machine") { if (!isMachine) setView("machine", false); return; }
+    const inMain = $("main").contains(target);
+    if (isMachine && (inMain || !id)) setView("human", false);
+    if (!inMain) return;
+
+    const flowcase = target.closest(".flowcase");
+    if (target.matches(".adr")) {
+      if (target.hidden) chips[0].click(); // the first filter shows all decisions
+      target.open = true;
+    } else if (flowcase) {
+      $("#" + flowcase.id + "-case").click();
+      if (target.matches(".stage")) $("#" + id + "-tab").click();
+    } else if (!isMachine) return;
+    target.scrollIntoView({ behavior: "instant" });
+  };
+  window.addEventListener("hashchange", () => {
+    // Back from a decision: opening it moved the career down, so return to the reference itself.
+    const followed = history.state?.followed;
+    reveal();
+    if (!followed) return;
+    history.replaceState({ followed }, ""); // selecting a stage in reveal() clears it
+    $(`.adr-ref a[href="${followed}"]`).scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  document.addEventListener("click", ev => {
+    const link = ev.target.closest('a[href^="#"]');
+    if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // opens elsewhere
+    if (link.hash === location.hash) reveal(); // the current address again fires no hashchange
+    else if (link.closest(".adr-ref")) history.replaceState({ followed: link.hash }, "");
+  });
+  reveal();
 
   /* ---------- swipe rows (small screens): dots that follow the scroll position ---------- */
   $$("[data-swipe]").forEach(row => {
@@ -269,15 +304,15 @@
   /* ---------- floating email button (small screens) ---------- */
   const fab = $(".fab");
   if (fab && "IntersectionObserver" in window) {
-    // Hidden while the contact section, Flow a Change or an open career role is on screen, so it never covers them.
+    // Hidden while the contact section, Flow a Change or an open role or decision is on screen, so it never covers them.
     let pastHero = false, contactVisible = false, flowVisible = false;
-    const openRoles = new Set();
-    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible && !flowVisible && !openRoles.size);
+    const openDetails = new Set();
+    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible && !flowVisible && !openDetails.size);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe($(".hero"));
     new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe($("#contact"));
-    // A closed role has no size, so closing it counts as leaving the screen.
-    const roles = new IntersectionObserver(es => { es.forEach(e => openRoles[e.isIntersecting ? "add" : "delete"](e.target)); sync(); });
-    $$(".span__attrs").forEach(role => roles.observe(role));
+    // Closed content isn't rendered, so closing it counts as leaving the screen.
+    const details = new IntersectionObserver(es => { es.forEach(e => openDetails[e.isIntersecting ? "add" : "delete"](e.target)); sync(); });
+    $$(".span__attrs, .adr__body").forEach(el => details.observe(el));
     if (flow) new IntersectionObserver(([e]) => { flowVisible = e.isIntersecting; sync(); }).observe(flow);
   }
 

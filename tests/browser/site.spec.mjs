@@ -273,6 +273,37 @@ for (const [name, size] of [["portrait", { width: 390, height: 844 }], ["landsca
   });
 }
 
+for (const [name, size] of [["portrait", { width: 390, height: 844 }], ["landscape", { width: 844, height: 390 }]]) {
+  test(`mobile ${name}: the Email button stays off an open decision`, async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "mobile only");
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const fab = page.locator(".fab");
+    const summary = page.locator("#adr-001 summary");
+    const center = (locator) => locator.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+
+    await center(summary);
+    await expect(fab).toBeVisible();
+    await summary.click();
+    await expect(fab).toBeHidden();
+    await center(page.locator("#adr-001 .permalink")); // the end of the content
+    await expect(fab).toBeHidden();
+
+    // An open decision doesn't hide the button elsewhere.
+    await center(page.locator("#adr-008 summary"));
+    await expect(fab).toBeVisible();
+    await center(summary);
+    await expect(fab).toBeHidden();
+    await summary.click(); // close it
+    await expect(fab).toBeVisible();
+
+    // A link opens a decision without a click on it.
+    await page.evaluate(() => { location.hash = "adr-002"; });
+    await expect(page.locator("#adr-002")).toHaveAttribute("open", "");
+    await expect(fab).toBeHidden();
+  });
+}
+
 test("the social preview image loads with the declared size, the old address still works", async ({ page }) => {
   await page.goto("/");
   const meta = (name) => page.locator(`meta[property="og:image${name}"]`).getAttribute("content");
@@ -333,6 +364,190 @@ test("print: the additions don't show on screen", async ({ page }) => {
   await expect(page.locator(".adr-ref").last()).toBeVisible();
 });
 
+// Links to decisions and stages (change #007)
+
+/** The target is visible, below the sticky header and starts within the viewport. */
+async function expectInView(page, selector) {
+  await expect(page.locator(selector)).toBeVisible();
+  await expect.poll(() => page.locator(selector).evaluate((el) => {
+    const top = el.getBoundingClientRect().top;
+    return top >= document.querySelector(".topbar").getBoundingClientRect().bottom && top < window.innerHeight * 0.6;
+  })).toBe(true);
+}
+
+async function expectStage(page, flowcase, number) {
+  const id = `#flow-${flowcase}-${number}`;
+  await expectInView(page, id);
+  await expect(visibleStages(page)).toHaveCount(1);
+  await expect(page.locator(`#flow-${flowcase}-case`)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(`${id}-tab`)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(`${id} .stage__evidence a`).first()).toBeVisible();
+}
+
+const historyLength = (page) => page.evaluate(() => history.length);
+
+test("a link opens its decision, also after a refresh", async ({ page }) => {
+  for (const id of ["adr-001", "adr-010"]) {
+    await page.goto("about:blank");
+    await page.goto(`/#${id}`);
+    await expect(page.locator(`#${id}`)).toHaveAttribute("open", "");
+    await expectInView(page, `#${id}`);
+    await expect(page.locator(".adr[open]")).toHaveCount(1);
+  }
+  await page.reload();
+  await expect(page.locator("#adr-010")).toHaveAttribute("open", "");
+  await expectInView(page, "#adr-010");
+});
+
+test("a career reference opens a decision the filter hides, Back returns to the role", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('.chip[data-filter="security"]').click();
+  await expect(page.locator("#adr-005")).toBeHidden();
+  await page.locator(".span__row").last().click();
+  const reference = page.locator('.adr-ref a[href="#adr-005"]');
+  await reference.click();
+  await expect(page.locator("#adr-005")).toHaveAttribute("open", "");
+  await expectInView(page, "#adr-005");
+  await expect(page.locator('.chip[data-filter="all"]')).toHaveAttribute("aria-pressed", "true");
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(reference).toBeInViewport();
+  await page.goForward();
+  await expectInView(page, "#adr-005");
+});
+
+test("Back returns to the career reference when the visit began at a linked stage", async ({ page }) => {
+  await page.goto("/#flow-incident-5");
+  await expectStage(page, "incident", 5);
+  await page.locator(".span__row").last().click();
+  const reference = page.locator('.adr-ref a[href="#adr-005"]');
+  await reference.click();
+  await expectInView(page, "#adr-005");
+
+  for (let i = 0; i < 2; i++) { // also after Forward and Back again
+    await page.goBack();
+    await expect(page).toHaveURL(/#flow-incident-5$/);
+    await expect(reference).toBeInViewport();
+    await expect(page.locator("#flow-incident-5-tab")).toHaveAttribute("aria-selected", "true");
+    await page.goForward();
+    await expectInView(page, "#adr-005");
+  }
+
+  // A stage selected later belongs to the address again.
+  await page.goBack();
+  await page.locator("#flow-incident-7-tab").click();
+  expect(await page.evaluate(() => [location.hash, history.state])).toEqual(["#flow-incident-7", null]);
+});
+
+test("opening a reference in another tab leaves the history entry alone", async ({ page, context }) => {
+  await page.goto("/");
+  await page.locator(".span__row").last().click();
+  const opened = context.waitForEvent("page");
+  await page.locator('.adr-ref a[href="#adr-005"]').click({ modifiers: ["ControlOrMeta"] });
+  const tab = await opened;
+  await expect(tab.locator("#adr-005")).toHaveAttribute("open", "");
+  await expect(page).toHaveURL(/\/$/);
+  expect(await page.evaluate(() => history.state)).toBeNull();
+  await expect(page.locator("#adr-005")).not.toHaveAttribute("open", "");
+});
+
+test("a link keeps a filter that shows its decision and opens it again", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('.chip[data-filter="security"]').click();
+  const adr = page.locator(".adr:visible").first();
+  const id = await adr.getAttribute("id");
+  await page.evaluate((hash) => { location.hash = hash; }, id);
+  await expect(adr).toHaveAttribute("open", "");
+  await expect(page.locator('.chip[data-filter="security"]')).toHaveAttribute("aria-pressed", "true");
+
+  // The same address again: no hashchange, but the decision opens.
+  await adr.locator("summary").click();
+  await expect(adr).not.toHaveAttribute("open", "");
+  await page.evaluate((hash) => document.querySelector(`.permalink[href="#${hash}"]`).click(), id);
+  await expect(adr).toHaveAttribute("open", "");
+});
+
+test("a link opens its case and stage, also after a refresh", async ({ page }) => {
+  await page.goto("/#flow-pipeline-4");
+  await expectStage(page, "pipeline", 4);
+  await page.goto("about:blank");
+  await page.goto("/#flow-incident-5");
+  await expectStage(page, "incident", 5);
+  await expect(page.locator("#flow-incident .flowcase__next")).toHaveText("Resolution →");
+  await page.reload();
+  await expectStage(page, "incident", 5);
+});
+
+test("a linked address follows the stage without new history entries", async ({ page, context }) => {
+  await page.goto("/");
+  await page.locator(".flowcase__next:visible").click();
+  await expect(page).toHaveURL(/\/$/); // without a link the address stays clean
+
+  await page.evaluate(() => { location.hash = "flow-incident-5"; });
+  await expectStage(page, "incident", 5);
+  const before = await historyLength(page);
+  await page.locator("#flow-incident-5-tab").focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
+  await expect(page).toHaveURL(/#flow-incident-8$/);
+  await expect(page.locator("#flow-incident-8-tab")).toBeFocused();
+  await page.locator(".flowcase__prev:visible").click();
+  await expect(page).toHaveURL(/#flow-incident-7$/);
+  expect(await historyLength(page)).toBe(before);
+
+  const shared = await context.newPage();
+  await shared.goto(page.url());
+  await expectStage(shared, "incident", 7);
+  await shared.close();
+
+  await page.locator("#flow-pipeline-case").click();
+  await expect(page).toHaveURL(/#flow-pipeline-2$/); // this case was left at stage 02
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("Back and Forward move between linked decisions and stages", async ({ page }) => {
+  await page.goto("/#adr-001");
+  await page.evaluate(() => { location.hash = "flow-incident-5"; });
+  await expectStage(page, "incident", 5);
+  await page.goBack();
+  await expectInView(page, "#adr-001");
+  await page.goForward();
+  await expectStage(page, "incident", 5);
+});
+
+test("links work from the machine view, Back returns to it", async ({ page }) => {
+  await page.goto("/#machine");
+  for (const id of ["adr-003", "trace"]) {
+    await page.evaluate((hash) => { location.hash = hash; }, id);
+    await expect(page.locator("#machine")).toBeHidden();
+    await expectInView(page, `#${id}`);
+    await page.goBack();
+    await expect(page.locator("#machine")).toBeVisible();
+  }
+});
+
+test("unknown addresses change nothing, section addresses still work", async ({ page }) => {
+  const errors = collectErrors(page);
+  for (const hash of ["adr-999", "flow-incident-9", "%E0%A4%A", "a.b:c"]) {
+    await page.goto("about:blank");
+    await page.goto(`/#${hash}`);
+    await expect(page.locator(".hero__name")).toBeInViewport();
+    await expect(page.locator(".adr[open]")).toHaveCount(0);
+    await expect(page.locator("#flow-pipeline-1")).toBeVisible();
+  }
+  for (const id of ["trace", "flow"]) {
+    await page.goto("about:blank");
+    await page.goto(`/#${id}`);
+    await expect(page.locator(`#${id} h2`)).toBeInViewport();
+    await expect(page.locator("#flow-pipeline-1")).toBeVisible();
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.mouse.wheel(0, 3000);
+  await expect(page).toHaveURL(/#flow$/); // scrolling doesn't change the address
+  expect(errors).toEqual([]);
+});
+
 // Flow a Change
 // ---------------------------------------------------------------------------
 
@@ -380,7 +595,7 @@ test("Flow a Change labels the deliberate demonstrations", async ({ page }) => {
   const stage = visibleStages(page);
   await expect(stage.locator(".stage__tag")).toHaveText("demonstration");
   await expect(stage).toContainText("closed without merging");
-  await expect(stage.locator("a")).toHaveCount(2);
+  await expect(stage.locator("a:not(.permalink)")).toHaveCount(2);
 });
 
 test("Flow a Change is complete and readable without JavaScript", async ({ browser }) => {
