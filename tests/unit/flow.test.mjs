@@ -19,9 +19,26 @@ function flowLinks(src) {
 }
 
 test("flow: every evidence link is permanent", () => {
-  const links = flowLinks(html);
+  const links = flowLinks(html).filter((href) => !href.startsWith("#"));
   assert.ok(links.length >= 8, `expected evidence links, found ${links.length}`);
   for (const href of links) assert.match(href, PERMANENT, href);
+});
+
+test("links: every decision and stage has a permalink to itself", () => {
+  const { elements } = parseHtml(html);
+  const targets = elements.map((e) => e.attrs.id).filter((id) => /^(adr-\d{3}|flow-[a-z]+-\d)$/.test(id || ""));
+  const permalinks = elements.filter((e) => e.attrs.class === "permalink").map((e) => e.attrs.href.slice(1));
+  assert.equal(targets.length, 26);
+  assert.deepEqual(permalinks, targets);
+});
+
+test("links: every ADR reference in the career leads to that decision", () => {
+  const refs = [...html.matchAll(/<span class="adr-ref">(.*?)<\/span>/g)].map((m) => m[1]);
+  assert.equal(refs.length, 3);
+  for (const ref of refs) {
+    assert.doesNotMatch(ref.replace(/<a [^>]*>.*?<\/a>/g, ""), /\d/, ref);
+    for (const [, target, text] of ref.matchAll(/<a href="#adr-(\d{3})">(?:ADR-)?(\d{3})<\/a>/g)) assert.equal(target, text);
+  }
 });
 
 test("flow: a moving branch or an external site is rejected", () => {

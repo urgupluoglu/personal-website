@@ -13,8 +13,8 @@
 
 export const WEIGHT_BUDGET = {
   html: 70_000, // raised from 60,000 for the Flow a Change case studies, decision C1-13 in change #001
-  css: 45_000,
-  js: 15_000,
+  css: 46_000, // raised from 45,000 for the links to decisions and stages, decision C7-1 in change #007
+  js: 16_500, // raised from 15,000 for the same reason, decision C7-1
   font: 380_000, // a fifth font file would exceed this on purpose
   image: 480_000,
   largestImage: 200_000,
