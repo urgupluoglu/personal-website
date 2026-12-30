@@ -48,6 +48,8 @@ The first version returned to the wrong place after a career reference, because 
 - Without JavaScript a link still reaches the decision or stage, but it doesn't open a decision.
 - The browser shows its focus frame on a linked stage. The script doesn't move the focus.
 
+ChatGPT approved this content on 2026-12-30 ([review.md](review.md), round 2).
+
 ## Open
 
-- Final independent review
+- Production verification after the release. Yusuf receives the results in chat
