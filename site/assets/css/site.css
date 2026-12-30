@@ -127,6 +127,10 @@ code, .mono { font-family: var(--mono); font-size: .82em; }
 .hero__id .eyebrow { margin-bottom: 0; }
 .hero__title { font-size: clamp(44px, 7.2vw, 92px); font-weight: 450; letter-spacing: -.035em; line-height: 1.0; }
 .hero__lede { font-size: clamp(18px, 1.7vw, 21px); color: var(--ink-2); max-width: 36em; margin: 30px 0 36px; }
+/* Only the home page has several paragraphs here. The 404 page uses .hero__lede alone. */
+.hero__intro { margin: 24px 0 26px; }
+.hero__intro p { margin: 0 0 .55em; }
+.hero__intro .hero__close { margin: 0; font-family: var(--serif); font-style: italic; color: var(--accent-deep); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero__figure { position: relative; margin: 0; }
@@ -512,6 +516,7 @@ body.is-machine .viewswitch__btn.is-on { background: #fff; color: #070c15; }
   .hero__name { font-size: 30px; }
   .hero__title { font-size: 40px; }
   .hero__lede { margin: 22px 0 26px; font-size: 17px; }
+  .hero__intro { margin: 18px 0 20px; }
   .hero__figure { max-width: 300px; }
   .callouts { justify-content: center; gap: 6px !important; }
   .callout { font-size: 12px; padding: 6px 10px; }
