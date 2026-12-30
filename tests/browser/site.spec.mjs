@@ -69,7 +69,7 @@ test("layout: name, headline and navigation are visible", async ({ page }) => {
   await expect(page.locator(".hero__name")).toHaveText("Yusuf Urgupluoglu");
   await expect(page.locator(".mark__name")).toBeVisible();
   await expect(page.locator(".nav")).toBeVisible();
-  await expect(page.locator(".nav a")).toHaveText(["Thinking", "Decisions", "Flow", "Trace", "Agents", "Contact"]);
+  await expect(page.locator(".nav a")).toHaveText(["Thinking", "Decisions", "Flow", "Experience", "Agents", "Contact"]);
 });
 
 test("layout: sections follow the agreed order and numbering", async ({ page }) => {
@@ -218,6 +218,70 @@ test("section labels look the same", async ({ page }) => {
   expect(new Set(labels.map((l) => l.type)).size, JSON.stringify(labels)).toBe(1);
   // The dark sections use a lighter orange, all others share one color.
   expect(new Set(labels.filter((l) => !l.dark).map((l) => l.color)).size, JSON.stringify(labels)).toBe(1);
+});
+
+// Finding, reading and sharing (change #005)
+
+test("the Experience link is readable at 320 px and leads to the career trace", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const link = page.locator('.nav a[href="#trace"]');
+  const { right, fade } = await link.evaluate((a) => {
+    const text = document.createRange();
+    text.selectNodeContents(a);
+    // The strip fades out over its last pixels (mask in site.css).
+    const width = Number(getComputedStyle(a.parentElement).maskImage.match(/100% - (\d+)px/)[1]);
+    return { right: text.getBoundingClientRect().right, fade: window.innerWidth - width };
+  });
+  expect(right).toBeLessThanOrEqual(fade);
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#trace-title")).toBeInViewport();
+  await expect(link).toHaveClass(/is-active/);
+  const gap = () => page.evaluate(() => document.querySelector("#trace .kicker").getBoundingClientRect().top - document.querySelector(".topbar").getBoundingClientRect().bottom);
+  await expect.poll(gap).toBeGreaterThanOrEqual(0);
+});
+
+for (const [name, size] of [["portrait", { width: 390, height: 844 }], ["landscape", { width: 844, height: 390 }]]) {
+  test(`mobile ${name}: the Email button stays off an open career role`, async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "mobile only");
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const fab = page.locator(".fab");
+    const rows = page.locator(".span__row");
+    const canFocus = () => fab.evaluate((el) => { el.focus(); return document.activeElement === el; });
+    const center = (locator) => locator.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    expect(await canFocus()).toBe(false);
+
+    await center(rows.last());
+    await expect(fab).toBeVisible();
+    await rows.last().click(); // a long role
+    await expect(fab).toBeHidden();
+    expect(await canFocus()).toBe(false);
+    await rows.nth(2).click(); // switch to a short role
+    await center(rows.nth(2));
+    await expect(fab).toBeHidden();
+
+    // An open role doesn't hide the button elsewhere.
+    await center(page.locator(".loop"));
+    await expect(fab).toBeVisible();
+    expect(await canFocus()).toBe(true);
+    await center(rows.nth(2));
+    await expect(fab).toBeHidden();
+    await rows.nth(2).click(); // close it
+    await expect(fab).toBeVisible();
+  });
+}
+
+test("the social preview image loads with the declared size, the old address still works", async ({ page }) => {
+  await page.goto("/");
+  const meta = (name) => page.locator(`meta[property="og:image${name}"]`).getAttribute("content");
+  const current = new URL(await meta("")).pathname;
+  expect(current).not.toBe("/assets/img/og.jpg");
+  for (const src of [current, "/assets/img/og.jpg"]) {
+    const size = await page.evaluate(async (url) => { const i = new Image(); i.src = url; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, src);
+    expect(size.map(String), src).toEqual([await meta(":width"), await meta(":height")]);
+  }
 });
 
 // Flow a Change

@@ -9,6 +9,7 @@ As of 2026-12-30. Each folder holds the record of one change. A review covers `i
 | [#002 · Move to Cloudflare Pages](002-hosting-migration/intent.md) | Done. DNS switch on 2026-12-22 and GitHub Pages retired on 2026-12-29 | #8, #9, #11, #12, #15 |
 | [#003 · Logo link, first stage and Contact label](003-navigation-and-labels/intent.md) | Live since 2026-12-29 and accepted by Yusuf | #14, #17, #19 |
 | [#004 · Current records and complete career](004-records-and-career/intent.md) | Live since 2026-12-30 | #18, #21 |
+| [#005 · Easier to find, read and share](005-find-read-share/intent.md) | In review | |
 
 Pull requests #2 and #3 were deliberate demonstrations and were closed without merging. Dependency updates (#4, #5 and #13) are minor changes without a folder. Dependabot's pull request #6 was closed and replaced by #13.
 

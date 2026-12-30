@@ -269,11 +269,15 @@
   /* ---------- floating email button (small screens) ---------- */
   const fab = $(".fab");
   if (fab && "IntersectionObserver" in window) {
-    // Hidden while the contact section or Flow a Change is on screen, so it never covers their controls.
+    // Hidden while the contact section, Flow a Change or an open career role is on screen, so it never covers them.
     let pastHero = false, contactVisible = false, flowVisible = false;
-    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible && !flowVisible);
+    const openRoles = new Set();
+    const sync = () => fab.classList.toggle("is-shown", pastHero && !contactVisible && !flowVisible && !openRoles.size);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe($(".hero"));
     new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe($("#contact"));
+    // A closed role has no size, so closing it counts as leaving the screen.
+    const roles = new IntersectionObserver(es => { es.forEach(e => openRoles[e.isIntersecting ? "add" : "delete"](e.target)); sync(); });
+    $$(".span__attrs").forEach(role => roles.observe(role));
     if (flow) new IntersectionObserver(([e]) => { flowVisible = e.isIntersecting; sync(); }).observe(flow);
   }
 

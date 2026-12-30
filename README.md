@@ -32,7 +32,7 @@ site/
   assets/
     css/site.css
     js/site.js
-    img/                photos and the social share image (og.jpg)
+    img/                photos and the social share image (og-2.jpg, og.jpg stays for old shares)
     fonts/              self-hosted Fraunces, Inter, JetBrains Mono (SIL OFL)
 ```
 
@@ -58,7 +58,7 @@ npm run gate    # review gate for the current branch against main
 | Whitespace | `npm run check` | Trailing spaces, CRLF and blank lines at the end of files |
 | Writing rules | `npm run check` | Yusuf's writing rules from [AGENTS.md](AGENTS.md). Exceptions with reasons in `writing-allowlist.json` |
 | Links and assets | `npm run check` | Every internal link, asset, fragment and CSS `url()` resolves |
-| Profile consistency | `npm run check` | Visible trace, JSON-LD, machine view, `profile.json` and `llms.txt` agree |
+| Profile consistency | `npm run check` | Visible trace, JSON-LD, machine view (parsed as YAML), `profile.json` and `llms.txt` agree |
 | Configuration | `npm run check` | Security headers and CSP, no inline code, canonical origin, cache-busting versions, actions pinned to commit SHAs, no secrets in pull request workflows |
 | Browser behavior and layout | `npm test` | Playwright at 1440×900 and 390×844: features, overflow, accessibility, third-party requests, page weight. Screenshots land in `test-results/screenshots/` and in the report (`npx playwright show-report`) |
 | Review gate | `npm run gate` | The change's documents are complete and the last recorded review covers the current content (see below) |
