@@ -42,4 +42,4 @@ ChatGPT approved commit `0b7890d` on 2026-12-29 ([review.md](review.md), round 1
 
 The status line in [intent.md](intent.md) still shows the state at the review. That file is covered by the review and stays unchanged.
 
-Pending: Yusuf's acceptance on the live site.
+Yusuf tested the three fixes on the live site on 2026-12-29 and accepted them. He confirmed this on 2026-12-30. Nothing is open in change #003.
