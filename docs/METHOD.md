@@ -53,6 +53,6 @@ Every part of the process has to address a risk, produce evidence someone will l
 | Automated checks and local preview | In place (change #000, M0.2) |
 | CI on pull requests and review gate | In place since 2026-12-22 (change #000, M0.3) |
 | Approved production deployments | In place since 2026-12-22 (change #000, M0.4). They have served urgupluoglu.com since the same day (change #002) |
-| Rollback rehearsal | Open (change #000, D6) |
+| Rollback of a release | Rehearsed on 2026-12-30 (change #000, D6) |
 
 The current status of every change is in [docs/changes/](changes/README.md).
