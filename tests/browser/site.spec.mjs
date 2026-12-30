@@ -284,6 +284,55 @@ test("the social preview image loads with the declared size, the old address sti
   }
 });
 
+// Printing (change #006)
+
+const PRINT_STATES = {
+  "a fresh page": async () => {},
+  "an open role, a filter and another case": async (page) => {
+    await page.locator('.chip[data-filter="security"]').click();
+    await page.locator("#flow-incident-case").click();
+    await page.locator(".span__row").nth(3).click();
+  },
+  "the machine view": async (page) => page.locator('.viewswitch__btn[data-view="machine"]').click(),
+};
+
+for (const [state, prepare] of Object.entries(PRINT_STATES)) {
+  test(`print: two complete pages from ${state}`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "paper has one size");
+    await page.goto("/", { waitUntil: "networkidle" });
+    await prepare(page);
+
+    for (const format of ["A4", "Letter"]) {
+      const pdf = (await page.pdf({ format })).toString("latin1");
+      expect(pdf.match(/\/Type \/Page\b/g), `${format} pages`).toHaveLength(2);
+      for (const link of [`mailto:${EMAIL}`, "https://urgupluoglu.com/", "https://www.linkedin.com/in/urgupluoglu"]) expect(pdf).toContain(`/URI (${link}`);
+    }
+
+    await page.emulateMedia({ media: "print" });
+    const roles = page.locator(".span:not([data-kind='edu']) .span__attrs");
+    await expect(roles).toHaveCount(10);
+    for (const role of await roles.all()) await expect(role).toBeVisible();
+    for (const degree of await page.locator(".span[data-kind='edu'] dd").all()) await expect(degree).toBeVisible();
+
+    // Name, headline, contact, results, then the career from the newest job to the degrees.
+    const top = (selector) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+    const order = [];
+    for (const s of [".hero__name", ".hero__title", ".mailbox__addr", ".print-only a", ".contact__alt", ".signals", ".span:last-child", ".span:first-child"]) order.push(await top(s));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+
+    for (const s of [".topbar", ".fab", "#machine", "#thinking", "#decisions", "#flow", "#agents", "figure", ".mailbox__copy", ".span__row", ".adr-ref"]) {
+      expect(await page.locator(s).evaluateAll((els) => els.filter((el) => el.checkVisibility()).length), s).toBe(0);
+    }
+  });
+}
+
+test("print: the additions don't show on screen", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".print-only")).toBeHidden();
+  await page.locator(".span__row").last().click();
+  await expect(page.locator(".adr-ref").last()).toBeVisible();
+});
+
 // Flow a Change
 // ---------------------------------------------------------------------------
 
