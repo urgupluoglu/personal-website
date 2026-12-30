@@ -21,8 +21,12 @@ An audit on 2026-12-29 found that the live website matched the repository, but s
 
 Older records stay as they were reviewed. The new page [docs/changes/README.md](../README.md) adds the current status instead of rewriting them. This keeps the review evidence intact and avoids a new review round for every old change.
 
+## Follow-up (2026-12-30)
+
+After the release Yusuf asked to finish the open points. The rollback rehearsal was carried out as part of change #000. This follow-up only updates the status in the README, the method page and the status page. It doesn't change the website.
+
 ## Out of scope
 
-- The rollback rehearsal (D6 of change #000)
+- Carrying out the rollback rehearsal (D6 of change #000), which has its own record there
 - The public evidence panel
 - New career facts. The added entries repeat what `profile.json` already says
