@@ -2,7 +2,8 @@
 // the visible career trace and JSON-LD in index.html, the machine view
 // (profile.yaml block), profile.json and llms.txt.
 // Compared: name, email, organizations, start and end months (years for
-// llms.txt), and for the machine view also roles and locations.
+// llms.txt), and for the machine view also roles and locations. Jobs are
+// matched one by one, so several positions at one employer are supported.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -20,6 +21,39 @@ const month = (text) => {
 };
 const normLocation = (loc) => (loc || "").replace(/\b(DE|TR|US|CA)\b/g, (c) => COUNTRY[c]).trim();
 const orgKey = (org) => org.split(",")[0].trim();
+
+const jobKey = (job) => `${job.org}|${job.from}|${job.to}`;
+const dates = (job) => `${job.from} to ${job.to ?? "now"}`;
+const years = (job) => ({ ...job, from: job.from.slice(0, 4), to: job.to?.slice(0, 4) ?? null });
+
+/**
+ * Match the jobs of one source with the expected ones by employer and dates.
+ * What is left over is a duplicate, a job with different dates (same employer
+ * on both sides), an unknown job or a missing one.
+ */
+export function matchJobs(expected, actual) {
+  const missing = [...expected];
+  const take = (test) => {
+    const i = missing.findIndex(test);
+    return i < 0 ? null : missing.splice(i, 1)[0];
+  };
+  const result = { same: [], differentDates: [], duplicates: [], unknown: [], missing };
+  const seen = new Set();
+  const rest = [];
+  for (const job of actual) {
+    const match = take((e) => jobKey(e) === jobKey(job));
+    if (match) result.same.push([match, job]);
+    else if (seen.has(jobKey(job))) result.duplicates.push(job);
+    else rest.push(job);
+    seen.add(jobKey(job));
+  }
+  for (const job of rest) {
+    const match = take((e) => e.org === job.org);
+    if (match) result.differentDates.push([match, job]);
+    else result.unknown.push(job);
+  }
+  return result;
+}
 
 export function readProfiles(siteDir) {
   const html = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
@@ -86,32 +120,32 @@ export function checkProfile({ root, siteDir = path.join(root, "site") }) {
     if (distinct.size !== 1 || distinct.has(undefined)) fail(`${what}-mismatch`, `${what} differs: ${JSON.stringify(values)}`);
   }
 
-  const career = p.profile.career || [];
-  const byOrg = new Map(career.map((c) => [orgKey(c.org), c]));
-  const traceOrgs = new Set(p.trace.map((t) => t.org));
-  for (const org of byOrg.keys()) if (!traceOrgs.has(org)) fail("trace-missing-org", `${org} is in profile.json but not in the visible trace`);
-  for (const t of p.trace) {
-    const c = byOrg.get(t.org);
-    if (!c) { fail("profile-missing-org", `${t.org} is in the visible trace but not in profile.json`); continue; }
-    if (c.from !== t.from || (c.to ?? null) !== t.to) fail("trace-dates", `${t.org}: trace ${t.from} to ${t.to ?? "now"}, profile.json ${c.from} to ${c.to ?? "now"}`);
-  }
+  const career = (p.profile.career || []).map((c) => ({ ...c, org: orgKey(c.org), to: c.to ?? null }));
+  const keys = career.map(jobKey);
+  for (const c of career.filter((c, i) => keys.indexOf(jobKey(c)) !== i)) fail("profile-duplicate-job", `${c.org} (${dates(c)}) is in profile.json more than once`);
+
+  const compare = (where, jobs, expected, rules) => {
+    const result = matchJobs(expected, jobs);
+    for (const j of result.missing) fail(rules.missing, `${j.org} (${dates(j)}) is in profile.json but not in ${where}`);
+    for (const j of result.unknown) fail(rules.unknown, `${j.org} (${dates(j)}) is in ${where} but not in profile.json`);
+    for (const j of result.duplicates) fail(rules.duplicate, `${j.org} (${dates(j)}) is in ${where} more often than in profile.json`);
+    for (const [c, j] of result.differentDates) fail(rules.dates, `${j.org}: ${where} ${dates(j)}, profile.json ${dates(c)}`);
+    return [...result.same, ...result.differentDates];
+  };
+
+  compare("the visible trace", p.trace, career, { missing: "trace-missing-org", unknown: "profile-missing-org", duplicate: "trace-duplicate-job", dates: "trace-dates" });
 
   if (!p.machine.trace.length) fail("machine-trace-missing", "no trace entries found in the machine view");
-  for (const m of p.machine.trace) {
-    const c = byOrg.get(orgKey(m.org));
-    if (!c) { fail("machine-unknown-org", `${m.org} is in the machine view but not in profile.json`); continue; }
-    if (c.from !== m.from || (c.to ?? null) !== m.to) fail("machine-dates", `${m.org}: machine view ${m.from} to ${m.to ?? "now"}, profile.json ${c.from} to ${c.to ?? "now"}`);
+  const machineJobs = p.machine.trace.map((m) => ({ ...m, org: orgKey(m.org) }));
+  const pairs = compare("the machine view", machineJobs, career, { missing: "machine-missing-org", unknown: "machine-unknown-org", duplicate: "machine-duplicate-job", dates: "machine-dates" });
+  for (const [c, m] of pairs) {
     if (c.role !== m.role) fail("machine-role", `${m.org}: machine view role "${m.role}", profile.json "${c.role}"`);
     if (normLocation(c.location) !== normLocation(m.location)) fail("machine-location", `${m.org}: machine view "${m.location}", profile.json "${c.location}"`);
   }
 
-  for (const c of career) {
-    const line = p.llms.career.find((l) => l.text.includes(orgKey(c.org)));
-    if (!line) { fail("llms-missing-org", `${c.org} has no career line in llms.txt`); continue; }
-    const from = c.from.slice(0, 4);
-    const to = c.to ? c.to.slice(0, 4) : "now";
-    if (line.from !== from || line.to !== to) fail("llms-years", `${c.org}: llms.txt ${line.from} to ${line.to}, profile.json ${from} to ${to}`);
-  }
+  // llms.txt names the employer inside a sentence and gives years only.
+  const llmsJobs = p.llms.career.map((l) => ({ org: career.find((c) => l.text.includes(c.org))?.org ?? l.text, from: l.from, to: l.to === "now" ? null : l.to }));
+  compare("llms.txt", llmsJobs, career.map(years), { missing: "llms-missing-org", unknown: "llms-unknown-org", duplicate: "llms-duplicate-job", dates: "llms-years" });
   return findings;
 }
 

@@ -15,14 +15,14 @@ Claude implements changes, ChatGPT reviews them independently and Yusuf decides 
 
 - [AGENTS.md](AGENTS.md): rules for agents, including Yusuf's writing rules
 - [docs/METHOD.md](docs/METHOD.md): the development method and how this repository applies it
-- [docs/changes/](docs/changes/): one folder per change with intent, acceptance criteria, plan, reviews, decisions and verification
+- [docs/changes/](docs/changes/): the current status of every change, then one folder per change with intent, acceptance criteria, plan, reviews, decisions and verification
 - [docs/adr/](docs/adr/): repository architecture decisions
 
 ## Structure
 
 ```
 site/
-  index.html            main page (hero, thinking, decision log, trace, agents, contact, machine view)
+  index.html            main page (hero, thinking, decision log, Flow a Change, trace, agents, contact, machine view)
   impressum/            legal notice (§ 5 DDG)
   datenschutz/          privacy policy (DSGVO)
   404.html
@@ -40,7 +40,7 @@ site/
 
 The website needs no build step. The tooling below is for development only. Nothing from `node_modules` reaches visitors.
 
-Requirements: Node.js 22.18 or newer. On Windows the browser tests use the installed Microsoft Edge, so no browser download is needed. On other systems install Playwright's Chromium once with `npx playwright install chromium`, or set `PW_CHANNEL` to a locally installed browser channel such as `chrome`.
+Requirements: Node.js 22.22.2 or newer in version 22, 24.15 or newer in version 24, or any version from 26. CI uses Node.js 24. On Windows the browser tests use the installed Microsoft Edge, so no browser download is needed. On other systems install Playwright's Chromium once with `npx playwright install chromium`, or set `PW_CHANNEL` to a locally installed browser channel such as `chrome`.
 
 ```sh
 npm ci          # install the exact tool versions from package-lock.json
@@ -95,7 +95,7 @@ The gate checks records and content. It can't tell whether a review really took 
 
 ## Deploy
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. After CI succeeds on `main`, the deployment checks eligibility and waits for Yusuf's approval. It then checks that the revision is still current, downloads the tested artifact, generates `version.json` and uploads the release to Cloudflare Pages. Smoke tests then check the release on urgupluoglu.com. Both eligibility checks require a successful CI run for a push to `main` in this repository and compare its commit with the one `main` points to at that moment. If they differ, the deployment stops. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md).
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to the Cloudflare Pages project. Both urgupluoglu.com and urgupluoglu.pages.dev serve that release. After CI succeeds on `main`, the deployment checks eligibility and waits for Yusuf's approval. It then checks that the revision is still current, downloads the tested artifact, generates `version.json` and uploads the release to Cloudflare Pages. Smoke tests then check the release on urgupluoglu.com. Both eligibility checks require a successful CI run for a push to `main` in this repository and compare its commit with the one `main` points to at that moment. If they differ, the deployment stops. Setup, token renewal and rollback are described in [production-setup.md](docs/changes/000-engineering-foundations/production-setup.md). The setup was carried out on 2026-12-22. The rollback described there hasn't been rehearsed yet.
 
 Canonical URLs in the source files use `https://urgupluoglu.com`. The configuration check enforces this. `site/_headers` sends `X-Robots-Tag: noindex` on the pages.dev addresses only.
 
