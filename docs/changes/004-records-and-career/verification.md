@@ -62,4 +62,4 @@ Run on top of `main` at `38766b0`, which contains the records of the rehearsal (
 | `npm run test:browser` | 63 pass, 0 fail, 13 skipped on purpose |
 | `npm run gate -- --worktree` | Fails, as it should, until a review round covers the new content |
 
-Pending: the review and the merge of this follow-up.
+ChatGPT approved commit `f0ca1de` on 2026-12-30 ([review.md](review.md), round 3). The follow-up is merged with PR #21 once CI passes. It isn't deployed, because the website files don't change. Nothing else is open in change #004.

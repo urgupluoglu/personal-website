@@ -26,3 +26,14 @@ Disposition values: accepted, accepted with modification, rejected (needs a deci
 - Verdict: approved. F4-1, F4-2 and F4-3 are resolved. In the same message Yusuf approves recording the review, the push, the pull request, the merge once CI passes and the production deployment. The approval in the GitHub environment stays manual
 
 Findings: none outstanding.
+
+## Follow-up review, round 3
+
+- Reviewer: ChatGPT
+- Status: completed on 2026-12-30. Submitted on 2026-12-30.
+- Reviewed commit: `f0ca1de46e3932e1ce1fe174b9443af9a574a88d`
+- Fingerprint: `050925e53bdb4c8da72c4fdbcd2ff68c8cce226876be3a254e0356bd8c9cedd2`
+- How the review arrived: relayed by Yusuf in chat on 2026-12-30, summarized here
+- Verdict: approved. ChatGPT reproduced the expected failure of the review gate before this record. The same message approves recording the review, the push and the merge of PR #21 once CI passes. The documentation-only change needs no production deployment
+
+Findings: none outstanding.
