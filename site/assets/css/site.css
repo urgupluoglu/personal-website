@@ -601,9 +601,52 @@ body.is-machine .viewswitch__btn.is-on { background: #fff; color: #070c15; }
   .js .reveal { opacity: 1; transform: none; }
   .js .waterfall:not(.is-in) .span__bar { transform: none; }
 }
+.print-only { display: none; }
+
+/* ---------- Print ---------- */
+/* The home page prints as two pages: contact, results and career, newest job first.
+   Only it has #top, so the other pages print as before. */
+@page home { margin: 14mm 16mm; }
 @media print {
-  .topbar, .viewswitch, .filters, .flowcase__rail, .flowcase__nav { display: none; }
-  .agents, .flow, .flowcase { background: #fff; color: #000; }
-  .flow .stage[hidden] { display: block; }
-  details.adr > .adr__body { display: block; }
+  .topbar { display: none; }
+  #top {
+    page: home; background: #fff; font-size: 10pt; line-height: 1.45;
+    * { animation: none; transition: none; }
+    .hero, .section, .contact__layout, .mailbox, .mailbox__addr, .signals__track, .signal, .tracebox, .waterfall, .span__attrs {
+      display: block; max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible;
+    }
+    .skip, .fab, .footer, .machine, figure, .hero__grid, .hero__intro, .hero__cta, .dot, .thinking, .decisions, .flow, .agents,
+    .contact h2, .contact__copy > p:not(.contact__alt, .print-only), .mailbox__copy, .section__head, .tracebox__bar, .legend,
+    .waterfall__axis, .span__row, .adr-ref { display: none; }
+    .reveal { opacity: 1; transform: none; }
+
+    main { display: flex; flex-direction: column; } /* also while the machine view is open */
+    .hero { position: static; order: -3; }
+    .contact { order: -2; }
+    .signals { order: -1; padding: 6pt 0; background: none; }
+
+    .hero__id { margin: 0 0 9pt; padding-left: 9pt; }
+    .hero__name { margin-bottom: 4pt; font-size: 23pt; }
+    .hero__title { font-size: 15pt; letter-spacing: -.01em; }
+    .contact__copy { margin: 9pt 0 10pt; }
+    .contact__copy > p { max-width: none; margin: 0; font-size: 10pt; color: var(--ink); }
+    .print-only { display: block; }
+    .contact__alt a::after { content: " (linkedin.com/in/urgupluoglu)"; }
+    .mailbox__addr { color: var(--ink); font: 600 10.5pt/1.5 var(--sans); letter-spacing: 0; }
+
+    .signal { display: flex; align-items: baseline; padding: 1pt 0; }
+    .signal__v { flex: 0 0 76pt; margin: 0; font-size: 11pt; letter-spacing: 0; }
+    .signal__v small { font-size: 8pt; }
+    .signal__l { font-size: 10pt; color: var(--ink); }
+
+    .spans { display: flex; flex-direction: column-reverse; }
+    .span { break-inside: avoid; }
+    .span__attrs { padding-top: 12pt; font-size: 10pt; }
+    .span__attrs dl { display: block; margin: 0 0 2pt; }
+    .span__attrs dt { display: none; }
+    .span__attrs dd { display: inline-block; font-weight: 600; }
+    .span:not([data-kind="edu"]) dd:not(:last-child)::after { content: "·"; margin: 0 .35em; }
+    .span__attrs p { color: var(--ink); }
+    .span[data-kind="edu"] dd { display: block; }
+  }
 }
