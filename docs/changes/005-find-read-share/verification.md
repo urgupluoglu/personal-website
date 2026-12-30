@@ -28,8 +28,9 @@ Run on top of `main` at `875485c`.
 
 Firefox and Safari weren't tested.
 
+ChatGPT approved commit `b0fc07e` on 2026-12-30 ([review.md](review.md), round 1). Yusuf approved the social preview image on the same day.
+
 ## Open
 
-- Yusuf confirms the social preview image
-- Independent review
+- F5-1: the education check doesn't compare degree titles yet. Planned with the next relevant profile change
 - After the release: served address, content type and size of the image and a fresh LinkedIn preview
