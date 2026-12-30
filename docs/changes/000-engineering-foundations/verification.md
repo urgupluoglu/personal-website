@@ -524,3 +524,29 @@ Yusuf configured the Cloudflare token (90 days) and the two environment secrets 
 | D4 | First deployment and smoke tests | Passed. In CI and again by Claude from Windows: `version.json` names `cac8ba36a48e15210a41ca0828f239f45c8e1cb1`, deployed 2026-12-22T11:04:52Z, run 51039523719, CI run 51039287026, served with `Cache-Control: no-store`. HTTP smoke tests 7 of 7, browser smoke test 8 of 8. `_headers` applies to Wrangler uploads |
 
 Still open: D5 (a waiting run stopped by a newer `main`) and D6 (rollback rehearsal after the next release). urgupluoglu.com is unchanged and still served by GitHub Pages.
+
+## D6 · Rollback rehearsal (2026-12-30, by Claude and Yusuf)
+
+Approved by Yusuf. Release A is `16b531c` and release B is `7dff36b`, the current `main`. Both were deployed by the workflow. The steps follow [production-setup.md](production-setup.md), section 6. The tests ran against urgupluoglu.com as well, because it's the address visitors use since change #002.
+
+| Time (UTC) | Step | Result |
+| --- | --- | --- |
+| Before | Cloudflare → `urgupluoglu` → Deployments → release A → ⋯ | "Rollback to this deployment" is available. This settles the open point about Direct Upload projects |
+| 11:35:55 | Rollback to A, confirmed by Yusuf in the dashboard | Both addresses already served `16b531c` at the first measurement |
+| 11:35:57 to 11:36:06 | Tests against A | `verify-migration.mjs` 11 of 11 pass, HTTP smoke test on pages.dev 7 of 7, browser smoke test on urgupluoglu.com 8 of 8 |
+| 11:36:22 | Return to B, confirmed by Claude in the dashboard | urgupluoglu.com served `7dff36b` at once, pages.dev by 11:36:28 |
+| 11:36:22 to 11:36:45 | Tests against B | The same tests pass with the same counts. The HTML of the three pages is byte-identical to `7dff36b` on both addresses |
+
+Both addresses were requested every few seconds during the rehearsal. Every logged response was HTTP 200. For a few seconds during the return, urgupluoglu.com and pages.dev served different releases.
+
+The rehearsal shows that a bad release can be replaced from the dashboard within seconds. It doesn't cover an outage of Cloudflare itself.
+
+## Closing status (2026-12-30)
+
+| Point | Status |
+| --- | --- |
+| D5, a waiting run stopped by a newer `main` | Observed on 2026-12-29. Evidence in the [verification of change #004](../004-records-and-career/verification.md) |
+| D6, rollback rehearsal | Done, see above |
+| P0-2, provenance of the first commits | Yusuf confirmed on 2026-12-30 that the description in [audit.md](audit.md) is correct |
+
+Nothing is open in change #000. The reviewed documents still show the state at their review and stay unchanged.
