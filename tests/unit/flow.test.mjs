@@ -41,3 +41,11 @@ test("flow: every stage has a number, a label, a heading and evidence", () => {
     assert.match(s, /class="stage__evidence"><a href=/);
   }
 });
+
+test("flow: the pipeline case describes the review gate and the demonstrations correctly", () => {
+  // scripts/review-gate.mjs allows both records. Branch protection didn't exist yet when PR #2 and PR #3 failed.
+  assert.ok(html.includes("only the change's review and verification records may change"));
+  assert.ok(html.includes("only the review gate failed"));
+  assert.ok(html.includes("CI failed, although the review gate passed"));
+  assert.ok(!html.includes("Both were blocked"));
+});

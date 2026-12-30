@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://urgupluoglu.com/">
 <meta property="og:title" content="Yusuf Urgupluoglu · Systems that have to work">
 <meta property="og:description" content="Software & cloud architecture and building software with AI agents in the loop. 18+ years in production.">
-<meta property="og:image" content="https://urgupluoglu.com/assets/img/og.jpg">
+<meta property="og:image" content="https://urgupluoglu.com/assets/img/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6229eb68">
+<link rel="stylesheet" href="/assets/css/site.css?v=47e1f2f7">
 
 <script type="application/ld+json">
 {
@@ -57,7 +57,7 @@
     <a href="#thinking">Thinking</a>
     <a href="#decisions">Decisions</a>
     <a href="#flow">Flow</a>
-    <a href="#trace">Trace</a>
+    <a href="#trace">Experience</a>
     <a href="#agents">Agents</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -416,7 +416,7 @@
         <li class="stage" id="flow-pipeline-4" data-label="Decision">
           <p class="stage__meta"><span class="stage__n">04</span><span class="stage__label">Decision</span><span class="stage__who">Yusuf</span></p>
           <h4 class="stage__title">When does an approval expire?</h4>
-          <p class="stage__body">Only the review record itself may change after a review. Anything else needs a new review, including catching up with main.</p>
+          <p class="stage__body">After a review, only the change's review and verification records may change. Anything else needs a new review, including catching up with main.</p>
           <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m01-implementation-review" rel="noopener">Finding R04<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/blob/932204fe0afc1df6613769f92a7010996f89f79f/docs/changes/000-engineering-foundations/review.md#m03-implementation-review" rel="noopener">Finding F1<span aria-hidden="true"> ↗</span></a></p>
         </li>
         <li class="stage" id="flow-pipeline-5" data-label="Build">
@@ -428,7 +428,7 @@
         <li class="stage stage--demo" id="flow-pipeline-6" data-label="Verify">
           <p class="stage__meta"><span class="stage__n">06</span><span class="stage__label">Verify</span><span class="stage__who">GitHub Actions</span><span class="stage__tag">demonstration</span></p>
           <h4 class="stage__title">We broke the rules on purpose.</h4>
-          <p class="stage__body">Two throwaway pull requests, closed without merging. One changed the homepage after the review: every check passed except the review gate. The other broke a writing rule. Both were blocked.</p>
+          <p class="stage__body">Two throwaway pull requests, closed without merging. One changed the homepage after the review: only the review gate failed. The other broke a writing rule: CI failed, although the review gate passed.</p>
           <p class="stage__evidence"><a href="https://github.com/urgupluoglu/personal-website/pull/3" rel="noopener">Outdated review, PR #3<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/urgupluoglu/personal-website/pull/2" rel="noopener">Writing rule, PR #2<span aria-hidden="true"> ↗</span></a></p>
         </li>
         <li class="stage" id="flow-pipeline-7" data-label="Approval">
@@ -746,14 +746,14 @@
   - { org: Cubonic GmbH,     role: Senior Cloud Architect,                            location: "Pulheim, Germany",                   from: 2023-11, to: now }
   - { org: Cross4Cloud Inc., role: Mentor &amp; Technical Advisor,                        location: "Remote (HQ: Huntersville, NC, USA)", from: 2022-09, to: 2025-10 }
   - { org: Publicis Sapient, role: Software Architect,                                location: "Cologne, Germany",                   from: 2021-12, to: 2023-10 }
-  - { org: Airties,          role: Senior Software Engineer, then Senior Team Leader, location: "Istanbul, Turkey",                   from: 2018-02, to: 2021-10 }
+  - { org: Airties,          role: "Senior Software Engineer, then Senior Team Leader", location: "Istanbul, Turkey",                   from: 2018-02, to: 2021-10 }
   - { org: Netas,            role: Software Architect,                                location: "Istanbul, Turkey",                   from: 2015-08, to: 2018-01 }
   - { org: Etiya,            role: Senior Software Developer,                         location: "Istanbul, Turkey",                   from: 2013-10, to: 2015-08 }
   - { org: Duyu Tech,        role: Java Software Engineer,                            location: "Istanbul, Turkey",                   from: 2013-06, to: 2013-10 }
   - { org: 3IN Consulting Group, role: Software Consultant,                           location: "Toronto, Canada",                    from: 2012-06, to: 2013-05 }
   - { org: CPX Interactive,  role: Software Developer,                                location: "New York, USA",                      from: 2008-10, to: 2012-03 }
   - { org: Oracle,           role: Junior Support Engineer,                           location: "Istanbul, Turkey",                   from: 2004-09, to: 2005-09 }
-<span class="k">education</span>: [MSE, Stratford University (2008), BSc Computer Engineering, Yeditepe University (2006)]
+<span class="k">education</span>: ["MSE, Stratford University (2008)", "BSc Computer Engineering, Yeditepe University (2006)"]
 <span class="k">languages</span>: { english: fluent, turkish: native, german: learning }
 <span class="k">best_first_message</span>: &gt;
   A short description of the system, what is hurting and what "better" would look like.</code></pre>
@@ -769,6 +769,6 @@
 
 <a class="fab" href="mailto:urgupluoglu@gmail.com?subject=Hello%20Yusuf" aria-label="Email Yusuf at urgupluoglu@gmail.com"><span aria-hidden="true">✉</span> Email</a>
 
-<script src="/assets/js/site.js?v=6830041d" defer></script>
+<script src="/assets/js/site.js?v=67cc236b" defer></script>
 </body>
 </html>

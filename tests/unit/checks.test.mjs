@@ -193,6 +193,22 @@ test("profile: a duplicate job fails in every source", () => {
   }
 });
 
+test("profile: an unquoted comma in the machine view fails, although the YAML is valid", () => {
+  const cases = [
+    ['"Senior Software Engineer, then Senior Team Leader"', "Senior Software Engineer, then Senior Team Leader", ["machine-fields", "machine-role"]],
+    ['["MSE, Stratford University (2008)", "BSc Computer Engineering, Yeditepe University (2006)"]', "[MSE, Stratford University (2008), BSc Computer Engineering, Yeditepe University (2006)]", ["machine-education"]],
+  ];
+  for (const [quoted, unquoted, expected] of cases) {
+    const dir = tempCopyOfSite();
+    try {
+      edit(path.join(dir, "site", "index.html"), quoted, unquoted);
+      assert.deepEqual([...rules(checkProfile({ root: dir }))], expected);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
 // --- Configuration -----------------------------------------------------------
 
 test("config: the real site passes", () => {

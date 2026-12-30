@@ -1,12 +1,13 @@
 // Checks that the human-readable and machine-readable profiles agree:
 // the visible career trace and JSON-LD in index.html, the machine view
-// (profile.yaml block), profile.json and llms.txt.
+// (profile.yaml block, parsed as YAML), profile.json and llms.txt.
 // Compared: name, email, organizations, start and end months (years for
-// llms.txt), and for the machine view also roles and locations. Jobs are
+// llms.txt), and for the machine view also roles, locations and education. Jobs are
 // matched one by one, so several positions at one employer are supported.
 
 import fs from "node:fs";
 import path from "node:path";
+import { load as parseYaml } from "js-yaml";
 import { decodeEntities } from "./lib/html.mjs";
 import { runIfMain, report } from "./lib/util.mjs";
 
@@ -73,21 +74,9 @@ export function readProfiles(siteDir) {
   }
 
   const machineMatch = html.match(/<pre class="machine__code">([\s\S]*?)<\/pre>/);
-  const machineText = machineMatch ? strip(machineMatch[1].replace(/\n/g, "\u0001")).split("\u0001").join("\n") : "";
-  const machine = { trace: [] };
-  for (const line of machineText.split("\n")) {
-    const name = line.match(/^name:\s*(.+)$/);
-    if (name) machine.name = name[1].trim();
-    const contact = line.match(/^contact:\s*(.+)$/);
-    if (contact) machine.email = contact[1].trim();
-    const entry = line.match(/^\s*-\s*\{\s*org:\s*(.+?),\s+role:\s*(.+?),\s+location:\s*("[^"]*"|[^,]+),\s+from:\s*([\d-]+),\s+to:\s*([\w-]+)\s*\}/);
-    if (entry) {
-      machine.trace.push({
-        org: entry[1].trim(), role: entry[2].trim(), location: entry[3].replace(/"/g, "").trim(),
-        from: entry[4], to: entry[5] === "now" ? null : entry[5],
-      });
-    }
-  }
+  // The text a visitor can copy: markup removed, entities decoded.
+  const yaml = machineMatch ? parseYaml(decodeEntities(machineMatch[1].replace(/<[^>]+>/g, ""))) : {};
+  const machine = { name: yaml.name, email: yaml.contact, education: yaml.education || [], trace: yaml.trace || [] };
 
   const llmsProfile = {
     name: (llms.match(/^#\s+(.+)$/m) || [])[1]?.trim(),
@@ -136,7 +125,16 @@ export function checkProfile({ root, siteDir = path.join(root, "site") }) {
   compare("the visible trace", p.trace, career, { missing: "trace-missing-org", unknown: "profile-missing-org", duplicate: "trace-duplicate-job", dates: "trace-dates" });
 
   if (!p.machine.trace.length) fail("machine-trace-missing", "no trace entries found in the machine view");
-  const machineJobs = p.machine.trace.map((m) => ({ ...m, org: orgKey(m.org) }));
+  // An unquoted comma splits a value: valid YAML, but text ends up in an extra key or entry.
+  for (const m of p.machine.trace) {
+    const fields = Object.keys(m).sort().join(", ");
+    if (fields !== "from, location, org, role, to") fail("machine-fields", `${m.org}: machine view has the fields "${fields}"`);
+  }
+  const education = (p.profile.education || []).map((e) => `${e.school} (${e.year})`);
+  if (p.machine.education.length !== education.length || !education.every((e, i) => String(p.machine.education[i]).endsWith(`, ${e}`))) {
+    fail("machine-education", `machine view ${JSON.stringify(p.machine.education)}, profile.json ${JSON.stringify(education)}`);
+  }
+  const machineJobs = p.machine.trace.map((m) => ({ ...m, org: orgKey(m.org), to: m.to === "now" ? null : m.to }));
   const pairs = compare("the machine view", machineJobs, career, { missing: "machine-missing-org", unknown: "machine-unknown-org", duplicate: "machine-duplicate-job", dates: "machine-dates" });
   for (const [c, m] of pairs) {
     if (c.role !== m.role) fail("machine-role", `${m.org}: machine view role "${m.role}", profile.json "${c.role}"`);
